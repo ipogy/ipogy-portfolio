@@ -98,10 +98,10 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
   const tickIds = useMemo(() => filteredHoldings.map((item) => item.ticker), [filteredHoldings]);
   const tickFlashes = useMarketTicks(tickIds, {
     paused: isBooting,
-    intervalMs: 130,
-    burstMin: 4,
-    burstMax: 6,
-    flashMs: 240,
+    intervalMs: 380,
+    burstMin: 2,
+    burstMax: 3,
+    flashMs: 260,
   });
 
   const renderTileThemeColors = (item: HoldingItem, isSelected: boolean) => {

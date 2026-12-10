@@ -28,10 +28,10 @@ export function useMarketTicks(
   ids: readonly string[],
   {
     paused = false,
-    intervalMs = 140,
-    burstMin = 3,
-    burstMax = 5,
-    flashMs = 240,
+    intervalMs = 420,
+    burstMin = 1,
+    burstMax = 3,
+    flashMs = 260,
   }: UseMarketTicksOptions = {}
 ): Record<string, TickDirection | undefined> {
   const [ticks, setTicks] = useState<Record<string, TickDirection | undefined>>({});
