@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Award, Cpu, Globe } from 'lucide-react';
 import { indicesData } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { useMarketTicks } from '@/hooks/useMarketTicks';
 import { pickText, UI_TEXT } from '@/i18n/translations';
 import Sparkline from './Sparkline';
 import styles from './IndicesPanel.module.css';
@@ -13,13 +14,24 @@ interface IndicesPanelProps {
 
 const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }) => {
   const [groupFilter, setGroupFilter] = useState<'ALL' | 'LANGUAGE' | 'CERT' | 'STACK'>('ALL');
-  const { selectedSubject, selectIndex, locale } = useTerminal();
+  const { selectedSubject, selectIndex, locale, isBooting } = useTerminal();
   const isMobile = useIsMobile();
   const t = UI_TEXT[locale];
 
-  const visibleIndices = indicesData.filter((idx) =>
-    groupFilter === 'ALL' ? true : idx.group === groupFilter
+  const visibleIndices = useMemo(
+    () =>
+      indicesData.filter((idx) => (groupFilter === 'ALL' ? true : idx.group === groupFilter)),
+    [groupFilter]
   );
+
+  const tickIds = useMemo(() => visibleIndices.map((idx) => idx.symbol), [visibleIndices]);
+  const tickFlashes = useMarketTicks(tickIds, {
+    paused: isBooting,
+    intervalMs: 160,
+    burstMin: 2,
+    burstMax: 4,
+    flashMs: 260,
+  });
 
   return (
     <div className={styles.panel}>
@@ -70,13 +82,20 @@ const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }
           const isPositive = idx.changePct >= 0;
           const displayName = pickText(idx.name, locale);
           const displayBadge = pickText(idx.badge, locale);
+          const tickColor = tickFlashes[idx.symbol];
+          const tickClass =
+            tickColor === 'green'
+              ? styles.cardTickGreen
+              : tickColor === 'red'
+              ? styles.cardTickRed
+              : '';
 
           return (
             <button
               key={idx.symbol}
               type="button"
               onClick={() => selectIndex(idx.symbol, openModalOnSelect || isMobile)}
-              className={`${styles.card} ${isSelected ? styles.cardSelected : ''}`}
+              className={`${styles.card} ${isSelected ? styles.cardSelected : ''} ${tickClass}`}
             >
               <div className={styles.cardTop}>
                 <div className={styles.symbolWrap}>

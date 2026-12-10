@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { assetUrl, holdingsData, SECTOR_CATEGORIES, SECTOR_META } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { useMarketTicks } from '@/hooks/useMarketTicks';
 import { pickText, SECTOR_LABELS, UI_TEXT } from '@/i18n/translations';
 import { computeSquarifiedTreemap } from '@/utils/treemap';
 import type { HoldingItem, SectorCategory } from '@/types/portfolio';
@@ -45,9 +46,6 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
   const [colorMode, setColorMode] = useState<ColorMode>('sector');
   const [sectorFilter, setSectorFilter] = useState<'ALL' | SectorCategory>('ALL');
   const [hoveredItem, setHoveredItem] = useState<HoldingItem | null>(null);
-  const [tickFlashes, setTickFlashes] = useState<Record<string, 'green' | 'red'>>({});
-  const timeoutsRef = useRef<number[]>([]);
-  const expiresRef = useRef<Map<string, number>>(new Map());
 
   const { selectedSubject, selectHolding, colorConvention, theme, locale, isBooting } = useTerminal();
   const isMobile = useIsMobile(900);
@@ -97,62 +95,14 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
     return computeSquarifiedTreemap(inputs, size.width, size.height);
   }, [filteredHoldings, sizeMetric, size.width, size.height]);
 
-  useEffect(() => {
-    if (
-      isBooting ||
-      filteredHoldings.length === 0 ||
-      (typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
-      return;
-    }
-
-    const triggerTick = () => {
-      const now = Date.now();
-      const burstCount = Math.random() < 0.4 ? 2 : 1;
-      const pool = filteredHoldings.filter((h) => (expiresRef.current.get(h.ticker) ?? 0) <= now);
-      if (pool.length === 0) return;
-
-      const pickedList: Array<{ ticker: string; color: 'green' | 'red' }> = [];
-      for (let i = 0; i < Math.min(burstCount, pool.length); i += 1) {
-        const pickIdx = Math.floor(Math.random() * pool.length);
-        const [picked] = pool.splice(pickIdx, 1);
-        const color: 'green' | 'red' = Math.random() < 0.5 ? 'green' : 'red';
-        expiresRef.current.set(picked.ticker, now + 620);
-        pickedList.push({ ticker: picked.ticker, color });
-      }
-
-      setTickFlashes((prev) => {
-        const next = { ...prev };
-        for (const item of pickedList) {
-          next[item.ticker] = item.color;
-        }
-        return next;
-      });
-
-      const clearId = window.setTimeout(() => {
-        const checkAt = Date.now();
-        setTickFlashes((prev) => {
-          const next = { ...prev };
-          for (const item of pickedList) {
-            if ((expiresRef.current.get(item.ticker) ?? 0) <= checkAt) {
-              delete next[item.ticker];
-            }
-          }
-          return next;
-        });
-      }, 640);
-      timeoutsRef.current.push(clearId);
-    };
-
-    const intervalId = window.setInterval(triggerTick, 460);
-    return () => {
-      window.clearInterval(intervalId);
-      timeoutsRef.current.forEach((id) => window.clearTimeout(id));
-      timeoutsRef.current = [];
-    };
-  }, [isBooting, filteredHoldings]);
+  const tickIds = useMemo(() => filteredHoldings.map((item) => item.ticker), [filteredHoldings]);
+  const tickFlashes = useMarketTicks(tickIds, {
+    paused: isBooting,
+    intervalMs: 140,
+    burstMin: 3,
+    burstMax: 5,
+    flashMs: 260,
+  });
 
   const renderTileThemeColors = (item: HoldingItem, isSelected: boolean) => {
     const sectorMeta = SECTOR_META[item.sector];
