@@ -247,6 +247,7 @@
 }
 
 .tapeList {
+  position: relative;
   max-height: 290px;
   overflow-y: auto;
   display: flex;

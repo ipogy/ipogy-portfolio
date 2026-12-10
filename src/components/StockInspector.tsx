@@ -234,7 +234,8 @@ const StockInspector: React.FC = () => {
   const [activeTab, setActiveTab] = useState<InspectorTab>('detail');
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
   const [loadingArticles, setLoadingArticles] = useState(true);
-  const { theme, openDetailModal, selectedSubject, locale } = useTerminal();
+  const { theme, openDetailModal, selectedSubject, selectionSeq, lastSelectionSource, locale } =
+    useTerminal();
   const isFirstSelection = useRef(true);
   const t = UI_TEXT[locale];
 
@@ -243,8 +244,10 @@ const StockInspector: React.FC = () => {
       isFirstSelection.current = false;
       return;
     }
-    setActiveTab('detail');
-  }, [selectedSubject]);
+    if (lastSelectionSource === 'manual') {
+      setActiveTab('detail');
+    }
+  }, [selectionSeq, lastSelectionSource]);
 
   useEffect(() => {
     let active = true;

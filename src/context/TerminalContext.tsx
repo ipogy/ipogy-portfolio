@@ -10,6 +10,10 @@ export type InspectorSubject =
   | { kind: 'holding'; item: HoldingItem }
   | { kind: 'index'; item: IndexItem };
 
+interface SelectOptions {
+  silent?: boolean;
+}
+
 interface TerminalContextValue {
   locale: Locale;
   toggleLocale: () => void;
@@ -20,11 +24,16 @@ interface TerminalContextValue {
   monitorLayout: MonitorLayout;
   setMonitorLayout: (layout: MonitorLayout) => void;
   selectedSubject: InspectorSubject;
-  selectHolding: (ticker: string, openModal?: boolean) => void;
+  selectionSeq: number;
+  lastSelectionSource: 'manual' | 'auto';
+  manualHoldUntil: number;
+  clearManualHold: () => void;
+  selectHolding: (ticker: string, openModal?: boolean, options?: SelectOptions) => void;
   selectIndex: (symbol: string, openModal?: boolean) => void;
   isDetailModalOpen: boolean;
   closeDetailModal: () => void;
   openDetailModal: () => void;
+  isBooting: boolean;
 }
 
 const TerminalContext = createContext<TerminalContextValue | null>(null);
@@ -32,6 +41,18 @@ const TerminalContext = createContext<TerminalContextValue | null>(null);
 const THEME_STORAGE_KEY = 'ipogy_portfolio_theme';
 const COLOR_STORAGE_KEY = 'ipogy_portfolio_color_convention';
 const LOCALE_STORAGE_KEY = 'ipogy_portfolio_locale';
+const MANUAL_HOLD_MS = 10000;
+const BOOT_DURATION_MS = 720;
+
+let hasCompletedInitialBoot = false;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocale] = useState<Locale>(() => {
@@ -56,7 +77,25 @@ export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     kind: 'holding',
     item: holdingsData[0],
   });
+  const [selectionSeq, setSelectionSeq] = useState(0);
+  const [lastSelectionSource, setLastSelectionSource] = useState<'manual' | 'auto'>('manual');
+  const [manualHoldUntil, setManualHoldUntil] = useState(0);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+  const [isBooting, setIsBooting] = useState<boolean>(
+    () => !hasCompletedInitialBoot && !prefersReducedMotion()
+  );
+
+  useEffect(() => {
+    if (!isBooting) {
+      hasCompletedInitialBoot = true;
+      return;
+    }
+    const id = window.setTimeout(() => {
+      hasCompletedInitialBoot = true;
+      setIsBooting(false);
+    }, BOOT_DURATION_MS);
+    return () => window.clearTimeout(id);
+  }, [isBooting]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -85,19 +124,35 @@ export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setColorConvention((prev) => (prev === 'jp' ? 'global' : 'jp'));
   }, []);
 
-  const selectHolding = useCallback((ticker: string, openModal = false) => {
-    const found = holdingsData.find((h) => h.ticker === ticker);
-    if (!found) return;
-    setSelectedSubject({ kind: 'holding', item: found });
-    if (openModal) {
-      setIsDetailModalOpen(true);
-    }
+  const clearManualHold = useCallback(() => {
+    setManualHoldUntil(0);
   }, []);
+
+  const selectHolding = useCallback(
+    (ticker: string, openModal = false, options?: SelectOptions) => {
+      const found = holdingsData.find((h) => h.ticker === ticker);
+      if (!found) return;
+      const isAuto = Boolean(options?.silent);
+      setSelectedSubject({ kind: 'holding', item: found });
+      setSelectionSeq((prev) => prev + 1);
+      setLastSelectionSource(isAuto ? 'auto' : 'manual');
+      if (!isAuto) {
+        setManualHoldUntil(Date.now() + MANUAL_HOLD_MS);
+      }
+      if (openModal) {
+        setIsDetailModalOpen(true);
+      }
+    },
+    []
+  );
 
   const selectIndex = useCallback((symbol: string, openModal = false) => {
     const found = indicesData.find((idx) => idx.symbol === symbol);
     if (!found) return;
     setSelectedSubject({ kind: 'index', item: found });
+    setSelectionSeq((prev) => prev + 1);
+    setLastSelectionSource('manual');
+    setManualHoldUntil(Date.now() + MANUAL_HOLD_MS);
     if (openModal) {
       setIsDetailModalOpen(true);
     }
@@ -118,11 +173,16 @@ export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         monitorLayout,
         setMonitorLayout,
         selectedSubject,
+        selectionSeq,
+        lastSelectionSource,
+        manualHoldUntil,
+        clearManualHold,
         selectHolding,
         selectIndex,
         isDetailModalOpen,
         closeDetailModal,
         openDetailModal,
+        isBooting,
       }}
     >
       {children}

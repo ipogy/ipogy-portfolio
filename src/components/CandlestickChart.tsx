@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { useTerminal } from '@/context/TerminalContext';
 import { pickText, UI_TEXT } from '@/i18n/translations';
 import { ohlcByTimeframe } from '@/data/terminalData';
@@ -39,12 +39,60 @@ const VOL_TOP = 186;
 const VOL_H = 34;
 const PAD_BOTTOM = 18;
 
+let hasPlayedInitialChartDraw = false;
+
 const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) => {
-  const { locale } = useTerminal();
+  const { locale, isBooting } = useTerminal();
   const t = UI_TEXT[locale];
   const [timeframe, setTimeframe] = useState<TimeframeKey>('1M');
   const [showSma, setShowSma] = useState(true);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const rawId = useId().replace(/:/g, '');
+  const revealClipId = `chart-reveal-${rawId}`;
+  const [drawProgress, setDrawProgress] = useState<number>(() => {
+    const reduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (hasPlayedInitialChartDraw || reduced || typeof requestAnimationFrame !== 'function') {
+      return 1;
+    }
+    return 0;
+  });
+
+  useEffect(() => {
+    if (hasPlayedInitialChartDraw || isBooting) return;
+    if (
+      typeof window === 'undefined' ||
+      typeof window.requestAnimationFrame !== 'function' ||
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      hasPlayedInitialChartDraw = true;
+      setDrawProgress(1);
+      return;
+    }
+
+    const durationMs = 1150;
+    let startTime: number | null = null;
+    let rafId = 0;
+
+    const step = (ts: number) => {
+      if (startTime === null) startTime = ts;
+      const tLinear = Math.min(1, (ts - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - tLinear, 3);
+      setDrawProgress(eased);
+      if (tLinear < 1) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        hasPlayedInitialChartDraw = true;
+        setDrawProgress(1);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isBooting]);
 
   const candles = ohlcByTimeframe[timeframe];
 
@@ -188,111 +236,136 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             stroke="var(--border)"
           />
 
-          {showSma && (
-            <>
-              <path
-                d={buildSmaPath(metrics.sma5)}
-                fill="none"
-                stroke="#f59e0b"
-                strokeWidth="1.3"
-                strokeOpacity="0.9"
+          <defs>
+            <clipPath id={revealClipId}>
+              <rect
+                x={PAD_LEFT}
+                y={0}
+                width={Math.max(0, plotW * drawProgress)}
+                height={CHART_H}
               />
-              <path
-                d={buildSmaPath(metrics.sma15)}
-                fill="none"
-                stroke="#38bdf8"
-                strokeWidth="1.3"
-                strokeOpacity="0.85"
-              />
-            </>
-          )}
+            </clipPath>
+          </defs>
 
-          {candles.map((candle, idx) => {
-            const centerX = PAD_LEFT + idx * stepX + stepX / 2;
-            const isUp = candle.close >= candle.open;
-            const color = isUp ? 'var(--up-color)' : 'var(--down-color)';
-            const highY = priceToY(candle.high);
-            const lowY = priceToY(candle.low);
-            const openY = priceToY(candle.open);
-            const closeY = priceToY(candle.close);
-            const bodyTop = Math.min(openY, closeY);
-            const bodyHeight = Math.max(2, Math.abs(closeY - openY));
-
-            const volH = (candle.volume / metrics.maxVol) * VOL_H;
-            const volY = VOL_TOP + VOL_H - volH;
-            const isHovered = activeIndex === idx;
-            const showDateLabel = idx % labelStride === 0;
-
-            return (
-              <g
-                key={`${timeframe}-${candle.date}`}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onClick={() => setActiveIndex(idx)}
-                style={{ cursor: 'crosshair' }}
-              >
-                {isHovered && (
-                  <>
-                    <rect
-                      x={PAD_LEFT + idx * stepX}
-                      y={PAD_TOP}
-                      width={stepX}
-                      height={CHART_H - PAD_TOP - PAD_BOTTOM}
-                      fill="var(--accent)"
-                      fillOpacity="0.08"
-                    />
-                    <line
-                      x1={centerX}
-                      y1={PAD_TOP}
-                      x2={centerX}
-                      y2={VOL_TOP + VOL_H}
-                      stroke="var(--accent)"
-                      strokeWidth="1"
-                      strokeDasharray="3 3"
-                    />
-                  </>
-                )}
-
-                <line x1={centerX} y1={highY} x2={centerX} y2={lowY} stroke={color} strokeWidth="1.2" />
-                <rect x={centerX - bodyW / 2} y={bodyTop} width={bodyW} height={bodyHeight} fill={color} rx="1" />
-
-                {candle.event && (
-                  <circle
-                    cx={centerX}
-                    cy={Math.max(PAD_TOP + 4, highY - 6)}
-                    r={isHovered ? 3.8 : 2.6}
-                    fill="var(--amber)"
-                    stroke="var(--bg)"
-                    strokeWidth="0.9"
-                  />
-                )}
-
-                <rect
-                  x={centerX - bodyW / 2}
-                  y={volY}
-                  width={bodyW}
-                  height={Math.max(2, volH)}
-                  fill={color}
-                  fillOpacity="0.45"
-                  rx="1"
+          <g clipPath={drawProgress < 1 ? `url(#${revealClipId})` : undefined}>
+            {showSma && (
+              <>
+                <path
+                  d={buildSmaPath(metrics.sma5)}
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeWidth="1.3"
+                  strokeOpacity="0.9"
                 />
+                <path
+                  d={buildSmaPath(metrics.sma15)}
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="1.3"
+                  strokeOpacity="0.85"
+                />
+              </>
+            )}
 
-                {showDateLabel && (
-                  <text
-                    x={centerX}
-                    y={CHART_H - 4}
-                    textAnchor="middle"
-                    fill={isHovered ? 'var(--accent)' : 'var(--text-muted)'}
-                    fontSize="9.5"
-                    fontFamily="var(--font-mono)"
-                  >
-                    {formatAxisDate(candle.date, timeframe)}
-                  </text>
-                )}
+            {candles.map((candle, idx) => {
+              const centerX = PAD_LEFT + idx * stepX + stepX / 2;
+              const isUp = candle.close >= candle.open;
+              const color = isUp ? 'var(--up-color)' : 'var(--down-color)';
+              const highY = priceToY(candle.high);
+              const lowY = priceToY(candle.low);
+              const openY = priceToY(candle.open);
+              const closeY = priceToY(candle.close);
+              const bodyTop = Math.min(openY, closeY);
+              const bodyHeight = Math.max(2, Math.abs(closeY - openY));
 
-                <rect x={PAD_LEFT + idx * stepX} y={0} width={stepX} height={CHART_H} fill="transparent" />
-              </g>
-            );
-          })}
+              const volH = (candle.volume / metrics.maxVol) * VOL_H;
+              const volY = VOL_TOP + VOL_H - volH;
+              const isHovered = activeIndex === idx;
+              const showDateLabel = idx % labelStride === 0;
+
+              return (
+                <g
+                  key={`${timeframe}-${candle.date}`}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                  style={{ cursor: 'crosshair' }}
+                >
+                  {isHovered && (
+                    <>
+                      <rect
+                        x={PAD_LEFT + idx * stepX}
+                        y={PAD_TOP}
+                        width={stepX}
+                        height={CHART_H - PAD_TOP - PAD_BOTTOM}
+                        fill="var(--accent)"
+                        fillOpacity="0.08"
+                      />
+                      <line
+                        x1={centerX}
+                        y1={PAD_TOP}
+                        x2={centerX}
+                        y2={VOL_TOP + VOL_H}
+                        stroke="var(--accent)"
+                        strokeWidth="1"
+                        strokeDasharray="3 3"
+                      />
+                    </>
+                  )}
+
+                  <line x1={centerX} y1={highY} x2={centerX} y2={lowY} stroke={color} strokeWidth="1.2" />
+                  <rect x={centerX - bodyW / 2} y={bodyTop} width={bodyW} height={bodyHeight} fill={color} rx="1" />
+
+                  {candle.event && (
+                    <circle
+                      cx={centerX}
+                      cy={Math.max(PAD_TOP + 4, highY - 6)}
+                      r={isHovered ? 3.8 : 2.6}
+                      fill="var(--amber)"
+                      stroke="var(--bg)"
+                      strokeWidth="0.9"
+                    />
+                  )}
+
+                  <rect
+                    x={centerX - bodyW / 2}
+                    y={volY}
+                    width={bodyW}
+                    height={Math.max(2, volH)}
+                    fill={color}
+                    fillOpacity="0.45"
+                    rx="1"
+                  />
+
+                  {showDateLabel && (
+                    <text
+                      x={centerX}
+                      y={CHART_H - 4}
+                      textAnchor="middle"
+                      fill={isHovered ? 'var(--accent)' : 'var(--text-muted)'}
+                      fontSize="9.5"
+                      fontFamily="var(--font-mono)"
+                    >
+                      {formatAxisDate(candle.date, timeframe)}
+                    </text>
+                  )}
+
+                  <rect x={PAD_LEFT + idx * stepX} y={0} width={stepX} height={CHART_H} fill="transparent" />
+                </g>
+              );
+            })}
+          </g>
+
+          {drawProgress > 0 && drawProgress < 1 && (
+            <line
+              x1={PAD_LEFT + plotW * drawProgress}
+              y1={PAD_TOP}
+              x2={PAD_LEFT + plotW * drawProgress}
+              y2={VOL_TOP + VOL_H}
+              stroke="var(--accent)"
+              strokeWidth="1.4"
+              strokeOpacity="0.85"
+            />
+          )}
         </svg>
       </div>
     </div>

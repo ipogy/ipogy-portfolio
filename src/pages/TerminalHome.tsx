@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { LayoutGrid, Maximize2, Minimize2, Monitor } from 'lucide-react';
 import { useTerminal, type MonitorLayout } from '@/context/TerminalContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -13,11 +13,22 @@ import StockInspector from '@/components/StockInspector';
 import styles from './TerminalHome.module.css';
 
 const TerminalHome: React.FC = () => {
-  const { monitorLayout, setMonitorLayout, locale } = useTerminal();
+  const { monitorLayout, setMonitorLayout, locale, isBooting } = useTerminal();
+  const [showBootOverlay, setShowBootOverlay] = useState(isBooting);
+  const [bootFading, setBootFading] = useState(false);
   const isMobile = useIsMobile(900);
   const t = UI_TEXT[locale];
   const q = profileData.quote;
   const isUp = q.changePct >= 0;
+
+  useEffect(() => {
+    if (!isBooting && showBootOverlay) {
+      setBootFading(true);
+      const id = window.setTimeout(() => setShowBootOverlay(false), 240);
+      return () => window.clearTimeout(id);
+    }
+    return undefined;
+  }, [isBooting, showBootOverlay]);
 
   const monitorTabs: Array<{ id: MonitorLayout; code: string; shortName: string }> = [
     { id: 'quad', code: t.home.quadLabel, shortName: t.home.quadLabel },
@@ -37,6 +48,28 @@ const TerminalHome: React.FC = () => {
   return (
     <div className={styles.deskWrapper}>
       <PageTitle title={t.home.pageTitle} />
+
+      {showBootOverlay && (
+        <div
+          className={`${styles.bootOverlay} ${bootFading ? styles.bootOverlayFade : ''}`}
+          aria-hidden="true"
+        >
+          <div className={styles.bootCard}>
+            <div className={`${styles.bootHead} mono`}>
+              <span>IPOGY TERMINAL</span>
+              <span className={styles.bootBadge}>INIT</span>
+            </div>
+            <div className={styles.bootTrack}>
+              <div className={styles.bootBar} />
+            </div>
+            <div className={`${styles.bootSub} mono`}>
+              {locale === 'ja'
+                ? 'チャート・指標・板情報を同期中...'
+                : 'SYNCING CHART · INDICES · ORDER BOOK...'}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Streamlined Top Quote Bar */}
       <section className={styles.quoteBanner} aria-label="IPOGY Quote">

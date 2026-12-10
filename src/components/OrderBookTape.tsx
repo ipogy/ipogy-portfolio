@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, Pause, Play, Radio } from 'lucide-react';
 import { orderBookData } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
@@ -13,7 +13,15 @@ interface OrderBookTapeProps {
 }
 
 const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false }) => {
-  const { selectHolding, selectedSubject, locale } = useTerminal();
+  const {
+    selectHolding,
+    selectedSubject,
+    locale,
+    manualHoldUntil,
+    clearManualHold,
+    isDetailModalOpen,
+    isBooting,
+  } = useTerminal();
   const { events, liveConnected } = useGitHubTape();
   const isNarrow = useIsMobile(640);
   const isMobile = useIsMobile(900);
@@ -22,19 +30,54 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
   const [mobilePane, setMobilePane] = useState<'tape' | 'book'>('tape');
   const [tapeFilter, setTapeFilter] = useState<'ALL' | 'GITHUB' | 'MILESTONE'>('ALL');
   const [streamActive, setStreamActive] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
   const [pulseCursor, setPulseCursor] = useState(0);
+  const tapeListRef = useRef<HTMLDivElement>(null);
+  const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const hasAutoSteppedRef = useRef(false);
 
   const filteredTape = useMemo(() => {
     return events.filter((ev) => (tapeFilter === 'ALL' ? true : ev.source === tapeFilter));
   }, [events, tapeFilter]);
 
   useEffect(() => {
-    if (!streamActive || filteredTape.length === 0) return;
+    setPulseCursor(0);
+    hasAutoSteppedRef.current = false;
+  }, [tapeFilter]);
+
+  useEffect(() => {
+    if (!streamActive || isBooting || isHovering || isDetailModalOpen || filteredTape.length === 0) {
+      return;
+    }
     const id = window.setInterval(() => {
-      setPulseCursor((prev) => (prev + 1) % Math.min(filteredTape.length, 6));
-    }, 2600);
+      if (Date.now() < manualHoldUntil) return;
+      hasAutoSteppedRef.current = true;
+      setPulseCursor((prev) => (prev + 1) % filteredTape.length);
+    }, 2800);
     return () => window.clearInterval(id);
-  }, [streamActive, filteredTape.length]);
+  }, [streamActive, isBooting, isHovering, isDetailModalOpen, filteredTape.length, manualHoldUntil]);
+
+  useEffect(() => {
+    if (!hasAutoSteppedRef.current) return;
+    const activeEvent = filteredTape[pulseCursor];
+    if (!activeEvent) return;
+
+    selectHolding(activeEvent.ticker, false, { silent: true });
+
+    const container = tapeListRef.current;
+    const rowEl = rowRefs.current[pulseCursor];
+    if (container && rowEl && container.clientHeight > 0) {
+      const targetTop = Math.max(
+        0,
+        rowEl.offsetTop - container.clientHeight / 2 + rowEl.offsetHeight / 2
+      );
+      if (typeof container.scrollTo === 'function') {
+        container.scrollTo({ top: targetTop, behavior: 'smooth' });
+      } else {
+        container.scrollTop = targetTop;
+      }
+    }
+  }, [pulseCursor, filteredTape, selectHolding]);
 
   const asksOrdered = useMemo(() => [...orderBookData.asks].reverse(), []);
   const maxBookSize = useMemo(() => {
@@ -70,7 +113,9 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
     );
   };
 
-  const handleTapeClick = (ev: TapeEvent) => {
+  const handleTapeClick = (ev: TapeEvent, index: number) => {
+    hasAutoSteppedRef.current = false;
+    setPulseCursor(index);
     selectHolding(ev.ticker, openModalOnSelect || isMobile);
   };
 
@@ -78,7 +123,11 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
   const showTape = !isNarrow || mobilePane === 'tape';
 
   return (
-    <div className={styles.container}>
+    <div
+      className={styles.container}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
       {isNarrow && (
         <div className={styles.mobileSwitchBar}>
           <button
@@ -151,7 +200,11 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
               ))}
               <button
                 type="button"
-                onClick={() => setStreamActive((prev) => !prev)}
+                onClick={() => {
+                  const next = !streamActive;
+                  setStreamActive(next);
+                  if (next) clearManualHold();
+                }}
                 className={styles.miniBtn}
                 aria-label={streamActive ? 'Pause tape' : 'Play tape'}
               >
@@ -160,7 +213,7 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
             </div>
           </div>
 
-          <div className={styles.tapeList}>
+          <div ref={tapeListRef} className={styles.tapeList}>
             {filteredTape.map((ev, index) => {
               const isPulsed = streamActive && index === pulseCursor;
               const isSelected = selectedTicker === ev.ticker;
@@ -171,11 +224,14 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
               return (
                 <div
                   key={ev.id}
-                  onClick={() => handleTapeClick(ev)}
+                  ref={(el) => {
+                    rowRefs.current[index] = el;
+                  }}
+                  onClick={() => handleTapeClick(ev, index)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      handleTapeClick(ev);
+                      handleTapeClick(ev, index);
                     }
                   }}
                   role="button"

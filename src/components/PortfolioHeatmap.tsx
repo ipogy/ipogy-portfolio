@@ -45,8 +45,11 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
   const [colorMode, setColorMode] = useState<ColorMode>('sector');
   const [sectorFilter, setSectorFilter] = useState<'ALL' | SectorCategory>('ALL');
   const [hoveredItem, setHoveredItem] = useState<HoldingItem | null>(null);
+  const [tickFlashes, setTickFlashes] = useState<Record<string, 'green' | 'red'>>({});
+  const timeoutsRef = useRef<number[]>([]);
+  const expiresRef = useRef<Map<string, number>>(new Map());
 
-  const { selectedSubject, selectHolding, colorConvention, theme, locale } = useTerminal();
+  const { selectedSubject, selectHolding, colorConvention, theme, locale, isBooting } = useTerminal();
   const isMobile = useIsMobile(900);
   const isNarrow = useIsMobile(640);
   const t = UI_TEXT[locale];
@@ -93,6 +96,63 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
     }));
     return computeSquarifiedTreemap(inputs, size.width, size.height);
   }, [filteredHoldings, sizeMetric, size.width, size.height]);
+
+  useEffect(() => {
+    if (
+      isBooting ||
+      filteredHoldings.length === 0 ||
+      (typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return;
+    }
+
+    const triggerTick = () => {
+      const now = Date.now();
+      const burstCount = Math.random() < 0.4 ? 2 : 1;
+      const pool = filteredHoldings.filter((h) => (expiresRef.current.get(h.ticker) ?? 0) <= now);
+      if (pool.length === 0) return;
+
+      const pickedList: Array<{ ticker: string; color: 'green' | 'red' }> = [];
+      for (let i = 0; i < Math.min(burstCount, pool.length); i += 1) {
+        const pickIdx = Math.floor(Math.random() * pool.length);
+        const [picked] = pool.splice(pickIdx, 1);
+        const color: 'green' | 'red' = Math.random() < 0.5 ? 'green' : 'red';
+        expiresRef.current.set(picked.ticker, now + 620);
+        pickedList.push({ ticker: picked.ticker, color });
+      }
+
+      setTickFlashes((prev) => {
+        const next = { ...prev };
+        for (const item of pickedList) {
+          next[item.ticker] = item.color;
+        }
+        return next;
+      });
+
+      const clearId = window.setTimeout(() => {
+        const checkAt = Date.now();
+        setTickFlashes((prev) => {
+          const next = { ...prev };
+          for (const item of pickedList) {
+            if ((expiresRef.current.get(item.ticker) ?? 0) <= checkAt) {
+              delete next[item.ticker];
+            }
+          }
+          return next;
+        });
+      }, 640);
+      timeoutsRef.current.push(clearId);
+    };
+
+    const intervalId = window.setInterval(triggerTick, 460);
+    return () => {
+      window.clearInterval(intervalId);
+      timeoutsRef.current.forEach((id) => window.clearTimeout(id));
+      timeoutsRef.current = [];
+    };
+  }, [isBooting, filteredHoldings]);
 
   const renderTileThemeColors = (item: HoldingItem, isSelected: boolean) => {
     const sectorMeta = SECTOR_META[item.sector];
@@ -188,6 +248,13 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
             const fullName = pickText(item.name, locale);
             const metricVal = sizeMetric === 'weight' ? item.weight : item.activity;
             const isFlagship = metricVal >= 86;
+            const tickColor = tickFlashes[item.ticker];
+            const tickClass =
+              tickColor === 'green'
+                ? styles.tileTickGreen
+                : tickColor === 'red'
+                ? styles.tileTickRed
+                : '';
 
             return (
               <button
@@ -197,7 +264,7 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                 style={{ backgroundColor: bg, borderColor }}
                 className={`${styles.mobileTile} ${
                   isFlagship ? styles.mobileTileWide : ''
-                } ${isSelected ? styles.tileSelected : ''}`}
+                } ${isSelected ? styles.tileSelected : ''} ${tickClass}`}
                 title={`${item.ticker} · ${fullName} (+${item.changePct}%)`}
               >
                 <div className={styles.mobileTileTop}>
@@ -252,6 +319,13 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
             );
             const titleText = pickText(item.shortName, locale);
             const fullName = pickText(item.name, locale);
+            const tickColor = tickFlashes[item.ticker];
+            const tickClass =
+              tickColor === 'green'
+                ? styles.tileTickGreen
+                : tickColor === 'red'
+                ? styles.tileTickRed
+                : '';
 
             return (
               <button
@@ -268,7 +342,7 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                   backgroundColor: bg,
                   borderColor,
                 }}
-                className={`${styles.tile} ${isSelected ? styles.tileSelected : ''}`}
+                className={`${styles.tile} ${isSelected ? styles.tileSelected : ''} ${tickClass}`}
                 title={`${item.ticker} · ${fullName} (+${item.changePct}%)`}
               >
                 {isLargeTile && (

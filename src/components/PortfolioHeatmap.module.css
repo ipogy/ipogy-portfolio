@@ -101,6 +101,8 @@
 }
 
 .mobileTile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -165,6 +167,44 @@
 .tileSelected {
   box-shadow: inset 0 0 0 2px var(--accent);
   z-index: 5;
+}
+
+.tile::after,
+.mobileTile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.tileTickGreen::after {
+  background: rgba(16, 185, 129, 0.28);
+  box-shadow: inset 0 0 0 1.5px rgba(52, 211, 153, 0.92);
+  animation: tileFlashFade 620ms ease-out forwards;
+}
+
+.tileTickRed::after {
+  background: rgba(239, 68, 68, 0.28);
+  box-shadow: inset 0 0 0 1.5px rgba(248, 113, 113, 0.92);
+  animation: tileFlashFade 620ms ease-out forwards;
+}
+
+@keyframes tileFlashFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tileTickGreen::after,
+  .tileTickRed::after {
+    animation: none;
+  }
 }
 
 .tileWatermark {

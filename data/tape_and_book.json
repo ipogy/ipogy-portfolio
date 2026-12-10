@@ -132,8 +132,8 @@
       "ticker": "IPGY",
       "side": "DEPLOY",
       "title": {
-        "ja": "4枚モニター監視室 (/portfolio) 公開",
-        "en": "Launched 4-Monitor Trading Portfolio"
+        "ja": "ポートフォリオ監視室 (/portfolio) 公開",
+        "en": "Launched Trading Portfolio (/portfolio)"
       },
       "source": "MILESTONE"
     },

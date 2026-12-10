@@ -1,5 +1,5 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { act, render, screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { TerminalProvider } from '@/context/TerminalContext';
 import TerminalLayout from '@/layouts/TerminalLayout';
@@ -22,6 +22,10 @@ describe('IPOGY Trading Terminal', () => {
         })
       )
     );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('renders 4-monitor trading terminal, supports JA/EN toggle, and shows images on every tile', async () => {
@@ -51,8 +55,8 @@ describe('IPOGY Trading Terminal', () => {
     fireEvent.click(kzmlTile);
     expect(screen.getByRole('heading', { name: 'KazeMail' })).toBeInTheDocument();
 
-    const mon1 = screen.getByRole('region', { name: 'モチベーション & 指標' });
-    const mon4 = screen.getByRole('region', { name: '銘柄詳細 & フィード' });
+    const mon1 = screen.getByRole('region', { name: 'モチベーション' });
+    const mon4 = screen.getByRole('region', { name: '銘柄詳細' });
 
     // Click Chinese index card in Market Indices
     const zhCard = within(mon1).getByRole('button', { name: /ZH\/HSK6/i });
@@ -86,7 +90,37 @@ describe('IPOGY Trading Terminal', () => {
     // Switch monitor layout to MON-02 only
     fireEvent.click(screen.getByRole('button', { name: 'MON-02' }));
     expect(screen.getByRole('region', { name: 'ヒートマップ' })).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'モチベーション & 指標' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'モチベーション' })).not.toBeInTheDocument();
+  });
+
+  it('auto-scrolls tape and syncs StockInspector detail while keeping top-layer labels concise', () => {
+    vi.useFakeTimers();
+
+    render(
+      <TerminalProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route element={<TerminalLayout />}>
+              <Route path="/" element={<TerminalHome />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </TerminalProvider>
+    );
+
+    expect(screen.getByText('CS × 語学')).toBeInTheDocument();
+    expect(screen.queryByText(/4枚モニター監視室/)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '時限トレード' })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(800);
+    });
+
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+
+    expect(screen.getByRole('heading', { name: /Ipogy\.org/ })).toBeInTheDocument();
   });
 
   it('renders ipogy.org parity pages cleanly in active language', () => {

@@ -47,6 +47,12 @@ function repoToTicker(repoName: string): string {
     bookgen: 'BKGN',
     'bookgen-android': 'BKGN',
     'python-ja-zh-text-mining': 'TXMN',
+    hanyumock: 'HYMK',
+    autodiary: 'ATDR',
+    tsunagu: 'TSNG',
+    heatmap: 'HTMP',
+    blueslab: 'BLSL',
+    'pain-miner': 'MKRS',
   };
   if (map[short]) return map[short];
   const matched = holdingsData.find(
@@ -55,7 +61,7 @@ function repoToTicker(repoName: string): string {
       h.shortName.ja.toLowerCase().includes(short) ||
       short.includes(h.ticker.toLowerCase())
   );
-  return matched ? matched.ticker : short.slice(0, 4).toUpperCase();
+  return matched ? matched.ticker : 'IPGY';
 }
 
 function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
