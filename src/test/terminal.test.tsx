@@ -61,11 +61,16 @@ describe('IPOGY Trading Terminal', () => {
     // Click Chinese index card in Market Indices
     const zhCard = within(mon1).getByRole('button', { name: /ZH\/HSK6/i });
     fireEvent.click(zhCard);
-    expect(screen.getByRole('heading', { name: '中国語' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^中国語/ })).toBeInTheDocument();
 
     // Filter Market Indices to CERT group
     fireEvent.click(within(mon1).getByRole('button', { name: '資格' }));
-    expect(within(mon1).getByRole('button', { name: /FIN\/LIC/i })).toBeInTheDocument();
+    const finCard = within(mon1).getByRole('button', { name: /FIN\/LIC/i });
+    expect(finCard).toHaveTextContent('金融');
+    expect(finCard).toHaveTextContent('一種証券外務員 · FP3 · 簿記3');
+    const feCard = within(mon1).getByRole('button', { name: /CS\/FE/i });
+    expect(feCard).toHaveTextContent('情報');
+    expect(feCard).toHaveTextContent('基本情報技術者試験（IPA）');
 
     // Open Credentials tab in MON-04 Inspector
     fireEvent.click(within(mon4).getByRole('button', { name: '資格' }));
@@ -76,7 +81,7 @@ describe('IPOGY Trading Terminal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
     expect(document.documentElement.lang).toBe('en');
     expect(screen.getByRole('heading', { name: 'Portfolio Heatmap' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Chinese' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Chinese/ })).toBeInTheDocument();
 
     // Switch back EN -> JA
     fireEvent.click(screen.getByRole('button', { name: '日本語に切替' }));
