@@ -554,7 +554,7 @@
 
 .modalWindow {
   width: 100%;
-  max-width: 720px;
+  max-width: min(720px, calc(100vw - 1.5rem));
   max-height: 88vh;
   background: var(--surface);
   border: 1px solid var(--border-strong);
@@ -601,6 +601,26 @@
 }
 
 @media (max-width: 560px) {
+  .quoteHead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .quoteRight {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-left: 0;
+  }
+
+  .sparkRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
   .metricsGrid,
   .toolsGrid,
   .credGrid {

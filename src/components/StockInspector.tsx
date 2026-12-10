@@ -59,7 +59,7 @@ export const SubjectDetailBody: React.FC = () => {
 
           <div className={styles.quoteRight}>
             <div className={`${styles.priceBig} mono`}>
-              {idx.value} <small>{idx.unit}</small>
+              {pickText(idx.value, locale)} <small>{idx.unit}</small>
             </div>
             <div className={`mono ${isPositive ? 'upText' : 'downText'} ${styles.pctSmall}`}>
               {idx.delta} ({isPositive ? '+' : ''}

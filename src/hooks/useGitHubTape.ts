@@ -18,7 +18,7 @@ interface GitHubPublicEvent {
   };
 }
 
-const CACHE_KEY = 'ipogy_github_events_v1';
+const CACHE_KEY = 'ipogy_github_events_v2';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 function formatJstTimestamp(iso: string): string {
@@ -74,7 +74,9 @@ function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
       side: 'COMMIT',
       price: 'GH-PUSH',
       size: `${count}c`,
-      title: commitMsg ? `${repoShort}: ${commitMsg}` : `${repoShort} へコミットプッシュ`,
+      title: commitMsg
+        ? `${repoShort}: ${commitMsg}`
+        : { ja: `${repoShort} へプッシュ`, en: `Pushed to ${repoShort}` },
       source: 'GITHUB',
       url,
     };
@@ -89,22 +91,22 @@ function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
       side: 'RELEASE',
       price: tag,
       size: 'REL',
-      title: `${repoShort} ${tag} リリース公開`,
+      title: { ja: `${repoShort} ${tag} リリース`, en: `Released ${repoShort} ${tag}` },
       source: 'GITHUB',
       url,
     };
   }
 
   if (ev.type === 'CreateEvent') {
-    const refType = ev.payload?.ref_type || 'repo';
+    const ref = ev.payload?.ref || 'main';
     return {
       id: `gh-${ev.id}`,
       timestamp: ts,
       ticker,
       side: 'CREATE',
-      price: refType.toUpperCase(),
+      price: (ev.payload?.ref_type || 'repo').toUpperCase(),
       size: 'NEW',
-      title: `${repoShort} (${ev.payload?.ref || 'main'}) 作成`,
+      title: { ja: `${repoShort} (${ref}) 作成`, en: `Created ${repoShort} (${ref})` },
       source: 'GITHUB',
       url,
     };

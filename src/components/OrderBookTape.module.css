@@ -331,9 +331,21 @@
 
 @media (max-width: 560px) {
   .tapeRow {
-    grid-template-columns: 76px 38px 52px 1fr auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.45rem;
+    padding: 0.42rem 0.55rem;
   }
-  .tapeSize {
-    display: none;
+
+  .tapeTitle {
+    flex: 1 0 100%;
+    white-space: normal;
+    line-height: 1.35;
+    order: 5;
+  }
+
+  .tapeExtLink {
+    margin-left: auto;
   }
 }

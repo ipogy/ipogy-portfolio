@@ -83,7 +83,7 @@ const TerminalHeader: React.FC = () => {
       kind: 'index' as const,
       id: idx.symbol,
       symbol: idx.symbol,
-      price: idx.value,
+      price: typeof idx.value === 'string' ? idx.value : idx.value[locale],
       pct: idx.changePct,
     })),
     ...holdingsData.slice(0, 8).map((h) => ({

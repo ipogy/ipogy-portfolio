@@ -5,12 +5,13 @@
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+  overflow-x: clip;
 }
 
 /* Master Ticker Banner */
 .quoteBanner {
   display: grid;
-  grid-template-columns: minmax(220px, 1.05fr) minmax(280px, 1.35fr) minmax(240px, 1fr);
+  grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.35fr) minmax(220px, 1fr);
   gap: 0.65rem 1rem;
   align-items: center;
   padding: 0.75rem 0.9rem;
@@ -18,6 +19,11 @@
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+.quoteBanner > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .identityBlock {
@@ -29,6 +35,7 @@
 
 .identityText {
   min-width: 0;
+  flex: 1;
 }
 
 .avatar {
@@ -95,11 +102,13 @@
   padding: 0 0.55rem;
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
+  min-width: 0;
 }
 
 .priceBox {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .metricLabel {
@@ -129,13 +138,15 @@
 .statGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.28rem 0.75rem;
+  gap: 0.28rem 0.65rem;
   flex: 1;
+  min-width: 0;
 }
 
 .statGrid div {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .statGrid span {
@@ -147,6 +158,9 @@
 .statGrid strong {
   font-size: 0.7rem;
   color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Right Controls */
@@ -155,6 +169,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.4rem;
+  min-width: 0;
 }
 
 .monitorSwitcher {
@@ -162,12 +177,13 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.25rem;
+  max-width: 100%;
 }
 
 .monBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.26rem;
+  gap: 0.24rem;
   padding: 0.24rem 0.46rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -339,7 +355,7 @@
 
 @media (max-width: 900px) {
   .deskWrapper {
-    padding: 0.55rem 0.6rem 1.75rem;
+    padding: 0.5rem 0.55rem 1.75rem;
     gap: 0.55rem;
   }
 
@@ -348,21 +364,33 @@
     gap: 0.5rem;
   }
 
+  .quoteMetricsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .priceBox {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
   .quickNavPills {
     display: none;
   }
 
   .monitorSwitcher {
     width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.3rem;
   }
 
   .monBtn {
     white-space: nowrap;
-    padding: 0.34rem 0.58rem;
-    font-size: 0.72rem;
+    padding: 0.3rem 0.52rem;
+    font-size: 0.7rem;
   }
 
   .monitorsGrid {

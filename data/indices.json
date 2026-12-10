@@ -52,7 +52,7 @@
     "name": { "ja": "金融・会計資格", "en": "Finance Licenses" },
     "group": "CERT",
     "badge": { "ja": "一種証券外務員", "en": "JSDA Class-1" },
-    "value": "3冠",
+    "value": { "ja": "3冠", "en": "3x" },
     "unit": "LIC",
     "delta": "2026-10",
     "changePct": 14.5,

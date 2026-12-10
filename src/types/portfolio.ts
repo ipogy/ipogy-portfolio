@@ -44,7 +44,7 @@ export interface IndexItem {
   name: LocalizedText;
   group: 'LANGUAGE' | 'STACK' | 'CERT';
   badge: LocalizedText;
-  value: string;
+  value: LocalizedText | string;
   unit: string;
   delta: string;
   changePct: number;
