@@ -3,27 +3,32 @@ import { ArrowRight, Construction, ExternalLink } from 'lucide-react';
 import PageTitle from '@/components/PageTitle';
 import ScrollToTopLink from '@/components/ScrollToTopLink';
 import { useTerminal } from '@/context/TerminalContext';
+import { pickText, UI_TEXT } from '@/i18n/translations';
 import { assetUrl, servicesList, tsukurubakoApps } from '@/data/terminalData';
 import styles from './Services.module.css';
 
 const Services: React.FC = () => {
-  const { theme } = useTerminal();
+  const { theme, locale } = useTerminal();
+  const t = UI_TEXT[locale];
 
   return (
     <div className="page-container">
-      <PageTitle title="Services | IPOGY TERMINAL" />
+      <PageTitle title={t.services.pageTitle} />
 
       <div className={styles.servicesPage}>
         <header className={styles.header}>
-          <span className={`${styles.eyebrow} mono`}>PORTFOLIO &amp; SERVICES DESK</span>
-          <h1>Services</h1>
-          <p>公開中の Web ツール、開発中のプロジェクト、ブログ・技術発信の一覧です。</p>
+          <h1>{t.services.title}</h1>
+          <p>{t.services.subtitle}</p>
         </header>
 
-        <section className={styles.servicesList} aria-label="サービス一覧">
+        <section className={styles.servicesList} aria-label={t.services.title}>
           {servicesList.map((service) => {
             const isWip = service.status === 'wip' || !service.url;
             const isExternal = Boolean(service.external || service.url?.startsWith('http'));
+            const sName = pickText(service.name, locale);
+            const sDesc = pickText(service.description, locale);
+            const sBadge = pickText(service.badge, locale);
+            const sPrice = service.price ? pickText(service.price, locale) : '';
 
             const cardBody = (
               <>
@@ -34,7 +39,7 @@ const Services: React.FC = () => {
                   >
                     <img
                       src={assetUrl(service.image)}
-                      alt={`${service.name} のビジュアル`}
+                      alt={sName}
                       className={
                         service.imageFit === 'contain' ? styles.imageContain : styles.imageCover
                       }
@@ -44,15 +49,15 @@ const Services: React.FC = () => {
                   <div className={styles.cardBodyPadding}>
                     <div className={styles.metaRow}>
                       <span className={`${styles.badge} ${isWip ? styles.wipBadge : ''}`}>
-                        {service.badge}
+                        {sBadge}
                       </span>
-                      {service.price && service.displayPrice && (
-                        <span className={styles.priceBadge}>{service.price}</span>
+                      {sPrice && service.displayPrice && (
+                        <span className={styles.priceBadge}>{sPrice}</span>
                       )}
                     </div>
 
-                    <h3>{service.name}</h3>
-                    <p className={styles.description}>{service.description}</p>
+                    <h3>{sName}</h3>
+                    <p className={styles.description}>{sDesc}</p>
                   </div>
                 </div>
 
@@ -60,16 +65,16 @@ const Services: React.FC = () => {
                   {isWip ? (
                     <span className={styles.wipAction}>
                       <Construction size={15} />
-                      <span>現在制作中（近日公開）</span>
+                      <span>{t.services.wipLabel}</span>
                     </span>
                   ) : isExternal ? (
                     <span className={styles.actionButton}>
-                      <span>サイトを開く</span>
+                      <span>{t.services.openSite}</span>
                       <ExternalLink size={14} />
                     </span>
                   ) : (
                     <span className={styles.actionButton}>
-                      <span>詳しく見る</span>
+                      <span>{t.services.detail}</span>
                       <ArrowRight size={15} />
                     </span>
                   )}
@@ -111,12 +116,11 @@ const Services: React.FC = () => {
           })}
         </section>
 
-        {/* Tsukurubako Web Tools */}
         <section className={styles.toolsSection}>
           <div className={styles.toolsHeader}>
             <div>
-              <h2>ツクルバコ（公開中のWebツール）</h2>
-              <p>登録不要でブラウザからそのまま使えます</p>
+              <h2>{t.services.toolsHeading}</h2>
+              <p>{t.services.toolsSub}</p>
             </div>
             <a
               href="https://public.ipogy.org"
@@ -130,26 +134,29 @@ const Services: React.FC = () => {
           </div>
 
           <div className={styles.toolsGrid}>
-            {tsukurubakoApps.map((tool) => (
-              <a
-                key={tool.id}
-                href={tool.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.toolCard}
-              >
-                <div className={styles.toolTop}>
-                  <img
-                    src={assetUrl(theme === 'dark' ? tool.iconDark : tool.iconLight)}
-                    alt={`${tool.name} アイコン`}
-                    className={styles.toolIcon}
-                  />
-                  <span className={`${styles.toolTag} mono`}>{tool.tag}</span>
-                </div>
-                <h3>{tool.name}</h3>
-                <p>{tool.desc}</p>
-              </a>
-            ))}
+            {tsukurubakoApps.map((tool) => {
+              const tName = pickText(tool.name, locale);
+              return (
+                <a
+                  key={tool.id}
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.toolCard}
+                >
+                  <div className={styles.toolTop}>
+                    <img
+                      src={assetUrl(theme === 'dark' ? tool.iconDark : tool.iconLight)}
+                      alt={tName}
+                      className={styles.toolIcon}
+                    />
+                    <span className={`${styles.toolTag} mono`}>{pickText(tool.tag, locale)}</span>
+                  </div>
+                  <h3>{tName}</h3>
+                  <p>{pickText(tool.desc, locale)}</p>
+                </a>
+              );
+            })}
           </div>
         </section>
       </div>

@@ -24,7 +24,7 @@ describe('IPOGY Trading Terminal', () => {
     );
   });
 
-  it('renders 4-monitor trading terminal with images on every heatmap tile and interactive inspector', async () => {
+  it('renders 4-monitor trading terminal, supports JA/EN toggle, and shows images on every tile', async () => {
     render(
       <TerminalProvider>
         <MemoryRouter initialEntries={['/']}>
@@ -37,7 +37,7 @@ describe('IPOGY Trading Terminal', () => {
       </TerminalProvider>
     );
 
-    const heatmapGrid = screen.getByRole('grid', { name: 'ポートフォリオ・ヒートマップ' });
+    const heatmapGrid = screen.getByRole('grid', { name: 'ヒートマップ' });
     const tileButtons = within(heatmapGrid).getAllByRole('button');
     expect(tileButtons).toHaveLength(holdingsData.length);
     for (const tile of tileButtons) {
@@ -51,32 +51,45 @@ describe('IPOGY Trading Terminal', () => {
     fireEvent.click(kzmlTile);
     expect(screen.getByRole('heading', { name: 'KazeMail' })).toBeInTheDocument();
 
-    // Click Chinese HSK6 index card
-    const zhCard = screen.getByRole('button', { name: /中国語 \(HSK 6級 \/ HSKK高級\)/i });
+    const mon1 = screen.getByLabelText('チャート & 指標');
+    const mon4 = screen.getByLabelText('銘柄詳細 & フィード');
+
+    // Click Chinese index card in Market Indices
+    const zhCard = within(mon1).getByRole('button', { name: /ZH\/HSK6/i });
     fireEvent.click(zhCard);
-    expect(screen.getByRole('heading', { name: '中国語 (HSK 6級 / HSKK高級)' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '中国語' })).toBeInTheDocument();
 
     // Filter Market Indices to CERT group
-    fireEvent.click(screen.getByRole('button', { name: '資格' }));
-    expect(screen.getByRole('button', { name: /一種外務員/i })).toBeInTheDocument();
+    fireEvent.click(within(mon1).getByRole('button', { name: '資格' }));
+    expect(within(mon1).getByRole('button', { name: /FIN\/LIC/i })).toBeInTheDocument();
 
     // Open Credentials tab in MON-04 Inspector
-    fireEvent.click(screen.getByRole('button', { name: '保有資格' }));
+    fireEvent.click(within(mon4).getByRole('button', { name: '資格' }));
     expect(screen.getByText('一種証券外務員資格')).toBeInTheDocument();
-    expect(screen.getByText('基本情報技術者試験')).toBeInTheDocument();
+
+    // Select Detail tab back (or click tile) and switch language JA -> EN
+    fireEvent.click(within(mon4).getByRole('button', { name: /詳細/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(document.documentElement.lang).toBe('en');
+    expect(screen.getByRole('heading', { name: 'Portfolio Heatmap' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Chinese' })).toBeInTheDocument();
+
+    // Switch back EN -> JA
+    fireEvent.click(screen.getByRole('button', { name: '日本語に切替' }));
+    expect(document.documentElement.lang).toBe('ja');
 
     // Toggle JP/Global market color convention
-    const colorToggleBtn = screen.getByRole('button', { name: /JP 赤↑\/緑↓/i });
+    const colorToggleBtn = screen.getByRole('button', { name: /赤↑緑↓/i });
     fireEvent.click(colorToggleBtn);
     expect(document.documentElement.getAttribute('data-market-colors')).toBe('global');
 
     // Switch monitor layout to MON-02 only
     fireEvent.click(screen.getByRole('button', { name: 'MON-02' }));
-    expect(screen.getByLabelText('MON-02 ポートフォリオ・ヒートマップ')).toBeInTheDocument();
-    expect(screen.queryByLabelText('MON-01 チャートと指標パネル')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'ヒートマップ' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'チャート & 指標' })).not.toBeInTheDocument();
   });
 
-  it('renders ipogy.org parity pages (About with credentials, Services, Contact)', () => {
+  it('renders ipogy.org parity pages cleanly in active language', () => {
     render(
       <TerminalProvider>
         <MemoryRouter initialEntries={['/about']}>
@@ -86,9 +99,8 @@ describe('IPOGY Trading Terminal', () => {
         </MemoryRouter>
       </TerminalProvider>
     );
-    expect(screen.getByRole('heading', { name: 'About Ipogy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ipogy について' })).toBeInTheDocument();
     expect(screen.getByText('一種証券外務員資格')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Session ID/i })).toBeInTheDocument();
 
     render(
       <TerminalProvider>
@@ -99,7 +111,7 @@ describe('IPOGY Trading Terminal', () => {
         </MemoryRouter>
       </TerminalProvider>
     );
-    expect(screen.getByText('ツクルバコ（Webツール集）')).toBeInTheDocument();
+    expect(screen.getByText('ツクルバコ')).toBeInTheDocument();
     expect(screen.getByText('グルーヴ鍛錬所')).toBeInTheDocument();
 
     render(

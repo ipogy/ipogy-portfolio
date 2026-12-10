@@ -5,6 +5,29 @@
   height: 100%;
 }
 
+.mobileSwitchBar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.mobileTab {
+  padding: 0.38rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobileTabActive {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(45, 212, 191, 0.38);
+}
+
 .subPane {
   display: flex;
   flex-direction: column;

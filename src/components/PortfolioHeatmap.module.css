@@ -93,6 +93,12 @@
   border: 1px solid var(--border);
 }
 
+@media (max-width: 640px) {
+  .treemapStage {
+    min-height: 320px;
+  }
+}
+
 .tile {
   position: absolute;
   padding: 0;

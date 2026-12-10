@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { assetUrl, holdingsData, SECTOR_CATEGORIES, SECTOR_META } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
+import { useIsMobile } from '@/hooks/useIsMobile';
+import { pickText, SECTOR_LABELS, UI_TEXT } from '@/i18n/translations';
 import { computeSquarifiedTreemap } from '@/utils/treemap';
 import type { HoldingItem, SectorCategory } from '@/types/portfolio';
 import styles from './PortfolioHeatmap.module.css';
@@ -44,7 +46,9 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
   const [sectorFilter, setSectorFilter] = useState<'ALL' | SectorCategory>('ALL');
   const [hoveredItem, setHoveredItem] = useState<HoldingItem | null>(null);
 
-  const { selectedSubject, selectHolding, colorConvention, theme } = useTerminal();
+  const { selectedSubject, selectHolding, colorConvention, theme, locale } = useTerminal();
+  const isMobile = useIsMobile();
+  const t = UI_TEXT[locale];
 
   useEffect(() => {
     const el = containerRef.current;
@@ -90,7 +94,7 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
             onClick={() => setSectorFilter('ALL')}
             className={`${styles.pill} ${sectorFilter === 'ALL' ? styles.pillActive : ''}`}
           >
-            ALL ({holdingsData.length})
+            {t.heatmap.all} ({holdingsData.length})
           </button>
           {SECTOR_CATEGORIES.map((sec) => (
             <button
@@ -99,47 +103,44 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
               onClick={() => setSectorFilter(sec)}
               className={`${styles.pill} ${sectorFilter === sec ? styles.pillActive : ''}`}
             >
-              <span
-                className={styles.dot}
-                style={{ backgroundColor: SECTOR_META[sec].color }}
-              />
-              <span>{sec}</span>
+              <span className={styles.dot} style={{ backgroundColor: SECTOR_META[sec].color }} />
+              <span>{SECTOR_LABELS[sec]?.[locale] || sec}</span>
             </button>
           ))}
         </div>
 
         <div className={styles.modeSwitches}>
-          <div className={styles.segGroup} aria-label="面積基準">
+          <div className={styles.segGroup}>
             <button
               type="button"
               onClick={() => setSizeMetric('weight')}
               className={`${styles.segBtn} ${sizeMetric === 'weight' ? styles.segActive : ''}`}
             >
-              面積: 評価比重
+              {t.heatmap.sizeWeight}
             </button>
             <button
               type="button"
               onClick={() => setSizeMetric('activity')}
               className={`${styles.segBtn} ${sizeMetric === 'activity' ? styles.segActive : ''}`}
             >
-              面積: 開発活発度
+              {t.heatmap.sizeActivity}
             </button>
           </div>
 
-          <div className={styles.segGroup} aria-label="カラー基準">
+          <div className={styles.segGroup}>
             <button
               type="button"
               onClick={() => setColorMode('sector')}
               className={`${styles.segBtn} ${colorMode === 'sector' ? styles.segActive : ''}`}
             >
-              色: カテゴリ
+              {t.heatmap.colorSector}
             </button>
             <button
               type="button"
               onClick={() => setColorMode('momentum')}
               className={`${styles.segBtn} ${colorMode === 'momentum' ? styles.segActive : ''}`}
             >
-              色: 騰落率
+              {t.heatmap.colorMomentum}
             </button>
           </div>
         </div>
@@ -150,7 +151,7 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
         ref={containerRef}
         className={styles.treemapStage}
         role="grid"
-        aria-label="ポートフォリオ・ヒートマップ"
+        aria-label={t.home.mon2}
       >
         {rects.map((rect) => {
           const item = rect.data;
@@ -172,19 +173,21 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
             ? `${sectorMeta.color}88`
             : momStyle.border;
 
-          const showTitle = rect.width >= 82 && rect.height >= 50;
-          const showMeta = rect.width >= 112 && rect.height >= 76;
-          const isLargeTile = rect.width >= 108 && rect.height >= 70;
-          const isTinyTile = rect.width < 68 || rect.height < 46;
+          const showTitle = rect.width >= 76 && rect.height >= 48;
+          const showMeta = rect.width >= 106 && rect.height >= 72;
+          const isLargeTile = rect.width >= 102 && rect.height >= 66;
+          const isTinyTile = rect.width < 66 || rect.height < 44;
           const imgSrc = assetUrl(
             theme === 'light' && item.imageLight ? item.imageLight : item.image
           );
+          const titleText = pickText(item.shortName, locale);
+          const fullName = pickText(item.name, locale);
 
           return (
             <button
               key={rect.id}
               type="button"
-              onClick={() => selectHolding(item.ticker, openModalOnSelect)}
+              onClick={() => selectHolding(item.ticker, openModalOnSelect || isMobile)}
               onMouseEnter={() => setHoveredItem(item)}
               onMouseLeave={() => setHoveredItem(null)}
               style={{
@@ -196,16 +199,10 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                 borderColor,
               }}
               className={`${styles.tile} ${isSelected ? styles.tileSelected : ''}`}
-              title={`${item.ticker} · ${item.name} (+${item.changePct}%)`}
+              title={`${item.ticker} · ${fullName} (+${item.changePct}%)`}
             >
-              {/* Subtle corner artwork accent on larger tiles */}
               {isLargeTile && (
-                <img
-                  src={imgSrc}
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.tileWatermark}
-                />
+                <img src={imgSrc} alt="" aria-hidden="true" className={styles.tileWatermark} />
               )}
 
               <div className={styles.tileInner}>
@@ -213,7 +210,7 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                   <div className={styles.tileIdentity}>
                     <img
                       src={imgSrc}
-                      alt={item.shortName}
+                      alt={titleText}
                       className={`${styles.tileThumb} ${
                         isLargeTile
                           ? styles.tileThumbLg
@@ -224,18 +221,18 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                     />
                     <span className={`${styles.tileTicker} mono`}>{item.ticker}</span>
                   </div>
-                  {rect.width >= 84 && (
+                  {rect.width >= 82 && (
                     <span className={`${styles.tilePct} mono`}>
                       +{item.changePct.toFixed(1)}%
                     </span>
                   )}
                 </div>
 
-                {showTitle && <div className={styles.tileTitle}>{item.shortName}</div>}
+                {showTitle && <div className={styles.tileTitle}>{titleText}</div>}
 
                 {showMeta && (
                   <div className={styles.tileFooter}>
-                    <span>{sectorMeta.shortLabel}</span>
+                    <span>{sectorMeta[locale]}</span>
                     <span className="mono">{rect.sharePct.toFixed(1)}%</span>
                   </div>
                 )}
@@ -245,7 +242,6 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
         })}
       </div>
 
-      {/* Hover Status Footer */}
       <div className={styles.statusFooter}>
         {hoveredItem ? (
           <div className={styles.hoverReadout}>
@@ -259,20 +255,18 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
               className={styles.hoverThumb}
             />
             <span className={`${styles.hoverTicker} mono`}>{hoveredItem.ticker}</span>
-            <strong>{hoveredItem.name}</strong>
-            <span className={styles.hoverSector}>{hoveredItem.sector}</span>
+            <strong>{pickText(hoveredItem.name, locale)}</strong>
             <span className={`${hoveredItem.changePct >= 0 ? 'upText' : 'downText'} mono`}>
               +{hoveredItem.changePct.toFixed(1)}%
             </span>
           </div>
         ) : (
           <div className={styles.hoverHint}>
-            タイルをクリックすると詳細（銘柄情報）が開きます ·
-            {colorMode === 'momentum'
-              ? colorConvention === 'jp'
-                ? ' 日本式カラー（赤＝強気/上昇）'
-                : ' 国際式カラー（緑＝強気/上昇）'
-              : ' カテゴリ別セクター色分け'}
+            {colorMode === 'sector'
+              ? t.heatmap.hintSector
+              : colorConvention === 'jp'
+              ? t.heatmap.hintMomentumJp
+              : t.heatmap.hintMomentumGlb}
           </div>
         )}
       </div>

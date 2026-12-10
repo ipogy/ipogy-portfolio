@@ -1,3 +1,5 @@
+import type { LocalizedText } from '@/i18n/translations';
+
 export type SectorCategory =
   | '金融・トレード'
   | '開発・Android'
@@ -12,15 +14,15 @@ export interface HoldingLink {
 }
 
 export interface HoldingMetric {
-  label: string;
-  value: string;
+  label: LocalizedText | string;
+  value: LocalizedText | string;
 }
 
 export interface HoldingItem {
   ticker: string;
   code: string;
-  name: string;
-  shortName: string;
+  name: LocalizedText;
+  shortName: LocalizedText;
   sector: SectorCategory;
   status: string;
   weight: number;
@@ -30,8 +32,7 @@ export interface HoldingItem {
   year: string;
   image: string;
   imageLight?: string;
-  summary: string;
-  thesis: string;
+  summary: LocalizedText;
   stack: string[];
   metrics: HoldingMetric[];
   links: HoldingLink[];
@@ -40,14 +41,14 @@ export interface HoldingItem {
 
 export interface IndexItem {
   symbol: string;
-  name: string;
+  name: LocalizedText;
   group: 'LANGUAGE' | 'STACK' | 'CERT';
-  badge: string;
+  badge: LocalizedText;
   value: string;
   unit: string;
   delta: string;
   changePct: number;
-  summary: string;
+  summary: LocalizedText;
   tags: string[];
   sparkline: number[];
 }
@@ -59,7 +60,7 @@ export interface OhlcCandle {
   low: number;
   close: number;
   volume: number;
-  event?: string;
+  event?: LocalizedText;
 }
 
 export type TimeframeKey = '1M' | '1W' | '1D';
@@ -67,15 +68,12 @@ export type TimeframeKey = '1M' | '1W' | '1D';
 export interface OrderBookLevel {
   price: string;
   size: number;
-  label: string;
-  detail: string;
+  label: LocalizedText;
+  detail: LocalizedText;
   ticker: string;
 }
 
 export interface OrderBookData {
-  spreadLabel: string;
-  bestBid: string;
-  bestAsk: string;
   bids: OrderBookLevel[];
   asks: OrderBookLevel[];
 }
@@ -87,15 +85,15 @@ export interface TapeEvent {
   side: string;
   price: string;
   size: string;
-  title: string;
+  title: LocalizedText | string;
   source: 'MILESTONE' | 'GITHUB';
   url?: string;
 }
 
 export interface CredentialItem {
   code: string;
-  name: string;
-  result: string;
+  name: LocalizedText;
+  result: LocalizedText;
   date: string;
   category: 'IT' | 'FINANCE' | 'ENGLISH' | 'CHINESE';
 }
@@ -106,26 +104,23 @@ export interface ProfileData {
   exchange: string;
   name: string;
   handle: string;
-  tagline: string;
-  subtitle: string;
+  tagline: LocalizedText;
   avatar: string;
   banner: string;
   quote: {
     price: number;
     change: number;
     changePct: number;
-    open: number;
     high: number;
     low: number;
-    prevClose: number;
-    volume: number;
-    marketCapLabel: string;
-    perLabel: string;
-    pbrLabel: string;
-    roeLabel: string;
+    perLabel: LocalizedText;
+    pbrLabel: LocalizedText;
   };
-  introShort: string;
-  aboutParagraphs: string[];
+  introShort: LocalizedText;
+  aboutParagraphs: {
+    ja: string[];
+    en: string[];
+  };
   credentials: CredentialItem[];
   links: {
     mainSite: string;
@@ -144,32 +139,32 @@ export interface ProfileData {
   };
   deskSpecs: Array<{
     label: string;
-    role: string;
-    detail: string;
+    role: LocalizedText;
+    detail: LocalizedText;
   }>;
 }
 
 export interface TsukurubakoApp {
   id: string;
   ticker: string;
-  name: string;
-  desc: string;
+  name: LocalizedText | string;
+  desc: LocalizedText | string;
   url: string;
   iconLight: string;
   iconDark: string;
-  tag: string;
+  tag: LocalizedText | string;
 }
 
 export interface ServiceItem {
   id: string;
-  name: string;
-  description: string;
+  name: LocalizedText | string;
+  description: LocalizedText | string;
   url?: string;
   image: string;
   imageFit: 'cover' | 'contain';
   imageBg?: string;
-  badge: string;
-  price?: string;
+  badge: LocalizedText | string;
+  price?: LocalizedText | string;
   displayPrice?: boolean;
   external?: boolean;
   status?: 'live' | 'wip';

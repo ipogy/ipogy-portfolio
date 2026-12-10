@@ -1,158 +1,194 @@
 [
   {
     "symbol": "JA/JPX",
-    "name": "日本語 (Japanese)",
+    "name": { "ja": "日本語", "en": "Japanese" },
     "group": "LANGUAGE",
-    "badge": "NATIVE",
+    "badge": { "ja": "母語", "en": "NATIVE" },
     "value": "100.0",
     "unit": "IDX",
     "delta": "+0.0",
     "changePct": 0.4,
-    "summary": "母語レベル。技術記事（Qiita/Zenn/Ipogy Blog）、システム要件定義書、UIマイクロコピー設計まで一貫して担当。",
-    "tags": ["母語", "技術設計書", "ブログ執筆"],
+    "summary": {
+      "ja": "技術記事執筆・仕様設計・UIコピー全般を担当。",
+      "en": "Native fluency for specs, tech writing, and UI copy."
+    },
+    "tags": ["Native", "Qiita / Zenn"],
     "sparkline": [98, 99, 99, 100, 100, 100, 100, 100]
   },
   {
     "symbol": "ZH/HSK6",
-    "name": "中国語 (HSK 6級 / HSKK高級)",
+    "name": { "ja": "中国語", "en": "Chinese" },
     "group": "LANGUAGE",
-    "badge": "HSK 6級 · 高級",
+    "badge": { "ja": "HSK6 · HSKK高級", "en": "HSK6 · HSKK Adv" },
     "value": "207",
     "unit": "/300",
-    "delta": "+6級達成",
+    "delta": "2026-09",
     "changePct": 8.4,
-    "summary": "2023年12月に HSK 5級（225/300点）、2026年9月に HSK 6級（207/300点・6割以上の合格基準達成）および HSKK 高級に合格。HanyuMock HSK 模試アプリや日中テキストマイニング、CPOP発信に応用。",
-    "tags": ["HSK6級 207点(2026-09)", "HSKK高級(2026-09)", "HSK5級 225点(2023-12)"],
+    "summary": {
+      "ja": "HSK 5級(225点)→6級(207点/合格基準)＆HSKK高級合格。HanyuMockや日中NLPへ応用。",
+      "en": "HSK 5 (225) → HSK 6 (207/300) & HSKK Advanced passed (2026-09)."
+    },
+    "tags": ["HSK 6級 (207)", "HSKK高級", "HSK 5級 (225)"],
     "sparkline": [140, 165, 188, 225, 195, 200, 204, 207]
   },
   {
     "symbol": "EN/TOEIC",
-    "name": "英語 (TOEIC 780 / TOEFL 570)",
+    "name": { "ja": "英語", "en": "English" },
     "group": "LANGUAGE",
-    "badge": "IP 780",
+    "badge": { "ja": "IP 780", "en": "TOEIC 780" },
     "value": "780",
     "unit": "PTS",
     "delta": "+35pt",
     "changePct": 4.7,
-    "summary": "英検準1級（2022年12月）取得後、TOEIC L&R で 745点（2025年12月）→ 755点（2026年9月 IP）→ 780点（2026年12月 IP）と連続更新。TOEFL ITP 570点取得。一次資料読解や LinguaMock IP 開発に直結。",
-    "tags": ["TOEIC IP 780(2026-12)", "TOEFL ITP 570", "英検準1級(2022-12)"],
+    "summary": {
+      "ja": "英検準1級・TOEFL ITP 570点。TOEIC 745→755→780点（2026-12）と伸長。",
+      "en": "EIKEN Pre-1, TOEFL ITP 570, TOEIC IP 745→755→780 (2026-12)."
+    },
+    "tags": ["TOEIC 780", "TOEFL ITP 570", "英検準1級"],
     "sparkline": [640, 680, 710, 745, 748, 755, 768, 780]
   },
   {
     "symbol": "FIN/LIC",
-    "name": "金融・会計 (一種外務員/FP3/簿記3)",
+    "name": { "ja": "金融・会計資格", "en": "Finance Licenses" },
     "group": "CERT",
-    "badge": "外務員一種",
+    "badge": { "ja": "一種証券外務員", "en": "JSDA Class-1" },
     "value": "3冠",
     "unit": "LIC",
-    "delta": "+外務員",
+    "delta": "2026-10",
     "changePct": 14.5,
-    "summary": "日商簿記検定 3級（2025年1月）、FP技能士 3級（2025年12月）、一種証券外務員資格（2026年10月）を取得。金融商品・デリバティブ・会計知識を時限トレードや簿記図観へ実装。",
-    "tags": ["一種証券外務員(2026-10)", "FP3級(2025-12)", "日商簿記3級(2025-01)"],
+    "summary": {
+      "ja": "日商簿記3級(2025-01)・FP3級(2025-12)・一種証券外務員(2026-10)取得。",
+      "en": "Boki-3 (2025-01), FP-3 (2025-12), JSDA Class-1 (2026-10)."
+    },
+    "tags": ["一種証券外務員", "FP3級", "日商簿記3級"],
     "sparkline": [30, 45, 55, 65, 72, 82, 92, 100]
   },
   {
     "symbol": "CS/FE",
-    "name": "基本情報技術者 (FE)",
+    "name": { "ja": "基本情報技術者", "en": "FE Engineer Exam" },
     "group": "CERT",
-    "badge": "合格 2024-12",
+    "badge": { "ja": "2024-12 合格", "en": "Passed 2024-12" },
     "value": "PASS",
     "unit": "IPA",
     "delta": "2024-12",
     "changePct": 9.8,
-    "summary": "2024年12月 基本情報技術者試験（FE）合格。計算機基礎・ネットワーク・セキュリティ・データベース設計の土台として個人開発と業務実装を支える。",
-    "tags": ["基本情報技術者(2024-12)", "セキュリティ", "DB/ネットワーク"],
+    "summary": {
+      "ja": "2024年12月合格。DB・セキュリティ・ネットワークの基礎を業務と個人開発へ適用。",
+      "en": "Passed IPA Fundamental IT Engineer Exam (2024-12)."
+    },
+    "tags": ["FE (2024-12)", "Security", "RDB"],
     "sparkline": [50, 58, 65, 74, 82, 88, 94, 100]
   },
   {
     "symbol": "KT/CMP",
-    "name": "Kotlin / Jetpack Compose",
+    "name": "Kotlin / Compose",
     "group": "STACK",
-    "badge": "PRIMARY",
+    "badge": { "ja": "主力", "en": "PRIMARY" },
     "value": "96.4",
     "unit": "PTS",
     "delta": "+12.8",
     "changePct": 15.3,
-    "summary": "Compose M3 / Navigation 3 / Room + SQLCipher / ML Kit / WorkManager / Robolectric・ktlint・Detekt完備の主力Android開発スタック。",
-    "tags": ["Compose M3", "Navigation 3", "Room", "android-core"],
+    "summary": {
+      "ja": "Compose M3 / Navigation 3 / Room + SQLCipher / ML Kit で主力Android群を開発。",
+      "en": "Compose M3, Navigation 3, Room/SQLCipher, and ML Kit apps."
+    },
+    "tags": ["Compose M3", "Navigation 3", "Room"],
     "sparkline": [54, 62, 70, 76, 82, 88, 93, 96.4]
   },
   {
     "symbol": "TS/RCT",
     "name": "TypeScript / React",
     "group": "STACK",
-    "badge": "PRIMARY",
+    "badge": { "ja": "主力", "en": "PRIMARY" },
     "value": "91.8",
     "unit": "PTS",
     "delta": "+9.4",
     "changePct": 11.4,
-    "summary": "React 19 + Vite + TypeScriptによる高密度SPA、データ可視化UI、管理CMSフロントエンド構築。",
-    "tags": ["React 19", "TypeScript", "Vite", "SVG/Canvas"],
+    "summary": {
+      "ja": "React 19 + Vite でターミナルUI・ヒートマップ・CMS フロントを構築。",
+      "en": "React 19 + Vite dashboards, treemaps, and CMS frontends."
+    },
+    "tags": ["React 19", "TypeScript", "Vite"],
     "sparkline": [60, 66, 71, 75, 80, 85, 89, 91.8]
   },
   {
     "symbol": "PY/NLP",
-    "name": "Python (NLP・テキストマイニング)",
+    "name": { "ja": "Python / NLP分析", "en": "Python / NLP" },
     "group": "STACK",
-    "badge": "NLP / QUANT",
+    "badge": { "ja": "NLP・市場", "en": "NLP / QUANT" },
     "value": "90.5",
     "unit": "PTS",
     "delta": "+11.8",
     "changePct": 14.9,
-    "summary": "自作テキストマイニングツール開発、自然言語処理（NLP）、共起ネットワーク分析、感情分析、さらに Streamlit / Plotly による市場ヒートマップ構築を担当。",
-    "tags": ["自作テキストマイニング", "共起ネットワーク", "感情分析", "Streamlit"],
+    "summary": {
+      "ja": "自作テキストマイニング・自然言語処理・共起ネットワーク・感情分析・市場ヒートマップ。",
+      "en": "Custom NLP text mining, co-occurrence networks, sentiment & heatmaps."
+    },
+    "tags": ["テキストマイニング", "共起ネットワーク", "感情分析"],
     "sparkline": [54, 62, 69, 75, 80, 84, 88, 90.5]
   },
   {
     "symbol": "PHP/BIZ",
-    "name": "PHP 8 / MySQL (業務実装)",
+    "name": { "ja": "PHP 8 / MySQL", "en": "PHP 8 / MySQL" },
     "group": "STACK",
-    "badge": "実務・本番",
+    "badge": { "ja": "実務・本番", "en": "PROD / WORK" },
     "value": "88.2",
     "unit": "PTS",
     "delta": "+8.6",
     "changePct": 10.8,
-    "summary": "クリニック業務管理用ソフトウェアの実装・開発経験を持ち、Ipogy API（JWT + 2FA OTP）・AI面接 BtoBtoC・Tsunagu バックエンドを本番運用。",
-    "tags": ["クリニック業務管理", "PHP 8 / PDO", "MySQL", "JWT + 2FA"],
+    "summary": {
+      "ja": "クリニック業務管理ソフトウェアの実装経験、および JWT+2FA API の本番運用。",
+      "en": "Clinic ops software development and production JWT+2FA APIs."
+    },
+    "tags": ["クリニック業務管理", "PHP 8", "MySQL"],
     "sparkline": [56, 62, 68, 73, 78, 82, 85, 88.2]
   },
   {
     "symbol": "CPP/ALG",
-    "name": "C / C++ (競プロ・基礎工学)",
+    "name": { "ja": "C / C++", "en": "C / C++" },
     "group": "STACK",
-    "badge": "ALGO",
+    "badge": { "ja": "競プロ・基礎工学", "en": "ALGO / CP" },
     "value": "78.4",
     "unit": "PTS",
     "delta": "+4.2",
     "changePct": 5.7,
-    "summary": "競技プログラミングおよび基礎工学部のアルゴリズム課題での実装経験。データ構造・計算量最適化・Simulate_Battle_Royale_CLI 開発の礎。",
-    "tags": ["競技プログラミング", "基礎工学部課題", "C / C++", "アルゴリズム"],
+    "summary": {
+      "ja": "競技プログラミングおよび基礎工学部のアルゴリズム課題での実装経験。",
+      "en": "Competitive programming & engineering school algorithm labs."
+    },
+    "tags": ["競技プログラミング", "基礎工学部", "CLI"],
     "sparkline": [58, 62, 66, 70, 72, 74, 76, 78.4]
   },
   {
     "symbol": "RS/FFI",
     "name": "Rust / UniFFI",
     "group": "STACK",
-    "badge": "NATIVE",
+    "badge": { "ja": "ネイティブ", "en": "NATIVE" },
     "value": "74.3",
     "unit": "PTS",
     "delta": "+8.1",
     "changePct": 12.2,
-    "summary": "KazeMail・BookGen Androidにおいて、通信・暗号化・ドキュメント処理の中核をUniFFI経由でAndroidへ統合。",
-    "tags": ["Rust", "UniFFI", "KazeMail", "BookGen"],
+    "summary": {
+      "ja": "KazeMail・BookGen Android のネイティブコアを UniFFI 経由で統合。",
+      "en": "Native core modules bridged via UniFFI for KazeMail & BookGen."
+    },
+    "tags": ["Rust", "UniFFI", "KazeMail"],
     "sparkline": [34, 42, 49, 55, 61, 66, 71, 74.3]
   },
   {
     "symbol": "EO/LAB",
-    "name": "エスペラント (Esperanto)",
+    "name": { "ja": "エスペラント", "en": "Esperanto" },
     "group": "LANGUAGE",
-    "badge": "R&D",
+    "badge": { "ja": "実験", "en": "LAB" },
     "value": "48.0",
     "unit": "IDX",
     "delta": "+1.5",
     "changePct": 3.2,
-    "summary": "Phaserを用いた語学ゲームプロトタイプなど、言語構造への関心から実験的に取り組んでいるサブ言語領域。",
-    "tags": ["Phaserゲーム試作", "人工言語"],
+    "summary": {
+      "ja": "Phaser 語学ゲーム試作などの実験的取り組み。",
+      "en": "Experimental language game prototypes with Phaser."
+    },
+    "tags": ["Phaser", "R&D"],
     "sparkline": [32, 35, 38, 40, 42, 44, 46, 48]
   }
 ]

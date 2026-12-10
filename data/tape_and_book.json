@@ -1,21 +1,18 @@
 {
   "orderBook": {
-    "spreadLabel": "CS × LANGUAGE × FINANCE SPREAD",
-    "bestBid": "Android / React / PHP業務 / Python NLP",
-    "bestAsk": "Rust Native / Quant / Local-First AI",
     "bids": [
-      { "price": "4040", "size": 96, "label": "Kotlin + Jetpack Compose M3", "detail": "Period Trader / KazeMail / AutoDiary / LinguaMock / HanyuMock", "ticker": "PTRD" },
-      { "price": "4020", "size": 92, "label": "Python NLP (共起ネットワーク・感情分析)", "detail": "自作テキストマイニング・Pain Miner・市場ヒートマップ", "ticker": "TXMN" },
-      { "price": "4000", "size": 90, "label": "PHP 8 + MySQL (クリニック業務実装・API)", "detail": "クリニック業務管理ソフト経験 / JWT+OTP / AI面接", "ticker": "CLNC" },
-      { "price": "3980", "size": 88, "label": "C / C++ 競プロ & 基礎工学部アルゴリズム", "detail": "計算量最適化 / データ構造 / CLIシミュレーション", "ticker": "CPPA" },
-      { "price": "3960", "size": 86, "label": "3言語×金融資格 (HSK6・TOEIC780・外務員1種)", "detail": "HSKK高級 / TOEFL ITP 570 / FP3級 / 簿記3級 / FE", "ticker": "LGMK" }
+      { "price": "4040", "size": 96, "label": { "ja": "Kotlin + Compose M3", "en": "Kotlin + Compose M3" }, "detail": { "ja": "Android アプリ開発", "en": "Android Engineering" }, "ticker": "PTRD" },
+      { "price": "4020", "size": 92, "label": { "ja": "Python NLP・共起/感情分析", "en": "Python NLP & Mining" }, "detail": { "ja": "テキストマイニング・可視化", "en": "NLP & Heatmaps" }, "ticker": "TXMN" },
+      { "price": "4000", "size": 90, "label": { "ja": "PHP 業務ソフト・API構築", "en": "PHP Business Ops & API" }, "detail": { "ja": "クリニック業務管理経験", "en": "Clinic Ops & REST API" }, "ticker": "CLNC" },
+      { "price": "3980", "size": 88, "label": { "ja": "C / C++ 競プロ・アルゴリズム", "en": "C / C++ Algorithms" }, "detail": { "ja": "基礎工学部課題・競プロ", "en": "Competitive Prog & CS" }, "ticker": "CPPA" },
+      { "price": "3960", "size": 86, "label": { "ja": "3言語 × 金融資格群", "en": "3 Languages × Finance" }, "detail": { "ja": "HSK6・TOEIC780・外務員1種", "en": "HSK6 / TOEIC780 / JSDA-1" }, "ticker": "LGMK" }
     ],
     "asks": [
-      { "price": "4060", "size": 74, "label": "Rust + UniFFI モバイルネイティブコア", "detail": "KazeMail / BookGen Android 暗号・通信高速化", "ticker": "KZML" },
-      { "price": "4080", "size": 78, "label": "端末内AI (Gemini Nano / ML Kit)", "detail": "完全ローカル完結のプライバシー重視パイプライン", "ticker": "ATDR" },
-      { "price": "4100", "size": 84, "label": "マルチアセット金融シミュレーション", "detail": "イールドカーブ / バックテスト / 税制モデル", "ticker": "PTRD" },
-      { "price": "4120", "size": 68, "label": "連絡帳・OCR名寄せ暗号化同期", "detail": "Tsunagu モバイル＋サーバー統合基盤", "ticker": "TSNG" },
-      { "price": "4150", "size": 65, "label": "市場ペイン定量リサーチ (Go/No-Go)", "detail": "Play/GitHubレビュー共起分析からの製品企画", "ticker": "MKRS" }
+      { "price": "4060", "size": 74, "label": { "ja": "Rust + UniFFI コア", "en": "Rust + UniFFI Core" }, "detail": { "ja": "KazeMail / BookGen", "en": "Mobile Native Core" }, "ticker": "KZML" },
+      { "price": "4080", "size": 78, "label": { "ja": "端末内AI (Gemini Nano)", "en": "On-Device AI (ML Kit)" }, "detail": { "ja": "AutoDiary ローカルAI", "en": "Local-First Pipeline" }, "ticker": "ATDR" },
+      { "price": "4100", "size": 84, "label": { "ja": "マルチアセット検証", "en": "Multi-Asset Quant" }, "detail": { "ja": "時限トレード拡張", "en": "Yield & FX Models" }, "ticker": "PTRD" },
+      { "price": "4120", "size": 68, "label": { "ja": "連絡帳 OCR 同期", "en": "OCR Contact Sync" }, "detail": { "ja": "Tsunagu 基盤", "en": "Tsunagu Stack" }, "ticker": "TSNG" },
+      { "price": "4150", "size": 65, "label": { "ja": "市場ペイン定量分析", "en": "Market Pain Research" }, "detail": { "ja": "Pain Miner CLI", "en": "Review Co-occurrence" }, "ticker": "MKRS" }
     ]
   },
   "milestones": [
@@ -26,7 +23,7 @@
       "side": "DEPLOY",
       "price": "4040",
       "size": "+6.45%",
-      "title": "4枚モニター型ポートフォリオ監視室 (/portfolio) 構築＆Star8展開",
+      "title": { "ja": "4枚モニター監視室 (/portfolio) 公開", "en": "Launched 4-Monitor Trading Portfolio" },
       "source": "MILESTONE"
     },
     {
@@ -36,7 +33,7 @@
       "side": "RELEASE",
       "price": "4025",
       "size": "PHP8",
-      "title": "ipogy.org バックエンドをPHP 8 + MySQL (JWT + 2FA OTP) へ刷新",
+      "title": { "ja": "ipogy.org API を PHP 8 + 2FA OTP へ刷新", "en": "Migrated ipogy.org API to PHP 8 + 2FA" },
       "source": "MILESTONE"
     },
     {
@@ -46,7 +43,7 @@
       "side": "CERT",
       "price": "780",
       "size": "+25pt",
-      "title": "TOEIC L&R IPテスト 780点取得（745→755→780 連続更新）",
+      "title": { "ja": "TOEIC IP 780点達成（745→755→780）", "en": "TOEIC L&R IP 780 (745→755→780)" },
       "source": "MILESTONE"
     },
     {
@@ -56,7 +53,7 @@
       "side": "RESEARCH",
       "price": "4010",
       "size": "NLP",
-      "title": "Python共起ネットワーク・Pain MinerでAndroid業務ツール市場調査完了",
+      "title": { "ja": "共起ネットワーク CLI で市場調査レポート作成", "en": "Published Android market pain NLP report" },
       "source": "MILESTONE"
     },
     {
@@ -66,7 +63,7 @@
       "side": "RELEASE",
       "price": "3795",
       "size": "4MKT",
-      "title": "時限トレード (Period Trader) 2007-2026実データ搭載版を公開",
+      "title": { "ja": "時限トレード 2007–2026 実データ版を公開", "en": "Released Period Trader (2007–2026 data)" },
       "source": "MILESTONE"
     },
     {
@@ -76,7 +73,7 @@
       "side": "RELEASE",
       "price": "3690",
       "size": "RUST",
-      "title": "KazeMail（Compose M3 + SQLCipher + Rust UniFFI）公開",
+      "title": { "ja": "KazeMail (Compose M3 + Rust UniFFI) 公開", "en": "Released KazeMail (Kotlin + Rust UniFFI)" },
       "source": "MILESTONE"
     },
     {
@@ -86,7 +83,7 @@
       "side": "CERT",
       "price": "SEC-1",
       "size": "PASS",
-      "title": "一種証券外務員資格 取得（金融・市場知識をプロダクトへ直結）",
+      "title": { "ja": "一種証券外務員資格 取得", "en": "Obtained JSDA Class-1 Sales Rep License" },
       "source": "MILESTONE"
     },
     {
@@ -96,7 +93,7 @@
       "side": "CERT",
       "price": "207",
       "size": "HSK6",
-      "title": "HSK 6級 (207/300)・HSKK 高級 合格・TOEIC IP 755点達成",
+      "title": { "ja": "HSK 6級 (207/300)・HSKK 高級・TOEIC 755点", "en": "HSK 6 (207/300), HSKK Adv & TOEIC 755" },
       "source": "MILESTONE"
     },
     {
@@ -106,7 +103,7 @@
       "side": "CERT",
       "price": "745",
       "size": "FP3",
-      "title": "TOEIC L&R 745点・FP技能士 3級 合格",
+      "title": { "ja": "TOEIC 745点・FP技能士 3級 合格", "en": "TOEIC 745 & FP Grade 3 Passed" },
       "source": "MILESTONE"
     },
     {
@@ -116,7 +113,7 @@
       "side": "OSS",
       "price": "2150",
       "size": "NLP",
-      "title": "Python 自作テキストマイニング（感情分析・共起分析）公開",
+      "title": { "ja": "Python 自作テキストマイニングツール公開", "en": "Open-sourced JA-ZH Python Text Mining" },
       "source": "MILESTONE"
     },
     {
@@ -126,7 +123,7 @@
       "side": "CERT",
       "price": "BOKI3",
       "size": "PASS",
-      "title": "日商簿記検定 3級 合格（後の「簿記図観」開発へ接続）",
+      "title": { "ja": "日商簿記検定 3級 合格", "en": "Nissho Bookkeeping Grade 3 Passed" },
       "source": "MILESTONE"
     },
     {
@@ -136,7 +133,7 @@
       "side": "CERT",
       "price": "FE",
       "size": "PASS",
-      "title": "基本情報技術者試験 合格（2023-12 HSK 5級 225/300・2022-12 英検準1級）",
+      "title": { "ja": "基本情報技術者 合格 (2023 HSK5 / 2022 英検準1級)", "en": "FE Passed (2023 HSK5 / 2022 EIKEN Pre-1)" },
       "source": "MILESTONE"
     }
   ]

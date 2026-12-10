@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   ExternalLink,
+  Languages,
   Menu,
   Moon,
   Sun,
@@ -12,18 +13,10 @@ import {
   Play,
 } from 'lucide-react';
 import { useTerminal } from '@/context/TerminalContext';
+import { UI_TEXT } from '@/i18n/translations';
 import { assetUrl, holdingsData, indicesData, profileData } from '@/data/terminalData';
 import ScrollToTopLink from './ScrollToTopLink';
 import styles from './TerminalHeader.module.css';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'TERMINAL', jp: '監視室' },
-  { to: '/about', label: 'ABOUT', jp: '銘柄概要' },
-  { to: '/services', label: 'SERVICES', jp: '事業一覧' },
-  { to: '/blog', label: 'BLOG', jp: '記事' },
-  { to: '/contact', label: 'CONTACT', jp: '注文/相談' },
-  { to: '/admin', label: 'ADMIN', jp: '管理' },
-];
 
 function getJstClock(): string {
   return new Intl.DateTimeFormat('ja-JP', {
@@ -37,6 +30,8 @@ function getJstClock(): string {
 
 const TerminalHeader: React.FC = () => {
   const {
+    locale,
+    toggleLocale,
     theme,
     toggleTheme,
     colorConvention,
@@ -50,6 +45,17 @@ const TerminalHeader: React.FC = () => {
   const [jstClock, setJstClock] = useState(getJstClock);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const t = UI_TEXT[locale];
+
+  const navItems = [
+    { to: '/', label: t.nav.terminal },
+    { to: '/about', label: t.nav.about },
+    { to: '/services', label: t.nav.services },
+    { to: '/blog', label: t.nav.blog },
+    { to: '/contact', label: t.nav.contact },
+    { to: '/admin', label: t.nav.admin },
+  ];
 
   useEffect(() => {
     setMenuOpen(false);
@@ -112,34 +118,31 @@ const TerminalHeader: React.FC = () => {
                 className={styles.brandIcon}
               />
               <div className={styles.brandTextGroup}>
-                <span className={styles.brandTitle}>IPOGY TERMINAL</span>
-                <span className={styles.brandCode}>
-                  {profileData.code} · {profileData.exchange}
-                </span>
+                <span className={styles.brandTitle}>IPOGY</span>
+                <span className={styles.brandCode}>{profileData.code}</span>
               </div>
             </Link>
 
-            <div className={styles.liveBadge} title="4-Monitor Trading & Dev Environment">
+            <div className={styles.liveBadge}>
               <span className={styles.liveDot} />
-              <span>DESK OPEN</span>
-              <span className={`${styles.clockText} mono`}>{jstClock} JST</span>
+              <span>{t.header.deskOpen}</span>
+              <span className={`${styles.clockText} mono`}>{jstClock}</span>
             </div>
           </div>
 
           <nav
             className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
-            aria-label="メインナビゲーション"
+            aria-label="Main Navigation"
           >
             <ul>
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.to}>
                   <ScrollToTopLink
                     to={item.to}
                     className={`${styles.navLink} ${isActive(item.to) ? styles.navActive : ''}`}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span className={styles.navCode}>{item.label}</span>
-                    <span className={styles.navJp}>{item.jp}</span>
+                    <span>{item.label}</span>
                   </ScrollToTopLink>
                 </li>
               ))}
@@ -151,7 +154,7 @@ const TerminalHeader: React.FC = () => {
                   className={styles.extNavLink}
                   onClick={() => setMenuOpen(false)}
                 >
-                  <span>ツクルバコ</span>
+                  <span>{t.nav.tools}</span>
                   <ExternalLink size={12} />
                 </a>
               </li>
@@ -161,17 +164,26 @@ const TerminalHeader: React.FC = () => {
           <div className={styles.controlsCluster}>
             <button
               type="button"
+              onClick={toggleLocale}
+              className={styles.controlBtn}
+              title={t.header.langTitle}
+              aria-label={t.header.langTitle}
+            >
+              <Languages size={14} />
+              <span className="mono">{t.header.langSwitch}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={toggleColorConvention}
               className={styles.controlBtn}
               title={
-                colorConvention === 'jp'
-                  ? '現在: 日本式カラー (赤=上昇 / 緑=下落) — クリックで国際式へ'
-                  : '現在: 国際式カラー (緑=上昇 / 赤=下落) — クリックで日本式へ'
+                colorConvention === 'jp' ? t.header.colorTitleJp : t.header.colorTitleGlobal
               }
             >
-              <ArrowUpDown size={14} />
-              <span className={styles.controlLabel}>
-                {colorConvention === 'jp' ? 'JP 赤↑/緑↓' : 'GLB 緑↑/赤↓'}
+              <ArrowUpDown size={13} />
+              <span className={`${styles.controlLabel} mono`}>
+                {colorConvention === 'jp' ? t.header.jpColors : t.header.globalColors}
               </span>
             </button>
 
@@ -179,20 +191,20 @@ const TerminalHeader: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               className={styles.iconBtn}
-              aria-label={theme === 'dark' ? 'ライトモードに切替' : 'ダークモードに切替'}
-              title={theme === 'dark' ? 'ライトモードに切替' : 'ダークモードに切替'}
+              aria-label={theme === 'dark' ? t.header.themeToLight : t.header.themeToDark}
+              title={theme === 'dark' ? t.header.themeToLight : t.header.themeToDark}
             >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               className={`${styles.iconBtn} ${styles.hamburger}`}
-              aria-label={menuOpen ? 'メニューを閉じる' : 'メニューを開く'}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              {menuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </div>
@@ -201,7 +213,7 @@ const TerminalHeader: React.FC = () => {
       {/* Scrolling Ticker Tape */}
       <div className={styles.tickerBar}>
         <div className={styles.tickerLabel}>
-          <Activity size={12} />
+          <Activity size={11} />
           <span>FEED</span>
         </div>
 
@@ -234,10 +246,9 @@ const TerminalHeader: React.FC = () => {
           type="button"
           className={styles.tapeToggleBtn}
           onClick={() => setTapePaused((prev) => !prev)}
-          aria-label={tapePaused ? 'ティッカー再生' : 'ティッカー停止'}
-          title={tapePaused ? 'ティッカー再生' : 'ティッカー一時停止'}
+          aria-label={tapePaused ? 'Play ticker' : 'Pause ticker'}
         >
-          {tapePaused ? <Play size={12} /> : <Pause size={12} />}
+          {tapePaused ? <Play size={11} /> : <Pause size={11} />}
         </button>
       </div>
     </header>

@@ -3,6 +3,8 @@ import { useParams } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import PageTitle from '@/components/PageTitle';
 import ScrollToTopLink from '@/components/ScrollToTopLink';
+import { useTerminal } from '@/context/TerminalContext';
+import { UI_TEXT } from '@/i18n/translations';
 import type { ArticleDetail } from '@/types/portfolio';
 import styles from './BlogPost.module.css';
 
@@ -17,6 +19,8 @@ const decodeHtmlEntities = (html: string): string => {
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { locale } = useTerminal();
+  const t = UI_TEXT[locale];
   const [post, setPost] = useState<ArticleDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -30,10 +34,7 @@ const BlogPost: React.FC = () => {
     fetch(`${__API_BASE_URL__}/articles/${encodeURIComponent(slug)}`)
       .then((response) => {
         if (!response.ok) {
-          if (response.status === 404) {
-            throw new Error('記事が見つかりませんでした。');
-          }
-          throw new Error(`HTTP error! status: ${response.status}`);
+          throw new Error(response.status === 404 ? '404' : `HTTP ${response.status}`);
         }
         return response.json() as Promise<ArticleDetail>;
       })
@@ -45,7 +46,7 @@ const BlogPost: React.FC = () => {
       })
       .catch((err) => {
         if (active) {
-          setError(err instanceof Error ? err.message : '記事の取得に失敗しました。');
+          setError(err instanceof Error ? err.message : 'Error');
           setLoading(false);
         }
       });
@@ -65,8 +66,8 @@ const BlogPost: React.FC = () => {
   if (loading) {
     return (
       <div className="page-container">
-        <PageTitle title="読み込み中... | IPOGY TERMINAL" />
-        <div className={styles.stateBox}>記事を読み込み中...</div>
+        <PageTitle title={`${t.blog.loading} | IPOGY`} />
+        <div className={styles.stateBox}>{t.blog.loading}</div>
       </div>
     );
   }
@@ -74,11 +75,11 @@ const BlogPost: React.FC = () => {
   if (error || !post) {
     return (
       <div className="page-container">
-        <PageTitle title="記事が見つかりません | IPOGY TERMINAL" />
+        <PageTitle title="404 | IPOGY" />
         <div className={styles.stateBox}>
-          <p>{error || '記事が見つかりませんでした。'}</p>
+          <p>{error || 'Not found'}</p>
           <ScrollToTopLink to="/blog" className={styles.backLink}>
-            ← ブログ一覧へ戻る
+            {t.blog.back}
           </ScrollToTopLink>
         </div>
       </div>
@@ -87,12 +88,12 @@ const BlogPost: React.FC = () => {
 
   return (
     <div className="page-container">
-      <PageTitle title={`${post.title} | IPOGY TERMINAL`} />
+      <PageTitle title={`${post.title} | IPOGY`} />
 
       <div className={styles.wrapper}>
         <div className={styles.topNav}>
           <ScrollToTopLink to="/blog" className={styles.backLink}>
-            ← ブログ一覧へ戻る
+            {t.blog.back}
           </ScrollToTopLink>
         </div>
 
@@ -100,9 +101,7 @@ const BlogPost: React.FC = () => {
           <header className={styles.postHeader}>
             <h1 className={styles.postTitle}>{post.title}</h1>
             <p className={`${styles.postDate} mono`}>
-              公開日: {new Date(post.created_at).toLocaleDateString('ja-JP')}
-              {post.updated_at &&
-                `（最終更新: ${new Date(post.updated_at).toLocaleDateString('ja-JP')}）`}
+              {new Date(post.created_at).toLocaleDateString(locale === 'ja' ? 'ja-JP' : 'en-US')}
             </p>
             {post.tags && post.tags.length > 0 && (
               <div className={styles.tagList}>

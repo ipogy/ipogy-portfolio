@@ -50,7 +50,10 @@ function repoToTicker(repoName: string): string {
   };
   if (map[short]) return map[short];
   const matched = holdingsData.find(
-    (h) => h.shortName.toLowerCase().includes(short) || short.includes(h.ticker.toLowerCase())
+    (h) =>
+      h.shortName.en.toLowerCase().includes(short) ||
+      h.shortName.ja.toLowerCase().includes(short) ||
+      short.includes(h.ticker.toLowerCase())
   );
   return matched ? matched.ticker : short.slice(0, 4).toUpperCase();
 }

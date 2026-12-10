@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useTerminal } from '@/context/TerminalContext';
+import { pickText } from '@/i18n/translations';
 import { ohlcByTimeframe } from '@/data/terminalData';
 import type { OhlcCandle, TimeframeKey } from '@/types/portfolio';
 import styles from './CandlestickChart.module.css';
@@ -19,19 +21,20 @@ function calcSma(candles: OhlcCandle[], period: number): Array<number | null> {
 }
 
 const CHART_W = 720;
-const CHART_H = 250;
-const PAD_LEFT = 14;
-const PAD_RIGHT = 52;
-const PAD_TOP = 16;
-const PRICE_H = 164;
-const VOL_TOP = 192;
-const VOL_H = 38;
-const PAD_BOTTOM = 20;
+const CHART_H = 240;
+const PAD_LEFT = 12;
+const PAD_RIGHT = 48;
+const PAD_TOP = 14;
+const PRICE_H = 158;
+const VOL_TOP = 186;
+const VOL_H = 34;
+const PAD_BOTTOM = 18;
 
 const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) => {
+  const { locale } = useTerminal();
   const [timeframe, setTimeframe] = useState<TimeframeKey>('1M');
   const [showSma, setShowSma] = useState(true);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const candles = ohlcByTimeframe[timeframe];
 
@@ -51,8 +54,8 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
   }, [candles]);
 
   const activeCandle =
-    hoveredIndex !== null && candles[hoveredIndex]
-      ? candles[hoveredIndex]
+    activeIndex !== null && candles[activeIndex]
+      ? candles[activeIndex]
       : candles[candles.length - 1];
 
   const activeChangePct =
@@ -62,7 +65,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
 
   const plotW = CHART_W - PAD_LEFT - PAD_RIGHT;
   const stepX = plotW / Math.max(candles.length, 1);
-  const bodyW = Math.max(8, Math.min(24, stepX * 0.54));
+  const bodyW = Math.max(8, Math.min(22, stepX * 0.54));
 
   const priceToY = (price: number) => {
     const ratio = (price - metrics.yMin) / (metrics.yMax - metrics.yMin || 1);
@@ -82,10 +85,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
     const val = metrics.yMin + (metrics.yMax - metrics.yMin) * t;
-    return {
-      value: Math.round(val),
-      y: priceToY(val),
-    };
+    return { value: Math.round(val), y: priceToY(val) };
   });
 
   return (
@@ -94,26 +94,23 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
         <div className={styles.ohlcReadout}>
           <span className={`${styles.readoutDate} mono`}>{activeCandle.date}</span>
           <span className="mono">
-            O <strong>{activeCandle.open}</strong>
+            O<strong>{activeCandle.open}</strong>
           </span>
           <span className="mono">
-            H <strong>{activeCandle.high}</strong>
+            H<strong>{activeCandle.high}</strong>
           </span>
           <span className="mono">
-            L <strong>{activeCandle.low}</strong>
+            L<strong>{activeCandle.low}</strong>
           </span>
           <span className="mono">
-            C <strong>{activeCandle.close}</strong>
+            C<strong>{activeCandle.close}</strong>
           </span>
           <span className={`mono ${activeChangePct >= 0 ? 'upText' : 'downText'}`}>
             {activeChangePct >= 0 ? '+' : ''}
-            {activeChangePct.toFixed(2)}%
-          </span>
-          <span className="mono">
-            VOL <strong>{activeCandle.volume}</strong>
+            {activeChangePct.toFixed(1)}%
           </span>
           {activeCandle.event && (
-            <span className={styles.eventBadge}>{activeCandle.event}</span>
+            <span className={styles.eventBadge}>{pickText(activeCandle.event, locale)}</span>
           )}
         </div>
 
@@ -123,7 +120,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             onClick={() => setShowSma((prev) => !prev)}
             className={`${styles.ctrlBtn} ${showSma ? styles.ctrlActive : ''}`}
           >
-            SMA 3/6
+            SMA
           </button>
           {(['1M', '1W', '1D'] as TimeframeKey[]).map((tf) => (
             <button
@@ -131,7 +128,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
               type="button"
               onClick={() => {
                 setTimeframe(tf);
-                setHoveredIndex(null);
+                setActiveIndex(null);
               }}
               className={`${styles.ctrlBtn} ${timeframe === tf ? styles.ctrlActive : ''}`}
             >
@@ -146,10 +143,9 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
           viewBox={`0 0 ${CHART_W} ${CHART_H}`}
           className={styles.svg}
           role="img"
-          aria-label="IPOGY 成長履歴ローソク足チャート"
-          onMouseLeave={() => setHoveredIndex(null)}
+          aria-label="IPOGY Chart"
+          onMouseLeave={() => setActiveIndex(null)}
         >
-          {/* Horizontal Price Grid */}
           {yTicks.map((tick) => (
             <g key={tick.value}>
               <line
@@ -172,7 +168,6 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             </g>
           ))}
 
-          {/* Divider above Volume */}
           <line
             x1={PAD_LEFT}
             y1={VOL_TOP - 6}
@@ -181,7 +176,6 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             stroke="var(--border)"
           />
 
-          {/* SMA Overlays */}
           {showSma && (
             <>
               <path
@@ -201,7 +195,6 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             </>
           )}
 
-          {/* Candles + Volume + Crosshair Hit Targets */}
           {candles.map((candle, idx) => {
             const centerX = PAD_LEFT + idx * stepX + stepX / 2;
             const isUp = candle.close >= candle.open;
@@ -215,17 +208,17 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
 
             const volH = (candle.volume / metrics.maxVol) * VOL_H;
             const volY = VOL_TOP + VOL_H - volH;
-            const isHovered = hoveredIndex === idx;
+            const isHovered = activeIndex === idx;
             const showDateLabel =
               candles.length <= 10 || idx % 2 === 0 || idx === candles.length - 1;
 
             return (
               <g
                 key={`${timeframe}-${candle.date}`}
-                onMouseEnter={() => setHoveredIndex(idx)}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => setActiveIndex(idx)}
                 style={{ cursor: 'crosshair' }}
               >
-                {/* Hover highlight column */}
                 {isHovered && (
                   <>
                     <rect
@@ -248,27 +241,9 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                   </>
                 )}
 
-                {/* Wick */}
-                <line
-                  x1={centerX}
-                  y1={highY}
-                  x2={centerX}
-                  y2={lowY}
-                  stroke={color}
-                  strokeWidth="1.5"
-                />
+                <line x1={centerX} y1={highY} x2={centerX} y2={lowY} stroke={color} strokeWidth="1.5" />
+                <rect x={centerX - bodyW / 2} y={bodyTop} width={bodyW} height={bodyHeight} fill={color} rx="1" />
 
-                {/* Body */}
-                <rect
-                  x={centerX - bodyW / 2}
-                  y={bodyTop}
-                  width={bodyW}
-                  height={bodyHeight}
-                  fill={color}
-                  rx="1"
-                />
-
-                {/* Event Marker Dot */}
                 {candle.event && (
                   <circle
                     cx={centerX}
@@ -280,7 +255,6 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                   />
                 )}
 
-                {/* Volume Bar */}
                 <rect
                   x={centerX - bodyW / 2}
                   y={volY}
@@ -291,7 +265,6 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                   rx="1"
                 />
 
-                {/* X-axis tick label */}
                 {showDateLabel && (
                   <text
                     x={centerX}
@@ -305,14 +278,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                   </text>
                 )}
 
-                {/* Invisible wide hit area */}
-                <rect
-                  x={PAD_LEFT + idx * stepX}
-                  y={0}
-                  width={stepX}
-                  height={CHART_H}
-                  fill="transparent"
-                />
+                <rect x={PAD_LEFT + idx * stepX} y={0} width={stepX} height={CHART_H} fill="transparent" />
               </g>
             );
           })}

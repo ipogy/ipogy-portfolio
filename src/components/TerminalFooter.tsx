@@ -2,13 +2,15 @@ import React from 'react';
 import { ExternalLink, Github, Instagram } from 'lucide-react';
 import { SiX } from 'react-icons/si';
 import { useTerminal } from '@/context/TerminalContext';
+import { UI_TEXT } from '@/i18n/translations';
 import { assetUrl, profileData } from '@/data/terminalData';
 import ScrollToTopLink from './ScrollToTopLink';
 import styles from './TerminalFooter.module.css';
 
 const TerminalFooter: React.FC = () => {
-  const { theme } = useTerminal();
+  const { theme, locale } = useTerminal();
   const year = new Date().getFullYear();
+  const t = UI_TEXT[locale];
 
   return (
     <footer className={styles.footer}>
@@ -22,7 +24,7 @@ const TerminalFooter: React.FC = () => {
             />
             <div>
               <strong>IPOGY TERMINAL</strong>
-              <p>CS &amp; Language · 4-Monitor Trading Portfolio</p>
+              <p>CS &amp; Language · {profileData.code}</p>
             </div>
           </div>
 
@@ -32,40 +34,37 @@ const TerminalFooter: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              title="GitHub"
             >
-              <Github size={16} />
+              <Github size={15} />
             </a>
             <a
               href={profileData.links.x}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (@AmudottaN)"
-              title="X (@AmudottaN)"
             >
-              <SiX size={14} />
+              <SiX size={13} />
             </a>
             <a
               href={profileData.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              title="Instagram"
             >
-              <Instagram size={16} />
+              <Instagram size={15} />
             </a>
           </div>
         </div>
 
         <div className={styles.bottomRow}>
           <p className={styles.copyright}>
-            &copy; {year} Ipogy · Data managed via{' '}
+            &copy; {year} Ipogy ·{' '}
             <a href={profileData.links.repo} target="_blank" rel="noopener noreferrer">
-              github.com/ipogy/ipogy-portfolio
+              GitHub Repo
             </a>
           </p>
 
-          <nav className={styles.siteMap} aria-label="フッターリンク">
+          <nav className={styles.siteMap} aria-label="Footer">
             <ul>
               <li>
                 <a href={profileData.links.mainSite} target="_blank" rel="noopener noreferrer">
@@ -74,20 +73,24 @@ const TerminalFooter: React.FC = () => {
               </li>
               <li>
                 <a href={profileData.links.tsukurubako} target="_blank" rel="noopener noreferrer">
-                  ツクルバコ <ExternalLink size={11} />
+                  {t.nav.tools} <ExternalLink size={11} />
                 </a>
               </li>
               <li>
-                <ScrollToTopLink to="/services">サービス一覧</ScrollToTopLink>
+                <ScrollToTopLink to="/services">{t.nav.services}</ScrollToTopLink>
               </li>
               <li>
-                <ScrollToTopLink to="/privacy-policy">プライバシーポリシー</ScrollToTopLink>
+                <ScrollToTopLink to="/privacy-policy">
+                  {locale === 'ja' ? 'プライバシーポリシー' : 'Privacy'}
+                </ScrollToTopLink>
               </li>
               <li>
-                <ScrollToTopLink to="/terms-of-service">利用規約</ScrollToTopLink>
+                <ScrollToTopLink to="/terms-of-service">
+                  {locale === 'ja' ? '利用規約' : 'Terms'}
+                </ScrollToTopLink>
               </li>
               <li>
-                <ScrollToTopLink to="/contact">お問い合わせ</ScrollToTopLink>
+                <ScrollToTopLink to="/contact">{t.nav.contact}</ScrollToTopLink>
               </li>
             </ul>
           </nav>

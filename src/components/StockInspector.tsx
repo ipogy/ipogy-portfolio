@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useTerminal } from '@/context/TerminalContext';
+import { pickText, UI_TEXT } from '@/i18n/translations';
 import {
   assetUrl,
   holdingsData,
@@ -26,24 +27,24 @@ import styles from './StockInspector.module.css';
 
 type InspectorTab = 'detail' | 'credentials' | 'tsukurubako' | 'blog' | 'ir';
 
-export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
-  const { selectedSubject, selectHolding, theme } = useTerminal();
+export const SubjectDetailBody: React.FC = () => {
+  const { selectedSubject, selectHolding, theme, locale } = useTerminal();
+  const t = UI_TEXT[locale];
 
   if (selectedSubject.kind === 'index') {
     const idx = selectedSubject.item;
     const isPositive = idx.changePct >= 0;
+    const displayName = pickText(idx.name, locale);
+    const displayBadge = pickText(idx.badge, locale);
+    const displaySummary = pickText(idx.summary, locale);
     const related = holdingsData.filter(
       (h) =>
         h.stack.some((s) => s.toLowerCase().includes(idx.symbol.split('/')[0].toLowerCase())) ||
-        idx.tags.some((t) => h.summary.includes(t) || h.stack.join(' ').includes(t))
+        idx.tags.some(
+          (tag) =>
+            pickText(h.summary, locale).includes(tag) || h.stack.join(' ').includes(tag)
+        )
     );
-
-    const groupLabel =
-      idx.group === 'LANGUAGE'
-        ? '語学指標'
-        : idx.group === 'CERT'
-        ? '保有資格指標'
-        : '開発スタック指標';
 
     return (
       <div className={styles.detailBody}>
@@ -51,10 +52,9 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
           <div>
             <div className={styles.tickerLine}>
               <span className={`${styles.heroTicker} mono`}>{idx.symbol}</span>
-              <span className={styles.statusChip}>{idx.badge}</span>
-              <span className={styles.sectorChip}>{groupLabel}</span>
+              <span className={styles.statusChip}>{displayBadge}</span>
             </div>
-            <h3 className={styles.itemTitle}>{idx.name}</h3>
+            <h3 className={styles.itemTitle}>{displayName}</h3>
           </div>
 
           <div className={styles.quoteRight}>
@@ -69,8 +69,8 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
         </div>
 
         <div className={styles.sparkRow}>
-          <Sparkline values={idx.sparkline} positive={isPositive} width={220} height={36} />
-          <p className={styles.summaryText}>{idx.summary}</p>
+          <Sparkline values={idx.sparkline} positive={isPositive} width={160} height={32} />
+          <p className={styles.summaryText}>{displaySummary}</p>
         </div>
 
         <div className={styles.tagCloud}>
@@ -83,7 +83,7 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
 
         {related.length > 0 && (
           <div className={styles.relatedSection}>
-            <span className={styles.subSectionLabel}>関連銘柄（クリックで銘柄切替）</span>
+            <span className={styles.subSectionLabel}>{t.inspector.related}</span>
             <div className={styles.relatedChips}>
               {related.slice(0, 6).map((h) => (
                 <button
@@ -93,7 +93,7 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
                   className={styles.relatedChip}
                 >
                   <span className="mono">{h.ticker}</span>
-                  <span>{h.shortName}</span>
+                  <span>{pickText(h.shortName, locale)}</span>
                 </button>
               ))}
             </div>
@@ -107,12 +107,14 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
   const sectorMeta = SECTOR_META[h.sector];
   const isPositive = h.changePct >= 0;
   const imgSrc = assetUrl(theme === 'light' && h.imageLight ? h.imageLight : h.image);
+  const fullName = pickText(h.name, locale);
+  const summaryText = pickText(h.summary, locale);
 
   return (
     <div className={styles.detailBody}>
       <div className={styles.quoteHead}>
         <div className={styles.quoteTitleWrap}>
-          <img src={imgSrc} alt={h.name} className={styles.detailThumb} />
+          <img src={imgSrc} alt={fullName} className={styles.detailThumb} />
           <div>
             <div className={styles.tickerLine}>
               <span className={`${styles.heroTicker} mono`}>{h.ticker}</span>
@@ -125,11 +127,10 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
                   borderColor: `${sectorMeta.color}55`,
                 }}
               >
-                {h.sector}
+                {sectorMeta[locale]}
               </span>
-              <span className={styles.ratingChip}>{h.rating}</span>
             </div>
-            <h3 className={styles.itemTitle}>{h.name}</h3>
+            <h3 className={styles.itemTitle}>{fullName}</h3>
           </div>
         </div>
 
@@ -142,20 +143,20 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
       </div>
 
       <div className={styles.sparkRow}>
-        <Sparkline values={h.sparkline} positive={isPositive} width={180} height={34} />
-        <p className={styles.summaryText}>{h.summary}</p>
+        <Sparkline values={h.sparkline} positive={isPositive} width={150} height={30} />
+        <p className={styles.summaryText}>{summaryText}</p>
       </div>
 
-      {!compact && <p className={styles.thesisText}>{h.thesis}</p>}
-
-      <div className={styles.metricsGrid}>
-        {h.metrics.map((m) => (
-          <div key={m.label} className={styles.metricCell}>
-            <span className={styles.metricLabel}>{m.label}</span>
-            <strong className={`${styles.metricVal} mono`}>{m.value}</strong>
-          </div>
-        ))}
-      </div>
+      {h.metrics.length > 0 && (
+        <div className={styles.metricsGrid}>
+          {h.metrics.map((m, idx) => (
+            <div key={idx} className={styles.metricCell}>
+              <span className={styles.metricLabel}>{pickText(m.label, locale)}</span>
+              <strong className={`${styles.metricVal} mono`}>{pickText(m.value, locale)}</strong>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className={styles.tagCloud}>
         {h.stack.map((tech) => (
@@ -186,7 +187,8 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
 };
 
 export const StockDetailModal: React.FC = () => {
-  const { isDetailModalOpen, closeDetailModal, selectedSubject } = useTerminal();
+  const { isDetailModalOpen, closeDetailModal, selectedSubject, locale } = useTerminal();
+  const t = UI_TEXT[locale];
 
   useEffect(() => {
     if (!isDetailModalOpen) return;
@@ -201,8 +203,8 @@ export const StockDetailModal: React.FC = () => {
 
   const label =
     selectedSubject.kind === 'holding'
-      ? `${selectedSubject.item.ticker} · ${selectedSubject.item.name}`
-      : `${selectedSubject.item.symbol} · ${selectedSubject.item.name}`;
+      ? `${selectedSubject.item.ticker} · ${pickText(selectedSubject.item.name, locale)}`
+      : `${selectedSubject.item.symbol} · ${pickText(selectedSubject.item.name, locale)}`;
 
   return (
     <div
@@ -214,12 +216,14 @@ export const StockDetailModal: React.FC = () => {
     >
       <div className={styles.modalWindow} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <span className="mono">STOCK DETAIL INSPECTOR · {label}</span>
+          <span className="mono">
+            {t.inspector.modalPrefix} · {label}
+          </span>
           <button
             type="button"
             onClick={closeDetailModal}
             className={styles.modalCloseBtn}
-            aria-label="閉じる"
+            aria-label="Close"
           >
             <X size={16} />
           </button>
@@ -236,7 +240,17 @@ const StockInspector: React.FC = () => {
   const [activeTab, setActiveTab] = useState<InspectorTab>('detail');
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
   const [loadingArticles, setLoadingArticles] = useState(true);
-  const { theme, openDetailModal, selectedSubject } = useTerminal();
+  const { theme, openDetailModal, selectedSubject, locale } = useTerminal();
+  const isFirstSelection = useRef(true);
+  const t = UI_TEXT[locale];
+
+  useEffect(() => {
+    if (isFirstSelection.current) {
+      isFirstSelection.current = false;
+      return;
+    }
+    setActiveTab('detail');
+  }, [selectedSubject]);
 
   useEffect(() => {
     let active = true;
@@ -261,9 +275,9 @@ const StockInspector: React.FC = () => {
   const copyId = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      toast.success(`${label} をコピーしました`);
+      toast.success(`${label} ${t.about.copySuccess}`);
     } catch {
-      toast.error(`${label} のコピーに失敗しました`);
+      toast.error(t.about.copyFail);
     }
   };
 
@@ -275,13 +289,13 @@ const StockInspector: React.FC = () => {
   return (
     <div className={styles.wrapper}>
       <div className={styles.tabHeader}>
-        <div className={styles.tabs} role="tablist" aria-label="インスペクタータブ">
+        <div className={styles.tabs} role="tablist" aria-label="Inspector Tabs">
           <button
             type="button"
             onClick={() => setActiveTab('detail')}
             className={`${styles.tabBtn} ${activeTab === 'detail' ? styles.tabActive : ''}`}
           >
-            <span>銘柄詳細</span>
+            <span>{t.inspector.tabDetail}</span>
             <span className={`${styles.selectedPill} mono`}>{selectedCode}</span>
           </button>
           <button
@@ -290,7 +304,7 @@ const StockInspector: React.FC = () => {
             className={`${styles.tabBtn} ${activeTab === 'credentials' ? styles.tabActive : ''}`}
           >
             <Award size={12} />
-            <span>保有資格</span>
+            <span>{t.inspector.tabCreds}</span>
           </button>
           <button
             type="button"
@@ -298,7 +312,7 @@ const StockInspector: React.FC = () => {
             className={`${styles.tabBtn} ${activeTab === 'tsukurubako' ? styles.tabActive : ''}`}
           >
             <Wrench size={12} />
-            <span>ツクルバコ</span>
+            <span>{t.inspector.tabTools}</span>
           </button>
           <button
             type="button"
@@ -306,14 +320,14 @@ const StockInspector: React.FC = () => {
             className={`${styles.tabBtn} ${activeTab === 'blog' ? styles.tabActive : ''}`}
           >
             <Newspaper size={12} />
-            <span>最新ブログ</span>
+            <span>{t.inspector.tabBlog}</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('ir')}
             className={`${styles.tabBtn} ${activeTab === 'ir' ? styles.tabActive : ''}`}
           >
-            <span>IR / 連絡</span>
+            <span>{t.inspector.tabIr}</span>
           </button>
         </div>
 
@@ -322,10 +336,10 @@ const StockInspector: React.FC = () => {
             type="button"
             onClick={openDetailModal}
             className={styles.expandModalBtn}
-            title="銘柄詳細をモーダルで拡大表示"
+            title={t.inspector.expandModal}
           >
             <Maximize2 size={12} />
-            <span>詳細モーダル</span>
+            <span>{t.inspector.expandModal}</span>
           </button>
         )}
       </div>
@@ -336,9 +350,9 @@ const StockInspector: React.FC = () => {
         {activeTab === 'credentials' && (
           <div className={styles.credSection}>
             <div className={styles.sectionNote}>
-              <span>IT・金融・英語・中国語の取得資格およびスコア一覧</span>
+              <span>{t.inspector.credsNote}</span>
               <ScrollToTopLink to="/about" className={styles.inlineAction}>
-                プロフィール詳細へ <ArrowRight size={12} />
+                {t.inspector.aboutBtn} <ArrowRight size={12} />
               </ScrollToTopLink>
             </div>
             <div className={styles.credGrid}>
@@ -348,8 +362,10 @@ const StockInspector: React.FC = () => {
                     <span className={`${styles.credCode} mono`}>{cred.code}</span>
                     <span className={`${styles.credDate} mono`}>{cred.date}</span>
                   </div>
-                  <strong className={styles.credName}>{cred.name}</strong>
-                  <span className={`${styles.credResult} mono`}>{cred.result}</span>
+                  <strong className={styles.credName}>{pickText(cred.name, locale)}</strong>
+                  <span className={`${styles.credResult} mono`}>
+                    {pickText(cred.result, locale)}
+                  </span>
                 </div>
               ))}
             </div>
@@ -359,14 +375,14 @@ const StockInspector: React.FC = () => {
         {activeTab === 'tsukurubako' && (
           <div className={styles.toolsSection}>
             <div className={styles.sectionNote}>
-              <span>登録不要・ブラウザからそのまま使える公開Webツール群</span>
+              <span>{t.inspector.toolsNote}</span>
               <a
                 href={profileData.links.tsukurubako}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.inlineAction}
               >
-                ツクルバコを開く <ExternalLink size={12} />
+                {t.inspector.openTools} <ExternalLink size={12} />
               </a>
             </div>
             <div className={styles.toolsGrid}>
@@ -381,13 +397,13 @@ const StockInspector: React.FC = () => {
                   <div className={styles.toolTop}>
                     <img
                       src={assetUrl(theme === 'dark' ? app.iconDark : app.iconLight)}
-                      alt={app.name}
+                      alt={pickText(app.name, locale)}
                       className={styles.toolIcon}
                     />
-                    <span className={`${styles.toolTag} mono`}>{app.tag}</span>
+                    <span className={`${styles.toolTag} mono`}>{pickText(app.tag, locale)}</span>
                   </div>
-                  <h4>{app.name}</h4>
-                  <p>{app.desc}</p>
+                  <h4>{pickText(app.name, locale)}</h4>
+                  <p>{pickText(app.desc, locale)}</p>
                 </a>
               ))}
             </div>
@@ -397,18 +413,18 @@ const StockInspector: React.FC = () => {
         {activeTab === 'blog' && (
           <div className={styles.blogSection}>
             <div className={styles.sectionNote}>
-              <span>ipogy.org API 連携フィード</span>
+              <span>{t.inspector.blogNote}</span>
               <ScrollToTopLink to="/blog" className={styles.inlineAction}>
-                記事一覧へ <ArrowRight size={12} />
+                {t.inspector.allArticles} <ArrowRight size={12} />
               </ScrollToTopLink>
             </div>
             {loadingArticles ? (
-              <div className={styles.emptyBox}>記事フィードを受信中...</div>
+              <div className={styles.emptyBox}>{t.inspector.loadingArticles}</div>
             ) : articles.length === 0 ? (
               <div className={styles.emptyBox}>
-                <p>現在公開されている記事はまだありません。</p>
+                <p>{t.inspector.noArticles}</p>
                 <ScrollToTopLink to="/admin" className={styles.inlineAction}>
-                  管理画面から記事を作成 →
+                  {t.inspector.writeArticle}
                 </ScrollToTopLink>
               </div>
             ) : (
@@ -420,13 +436,15 @@ const StockInspector: React.FC = () => {
                     className={styles.articleRow}
                   >
                     <span className={`${styles.articleDate} mono`}>
-                      {new Date(a.created_at).toLocaleDateString('ja-JP')}
+                      {new Date(a.created_at).toLocaleDateString(
+                        locale === 'ja' ? 'ja-JP' : 'en-US'
+                      )}
                     </span>
                     <strong className={styles.articleTitle}>{a.title}</strong>
                     <div className={styles.articleTags}>
-                      {a.tags?.slice(0, 3).map((t) => (
-                        <span key={t} className={styles.miniTag}>
-                          #{t}
+                      {a.tags?.slice(0, 3).map((tag) => (
+                        <span key={tag} className={styles.miniTag}>
+                          #{tag}
                         </span>
                       ))}
                     </div>
@@ -440,30 +458,26 @@ const StockInspector: React.FC = () => {
         {activeTab === 'ir' && (
           <div className={styles.irSection}>
             <div className={styles.irCard}>
-              <img
-                src={assetUrl(profileData.avatar)}
-                alt="Ipogy"
-                className={styles.irAvatar}
-              />
+              <img src={assetUrl(profileData.avatar)} alt="Ipogy" className={styles.irAvatar} />
               <div>
                 <h4>
                   {profileData.name} ({profileData.code})
                 </h4>
-                <p>{profileData.introShort}</p>
+                <p>{pickText(profileData.introShort, locale)}</p>
               </div>
             </div>
 
             <div className={styles.irActions}>
               <ScrollToTopLink to="/about" className={styles.actionLink}>
-                <span>プロフィール (About)</span>
+                <span>{t.inspector.aboutBtn}</span>
                 <ArrowRight size={13} />
               </ScrollToTopLink>
               <ScrollToTopLink to="/services" className={styles.actionLink}>
-                <span>サービス一覧 (Services)</span>
+                <span>{t.inspector.servicesBtn}</span>
                 <ArrowRight size={13} />
               </ScrollToTopLink>
               <ScrollToTopLink to="/contact" className={styles.actionLink}>
-                <span>お問い合わせ (Contact)</span>
+                <span>{t.inspector.contactBtn}</span>
                 <ArrowRight size={13} />
               </ScrollToTopLink>
             </div>
@@ -482,7 +496,7 @@ const StockInspector: React.FC = () => {
                 className={styles.copyBtn}
                 onClick={() => copyId(profileData.contacts.sessionId, 'Session ID')}
               >
-                <span>Session ID をコピー</span>
+                <span>{t.about.copySession}</span>
                 <Copy size={12} />
               </button>
             </div>

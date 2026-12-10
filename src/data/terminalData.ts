@@ -36,32 +36,37 @@ export const SECTOR_CATEGORIES: SectorCategory[] = [
 
 export const SECTOR_META: Record<
   SectorCategory,
-  { color: string; softBg: string; shortLabel: string }
+  { color: string; softBg: string; ja: string; en: string }
 > = {
   '金融・トレード': {
     color: '#f59e0b',
     softBg: 'rgba(245, 158, 11, 0.16)',
-    shortLabel: 'FIN / TRADE',
+    ja: '金融・トレード',
+    en: 'FINANCE',
   },
   '開発・Android': {
     color: '#06b6d4',
     softBg: 'rgba(6, 182, 212, 0.16)',
-    shortLabel: 'ANDROID / SYS',
+    ja: '開発・アプリ',
+    en: 'DEV / APPS',
   },
   '語学・AI学習': {
     color: '#a855f7',
     softBg: 'rgba(168, 85, 247, 0.16)',
-    shortLabel: 'LANG / AI',
+    ja: '語学・AI',
+    en: 'LANG / AI',
   },
   'Webツール・ツクルバコ': {
     color: '#3b82f6',
     softBg: 'rgba(59, 130, 246, 0.16)',
-    shortLabel: 'TSUKURUBAKO',
+    ja: 'ツクルバコ',
+    en: 'TOOLS',
   },
   'インフラ・Web': {
     color: '#10b981',
     softBg: 'rgba(16, 185, 129, 0.16)',
-    shortLabel: 'WEB / INFRA',
+    ja: 'Web・業務',
+    en: 'WEB / OPS',
   },
 };
 

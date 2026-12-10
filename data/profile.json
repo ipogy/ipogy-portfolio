@@ -1,44 +1,55 @@
 {
   "ticker": "IPOGY",
   "code": "4040.T",
-  "exchange": "TYO / INDIE-PRIME",
+  "exchange": "INDIE-PRIME",
   "name": "Ipogy",
   "handle": "shanshan",
-  "tagline": "Go to 'Next' Stage. — CS × Language × Trading Terminal",
-  "subtitle": "個人開発者 / 基礎工学部アルゴリズム・金融資格・3言語対応",
+  "tagline": {
+    "ja": "CS × 語学 × 4枚モニター監視室",
+    "en": "CS × Language × 4-Monitor Desk"
+  },
   "avatar": "images/00074-422372899.png",
   "banner": "images/mainvisual-s.png",
   "quote": {
     "price": 4040,
     "change": 245,
     "changePct": 6.45,
-    "open": 3890,
     "high": 4120,
     "low": 3840,
-    "prevClose": 3795,
-    "volume": 20,
-    "marketCapLabel": "20 Apps & Stacks",
-    "perLabel": "JA / ZH(HSK6) / EN(780)",
-    "pbrLabel": "一種証券外務員 / FE / 簿記3級",
-    "roeLabel": "4-Monitor Live Desk"
+    "perLabel": {
+      "ja": "日 / 中(HSK6) / 英(780)",
+      "en": "JA / ZH(HSK6) / EN(780)"
+    },
+    "pbrLabel": {
+      "ja": "外務員1種 / FE / 簿記3級",
+      "en": "JSDA Class-1 / FE / Boki-3"
+    }
   },
-  "introShort": "基礎工学部で C/C++ やアルゴリズムを学びつつ、Python 自然言語処理・PHP 業務システム実装・Kotlin Android アプリ開発、さらに一種証券外務員や HSK 6級・TOEIC 780点などの金融・語学知見を掛け合わせて開発しています。",
-  "aboutParagraphs": [
-    "未来のビッグプロジェクトを夢見る大学生、\"Ipogy\"と申します！基礎工学部での C / C++ アルゴリズム課題や競技プログラミングを出発点に、Python による自作テキストマイニング・共起ネットワーク分析・感情分析、PHP を用いたクリニック業務管理ソフトウェアの実装経験を経て、現在は Kotlin / React / Rust を使った個人開発に取り組んでいます。",
-    "4枚モニターのトレーディング＆開発監視室を拠点に、一種証券外務員・FP3級・日商簿記3級の知識と基本情報技術者試験の基礎を活かした金融シミュレーター／ヒートマップや、HSK 6級・HSKK高級・TOEIC 780・TOEFL ITP 570 の実体験に基づく語学 AI 模試アプリ、Webツール集「ツクルバコ」を公開しています。",
-    "チームメンバーは私一人、正真正銘のワンオペですが、その分フットワークの軽さと自分の作りたいものをすぐ形にできるのが強みだと思っています。まだまだ未熟な点も多いですが、どうぞよろしくお願いいたします！"
-  ],
+  "introShort": {
+    "ja": "4枚モニターのトレーディング環境で、Android・Webアプリ・NLPツールを個人開発しています。",
+    "en": "Indie developer building Android, Web, and NLP tools from a 4-monitor trading desk."
+  },
+  "aboutParagraphs": {
+    "ja": [
+      "基礎工学部での C / C++ アルゴリズム学習や競技プログラミング、PHP を用いたクリニック業務管理システム実装、Python による自然言語処理（共起ネットワーク・感情分析）を経て、現在は Kotlin / React / Rust を中心に個人開発を行っています。",
+      "一種証券外務員・基本情報技術者・HSK 6級・TOEIC 780点などの学習知見をそのままプロダクトへ落とし込み、Webツール集「ツクルバコ」やトレード／語学アプリとして公開しています。"
+    ],
+    "en": [
+      "Grounded in C/C++ algorithms, competitive programming, PHP clinic operations software, and Python NLP (co-occurrence networks & sentiment analysis), I now build Android, Web, and Rust-powered indie tools.",
+      "Backed by Japan Securities Dealers Class-1, FE certification, HSK 6, and TOEIC 780, I turn real domain workflows into trading simulators, AI language testers, and browser utilities on Tsukurubako."
+    ]
+  },
   "credentials": [
-    { "code": "FE", "name": "基本情報技術者試験", "result": "合格", "date": "2024-12", "category": "IT" },
-    { "code": "SEC-1", "name": "一種証券外務員資格", "result": "取得", "date": "2026-10", "category": "FINANCE" },
-    { "code": "FP-3", "name": "FP技能士 3級", "result": "合格", "date": "2025-12", "category": "FINANCE" },
-    { "code": "BOKI-3", "name": "日商簿記検定 3級", "result": "合格", "date": "2025-01", "category": "FINANCE" },
-    { "code": "HSK-6", "name": "HSK 6級", "result": "207 / 300点 (合格基準達成)", "date": "2026-09", "category": "CHINESE" },
-    { "code": "HSKK-HI", "name": "HSKK 高級", "result": "合格", "date": "2026-09", "category": "CHINESE" },
-    { "code": "HSK-5", "name": "HSK 5級", "result": "225 / 300点", "date": "2023-12", "category": "CHINESE" },
-    { "code": "TOEIC", "name": "TOEIC L&R (IPテスト)", "result": "780点 (745→755→780)", "date": "2026-12", "category": "ENGLISH" },
-    { "code": "TOEFL", "name": "TOEFL ITP", "result": "570点", "date": "取得済", "category": "ENGLISH" },
-    { "code": "EIKEN", "name": "実用英語技能検定 準1級", "result": "合格", "date": "2022-12", "category": "ENGLISH" }
+    { "code": "FE", "name": { "ja": "基本情報技術者試験", "en": "Fundamental IT Engineer (FE)" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2024-12", "category": "IT" },
+    { "code": "SEC-1", "name": { "ja": "一種証券外務員資格", "en": "JSDA Class-1 Sales Rep" }, "result": { "ja": "取得", "en": "Licensed" }, "date": "2026-10", "category": "FINANCE" },
+    { "code": "FP-3", "name": { "ja": "FP技能士 3級", "en": "Financial Planner Grade 3" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2025-12", "category": "FINANCE" },
+    { "code": "BOKI-3", "name": { "ja": "日商簿記検定 3級", "en": "Nissho Bookkeeping Grade 3" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2025-01", "category": "FINANCE" },
+    { "code": "HSK-6", "name": { "ja": "HSK 6級", "en": "HSK Level 6" }, "result": { "ja": "207 / 300点 (合格水準)", "en": "207 / 300 (Passing)" }, "date": "2026-09", "category": "CHINESE" },
+    { "code": "HSKK-HI", "name": { "ja": "HSKK 高級", "en": "HSKK Advanced" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2026-09", "category": "CHINESE" },
+    { "code": "HSK-5", "name": { "ja": "HSK 5級", "en": "HSK Level 5" }, "result": { "ja": "225 / 300点", "en": "225 / 300" }, "date": "2023-12", "category": "CHINESE" },
+    { "code": "TOEIC", "name": { "ja": "TOEIC L&R (IP)", "en": "TOEIC L&R (IP)" }, "result": { "ja": "780点 (745→755→780)", "en": "780 (745→755→780)" }, "date": "2026-12", "category": "ENGLISH" },
+    { "code": "TOEFL", "name": { "ja": "TOEFL ITP", "en": "TOEFL ITP" }, "result": { "ja": "570点", "en": "570 pts" }, "date": "2025", "category": "ENGLISH" },
+    { "code": "EIKEN", "name": { "ja": "英検 準1級", "en": "EIKEN Pre-1" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2022-12", "category": "ENGLISH" }
   ],
   "links": {
     "mainSite": "https://ipogy.org",
@@ -56,9 +67,9 @@
     "discordId": "_shanshan_3"
   },
   "deskSpecs": [
-    { "label": "MON-01", "role": "チャート・テクニカル / 指標監視", "detail": "ローソク足・SMA・語学/技術/金融指標パネル" },
-    { "label": "MON-02", "role": "ポートフォリオ・ヒートマップ", "detail": "画像付きカテゴリ別・騰落率別ツリーマップ" },
-    { "label": "MON-03", "role": "板情報・歩み値ストリーム", "detail": "実務/競プロ板 & GitHub・資格/開発約定" },
-    { "label": "MON-04", "role": "銘柄詳細・CMS・ツクルバコ", "detail": "詳細分析 / 保有資格 / ブログ / 2FA管理" }
+    { "label": "MON-01", "role": { "ja": "チャート・指標", "en": "Chart & Indices" }, "detail": { "ja": "成長ローソク足 / 語学・資格・技術指標", "en": "Growth candles / Language, license & stack indices" } },
+    { "label": "MON-02", "role": { "ja": "ヒートマップ", "en": "Portfolio Heatmap" }, "detail": { "ja": "20作品の面積比ツリーマップ", "en": "Squarified treemap across 20 works & stacks" } },
+    { "label": "MON-03", "role": { "ja": "板情報・歩み値", "en": "Order Book & Tape" }, "detail": { "ja": "実務/競プロ板 & GitHub・資格ログ", "en": "Capability depth & live GitHub/milestone tape" } },
+    { "label": "MON-04", "role": { "ja": "詳細・CMS", "en": "Inspector & CMS" }, "detail": { "ja": "銘柄詳細 / 資格 / ツクルバコ / ブログ", "en": "Quote detail / Certs / Tools / Blog feed" } }
   ]
 }

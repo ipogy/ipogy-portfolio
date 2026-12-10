@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import PageTitle from '@/components/PageTitle';
+import { useTerminal } from '@/context/TerminalContext';
+import { UI_TEXT } from '@/i18n/translations';
 import styles from './Contact.module.css';
 
 interface FormData {
@@ -11,6 +13,8 @@ interface FormData {
 type StatusType = 'idle' | 'sending' | 'success' | 'error';
 
 const Contact: React.FC = () => {
+  const { locale } = useTerminal();
+  const t = UI_TEXT[locale];
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -27,14 +31,12 @@ const Contact: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatusType('sending');
-    setStatusMessage('送信中です...');
+    setStatusMessage(t.contact.sending);
 
     try {
       const response = await fetch(`${__API_BASE_URL__}/contact`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
@@ -42,29 +44,37 @@ const Contact: React.FC = () => {
       if (response.ok) {
         setStatusType('success');
         setStatusMessage(
-          data.message || 'お問い合わせを受け付けました。ご連絡ありがとうございます。'
+          data.message ||
+            (locale === 'ja'
+              ? 'お問い合わせを受け付けました。'
+              : 'Message received. Thank you.')
         );
         setFormData({ name: '', email: '', message: '' });
       } else {
         setStatusType('error');
-        setStatusMessage(data.error || 'お問い合わせの送信に失敗しました。');
+        setStatusMessage(
+          data.error || (locale === 'ja' ? '送信に失敗しました。' : 'Failed to send.')
+        );
       }
     } catch {
       setStatusType('error');
-      setStatusMessage('ネットワークエラーが発生しました。時間をおいて再度お試しください。');
+      setStatusMessage(
+        locale === 'ja'
+          ? 'ネットワークエラーが発生しました。'
+          : 'Network error. Please try again later.'
+      );
     }
   };
 
   return (
     <div className="page-container">
-      <PageTitle title="お問い合わせ | IPOGY TERMINAL" />
+      <PageTitle title={t.contact.pageTitle} />
 
       <div className={styles.contactWrapper}>
         <div className={styles.contactCard}>
           <div className={styles.header}>
-            <span className={`${styles.eyebrow} mono`}>ORDER DESK · INQUIRY</span>
-            <h1>お問い合わせ</h1>
-            <p>開発のご相談・ツールに関するご用件など、下記フォームよりお送りください。</p>
+            <h1>{t.contact.title}</h1>
+            <p>{t.contact.subtitle}</p>
           </div>
 
           {statusType !== 'idle' && (
@@ -84,41 +94,40 @@ const Contact: React.FC = () => {
 
           <form onSubmit={handleSubmit} className={styles.form}>
             <div className={styles.formGroup}>
-              <label htmlFor="name">お名前</label>
+              <label htmlFor="name">{t.contact.name}</label>
               <input
                 type="text"
                 id="name"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
+                autoComplete="name"
                 required
-                placeholder="例：山田 太郎"
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label htmlFor="email">メールアドレス</label>
+              <label htmlFor="email">{t.contact.email}</label>
               <input
                 type="email"
                 id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
+                autoComplete="email"
                 required
-                placeholder="例：taro.yamada@example.com"
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label htmlFor="message">お問い合わせ内容</label>
+              <label htmlFor="message">{t.contact.message}</label>
               <textarea
                 id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                rows={7}
+                rows={6}
                 required
-                placeholder="お問い合わせ内容をご記入ください"
               />
             </div>
 
@@ -127,7 +136,7 @@ const Contact: React.FC = () => {
               className={styles.submitButton}
               disabled={statusType === 'sending'}
             >
-              {statusType === 'sending' ? '送信中...' : '送信する'}
+              {statusType === 'sending' ? t.contact.sending : t.contact.submit}
             </button>
           </form>
         </div>

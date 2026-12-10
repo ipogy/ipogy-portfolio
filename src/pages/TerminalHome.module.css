@@ -1,19 +1,19 @@
 .deskWrapper {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0.75rem 0.85rem 2.25rem;
+  padding: 0.7rem 0.85rem 2.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 /* Master Ticker Banner */
 .quoteBanner {
   display: grid;
-  grid-template-columns: minmax(260px, 1.3fr) minmax(280px, 1.3fr) minmax(240px, 1fr);
-  gap: 0.75rem 1.15rem;
+  grid-template-columns: minmax(220px, 1.05fr) minmax(280px, 1.35fr) minmax(240px, 1fr);
+  gap: 0.65rem 1rem;
   align-items: center;
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.9rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -23,13 +23,17 @@
 .identityBlock {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.identityText {
   min-width: 0;
 }
 
 .avatar {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
@@ -40,18 +44,18 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .masterTicker {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: var(--accent);
 }
 
 .masterCode {
-  font-size: 0.7rem;
-  padding: 0.08rem 0.38rem;
+  font-size: 0.66rem;
+  padding: 0.06rem 0.34rem;
   border-radius: 3px;
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -60,28 +64,22 @@
 
 .marketBadge {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 700;
   color: var(--amber);
 }
 
 .masterTitle {
-  margin: 0.12rem 0 0;
-  font-size: 1.15rem;
+  margin: 0.1rem 0 0;
+  font-size: 1.08rem;
   font-weight: 800;
   color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.handleSub {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  line-height: 1.15;
 }
 
 .masterSub {
-  margin: 0.16rem 0 0;
-  font-size: 0.74rem;
+  margin: 0.12rem 0 0;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -93,8 +91,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.15rem;
-  padding: 0 0.5rem;
+  gap: 0.65rem 1rem;
+  padding: 0 0.55rem;
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
 }
@@ -106,7 +104,7 @@
 
 .metricLabel {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -114,24 +112,24 @@
 .priceValueRow {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .bigPrice {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--text-primary);
 }
 
 .deltaText {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
 }
 
 .statGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 0.85rem;
+  gap: 0.28rem 0.75rem;
   flex: 1;
 }
 
@@ -142,12 +140,12 @@
 
 .statGrid span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   color: var(--text-muted);
 }
 
 .statGrid strong {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
 }
 
@@ -156,7 +154,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .monitorSwitcher {
@@ -169,8 +167,8 @@
 .monBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.24rem 0.48rem;
+  gap: 0.26rem;
+  padding: 0.24rem 0.46rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -195,14 +193,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .quickPill,
 .quickPillAccent {
-  padding: 0.25rem 0.6rem;
+  padding: 0.24rem 0.58rem;
   border-radius: var(--radius-sm);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -231,7 +229,7 @@
 .monitorsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.7rem;
   align-items: stretch;
 }
 
@@ -255,7 +253,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.42rem 0.7rem;
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
 }
@@ -263,14 +261,14 @@
 .paneTitleGroup {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   min-width: 0;
 }
 
 .paneId {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
-  padding: 0.12rem 0.38rem;
+  padding: 0.1rem 0.35rem;
   border-radius: 3px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -280,7 +278,7 @@
 
 .paneTitle {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
@@ -308,15 +306,15 @@
 }
 
 .paneBody {
-  padding: 0.7rem;
+  padding: 0.65rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.6rem;
   flex: 1;
   min-height: 0;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1140px) {
   .quoteBanner {
     grid-template-columns: 1fr;
   }
@@ -326,7 +324,7 @@
     border-right: none;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 0.6rem 0;
+    padding: 0.5rem 0;
   }
 
   .bannerRightActions {
@@ -339,8 +337,39 @@
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 900px) {
+  .deskWrapper {
+    padding: 0.55rem 0.6rem 1.75rem;
+    gap: 0.55rem;
+  }
+
+  .quoteBanner {
+    padding: 0.65rem 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .quickNavPills {
+    display: none;
+  }
+
+  .monitorSwitcher {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .monBtn {
+    white-space: nowrap;
+    padding: 0.34rem 0.58rem;
+    font-size: 0.72rem;
+  }
+
   .monitorsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .paneBody {
+    padding: 0.55rem;
   }
 }
