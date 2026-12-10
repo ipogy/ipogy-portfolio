@@ -317,8 +317,8 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
         </div>
       )}
 
-      <div className={styles.statusFooter}>
-        {hoveredItem ? (
+      {hoveredItem && (
+        <div className={styles.statusFooter}>
           <div className={styles.hoverReadout}>
             <img
               src={assetUrl(
@@ -335,16 +335,8 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
               +{hoveredItem.changePct.toFixed(1)}%
             </span>
           </div>
-        ) : (
-          <div className={styles.hoverHint}>
-            {colorMode === 'sector'
-              ? t.heatmap.hintSector
-              : colorConvention === 'jp'
-              ? t.heatmap.hintMomentumJp
-              : t.heatmap.hintMomentumGlb}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

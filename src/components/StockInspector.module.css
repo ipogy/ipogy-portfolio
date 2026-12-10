@@ -126,7 +126,6 @@
 
 .codeChip,
 .statusChip,
-.ratingChip,
 .sectorChip {
   font-size: 0.64rem;
   font-weight: 700;
@@ -135,12 +134,6 @@
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-secondary);
-}
-
-.ratingChip {
-  color: var(--amber);
-  background: var(--amber-soft);
-  border-color: rgba(245, 158, 11, 0.35);
 }
 
 .itemTitle {
@@ -168,6 +161,14 @@
 .pctSmall {
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+.yearMeta {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .sparkRow {

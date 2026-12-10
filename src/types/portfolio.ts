@@ -34,7 +34,6 @@ export interface HoldingItem {
   stack: string[];
   metrics: HoldingMetric[];
   links: HoldingLink[];
-  sparkline: number[];
 }
 
 export interface IndexItem {

@@ -62,8 +62,7 @@ export const SubjectDetailBody: React.FC = () => {
               {pickText(idx.value, locale)} <small>{idx.unit}</small>
             </div>
             <div className={`mono ${isPositive ? 'upText' : 'downText'} ${styles.pctSmall}`}>
-              {idx.delta} ({isPositive ? '+' : ''}
-              {idx.changePct.toFixed(1)}%)
+              {idx.delta}
             </div>
           </div>
         </div>
@@ -105,7 +104,6 @@ export const SubjectDetailBody: React.FC = () => {
 
   const h = selectedSubject.item;
   const sectorMeta = SECTOR_META[h.sector];
-  const isPositive = h.changePct >= 0;
   const imgSrc = assetUrl(theme === 'light' && h.imageLight ? h.imageLight : h.image);
   const fullName = pickText(h.name, locale);
   const summaryText = pickText(h.summary, locale);
@@ -134,15 +132,12 @@ export const SubjectDetailBody: React.FC = () => {
         </div>
 
         <div className={styles.quoteRight}>
-          <div className={`${styles.priceBig} mono`}>IDX {h.weight}</div>
-          <div className={`mono ${isPositive ? 'upText' : 'downText'} ${styles.pctSmall}`}>
-            +{h.changePct.toFixed(1)}% · {h.year}
-          </div>
+          <span className={styles.statusChip}>{h.status}</span>
+          <span className={`${styles.yearMeta} mono`}>{h.year}</span>
         </div>
       </div>
 
       <div className={styles.sparkRow}>
-        <Sparkline values={h.sparkline} positive={isPositive} width={150} height={30} />
         <p className={styles.summaryText}>{summaryText}</p>
       </div>
 

@@ -54,18 +54,6 @@
         "url": "https://github.com/ipogy/period-trader",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      64,
-      68,
-      72,
-      71,
-      79,
-      85,
-      89,
-      94,
-      96,
-      100
     ]
   },
   {
@@ -118,18 +106,6 @@
         "url": "https://github.com/ipogy/KazeMail",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      58,
-      63,
-      66,
-      70,
-      74,
-      80,
-      82,
-      87,
-      90,
-      92
     ]
   },
   {
@@ -179,19 +155,7 @@
         }
       }
     ],
-    "links": [],
-    "sparkline": [
-      50,
-      56,
-      61,
-      69,
-      73,
-      78,
-      84,
-      86,
-      91,
-      95
-    ]
+    "links": []
   },
   {
     "ticker": "LGMK",
@@ -242,18 +206,6 @@
         "url": "https://github.com/ipogy/linguamock-ip",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      45,
-      52,
-      60,
-      67,
-      74,
-      79,
-      83,
-      86,
-      89,
-      92
     ]
   },
   {
@@ -300,19 +252,7 @@
         "value": "v0.10.0 MVP"
       }
     ],
-    "links": [],
-    "sparkline": [
-      40,
-      48,
-      55,
-      64,
-      70,
-      77,
-      81,
-      86,
-      90,
-      93
-    ]
+    "links": []
   },
   {
     "ticker": "IPGY",
@@ -370,18 +310,6 @@
         "url": "https://github.com/ipogy/Ipogy-homepage",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      55,
-      60,
-      65,
-      68,
-      72,
-      76,
-      80,
-      86,
-      92,
-      96
     ]
   },
   {
@@ -427,19 +355,7 @@
         "value": "HSK 6 (207) / HSKK Adv"
       }
     ],
-    "links": [],
-    "sparkline": [
-      38,
-      45,
-      54,
-      62,
-      69,
-      75,
-      80,
-      84,
-      88,
-      91
-    ]
+    "links": []
   },
   {
     "ticker": "CLNC",
@@ -490,19 +406,7 @@
         }
       }
     ],
-    "links": [],
-    "sparkline": [
-      52,
-      58,
-      63,
-      68,
-      72,
-      75,
-      78,
-      80,
-      82,
-      84
-    ]
+    "links": []
   },
   {
     "ticker": "BKGN",
@@ -560,18 +464,6 @@
         "url": "https://github.com/ipogy/bookgen",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      50,
-      58,
-      63,
-      70,
-      75,
-      76,
-      79,
-      80,
-      81,
-      83
     ]
   },
   {
@@ -628,18 +520,6 @@
         "url": "https://github.com/ipogy/aimensetu",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      42,
-      55,
-      68,
-      72,
-      74,
-      75,
-      75,
-      76,
-      77,
-      78
     ]
   },
   {
@@ -686,19 +566,7 @@
         "value": "PHP 8.3 Encrypted"
       }
     ],
-    "links": [],
-    "sparkline": [
-      35,
-      42,
-      48,
-      56,
-      61,
-      67,
-      72,
-      76,
-      79,
-      82
-    ]
+    "links": []
   },
   {
     "ticker": "CPPA",
@@ -755,18 +623,6 @@
         "url": "https://github.com/ipogy/Simulate_Battle_Royale_CLI",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      48,
-      52,
-      56,
-      59,
-      62,
-      65,
-      67,
-      68,
-      69,
-      71
     ]
   },
   {
@@ -821,18 +677,6 @@
         "url": "https://public.ipogy.org/blueslab/",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      52,
-      54,
-      59,
-      62,
-      65,
-      66,
-      68,
-      70,
-      71,
-      72
     ]
   },
   {
@@ -887,18 +731,6 @@
         "url": "https://public.ipogy.org/boki/",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      45,
-      49,
-      53,
-      57,
-      60,
-      62,
-      65,
-      67,
-      69,
-      71
     ]
   },
   {
@@ -947,19 +779,7 @@
         "value": "Play / AppStore / GitHub"
       }
     ],
-    "links": [],
-    "sparkline": [
-      30,
-      38,
-      44,
-      52,
-      58,
-      63,
-      68,
-      74,
-      79,
-      85
-    ]
+    "links": []
   },
   {
     "ticker": "TXMN",
@@ -1014,18 +834,6 @@
         "url": "https://github.com/ipogy/python-ja-zh-text-mining",
         "type": "github"
       }
-    ],
-    "sparkline": [
-      42,
-      46,
-      50,
-      54,
-      58,
-      61,
-      64,
-      67,
-      70,
-      73
     ]
   },
   {
@@ -1077,18 +885,6 @@
         "url": "https://public.ipogy.org/vocab_master/",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      48,
-      50,
-      52,
-      55,
-      57,
-      59,
-      60,
-      61,
-      62,
-      63
     ]
   },
   {
@@ -1133,18 +929,6 @@
         "url": "https://public.ipogy.org/vanishpix/",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      46,
-      48,
-      49,
-      51,
-      53,
-      54,
-      55,
-      56,
-      57,
-      58
     ]
   },
   {
@@ -1188,18 +972,6 @@
         "url": "https://public.ipogy.org/rsvp/",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      44,
-      45,
-      47,
-      49,
-      50,
-      52,
-      53,
-      54,
-      55,
-      56
     ]
   },
   {
@@ -1245,18 +1017,6 @@
         "url": "https://chinaculturesongs.hatenablog.com",
         "type": "live"
       }
-    ],
-    "sparkline": [
-      40,
-      41,
-      43,
-      44,
-      46,
-      47,
-      48,
-      49,
-      49,
-      50
     ]
   }
 ]

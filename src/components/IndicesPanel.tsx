@@ -93,8 +93,7 @@ const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }
                   {pickText(idx.value, locale)} <small>{idx.unit}</small>
                 </span>
                 <span className={`${styles.delta} mono ${isPositive ? 'upText' : 'downText'}`}>
-                  {idx.delta} ({isPositive ? '+' : ''}
-                  {idx.changePct.toFixed(1)}%)
+                  {idx.delta}
                 </span>
               </div>
             </button>
