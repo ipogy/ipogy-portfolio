@@ -51,8 +51,8 @@ describe('IPOGY Trading Terminal', () => {
     fireEvent.click(kzmlTile);
     expect(screen.getByRole('heading', { name: 'KazeMail' })).toBeInTheDocument();
 
-    const mon1 = screen.getByLabelText('チャート & 指標');
-    const mon4 = screen.getByLabelText('銘柄詳細 & フィード');
+    const mon1 = screen.getByRole('region', { name: 'モチベーション & 指標' });
+    const mon4 = screen.getByRole('region', { name: '銘柄詳細 & フィード' });
 
     // Click Chinese index card in Market Indices
     const zhCard = within(mon1).getByRole('button', { name: /ZH\/HSK6/i });
@@ -86,7 +86,7 @@ describe('IPOGY Trading Terminal', () => {
     // Switch monitor layout to MON-02 only
     fireEvent.click(screen.getByRole('button', { name: 'MON-02' }));
     expect(screen.getByRole('region', { name: 'ヒートマップ' })).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'チャート & 指標' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'モチベーション & 指標' })).not.toBeInTheDocument();
   });
 
   it('renders ipogy.org parity pages cleanly in active language', () => {

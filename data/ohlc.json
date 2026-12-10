@@ -1,41 +1,1134 @@
 {
   "timeframes": {
     "1M": [
-      { "date": "2022-12", "open": 820, "high": 940, "low": 800, "close": 910, "volume": 4, "event": { "ja": "英検準1級 合格", "en": "EIKEN Pre-1" } },
-      { "date": "2023-12", "open": 910, "high": 1240, "low": 890, "close": 1190, "volume": 7, "event": { "ja": "HSK 5級 225点", "en": "HSK 5 (225)" } },
-      { "date": "2024-12", "open": 1190, "high": 1560, "low": 1160, "close": 1490, "volume": 10, "event": { "ja": "基本情報技術者 合格", "en": "FE Passed" } },
-      { "date": "2025-01", "open": 1490, "high": 1720, "low": 1450, "close": 1660, "volume": 11, "event": { "ja": "日商簿記 3級", "en": "Boki Grade 3" } },
-      { "date": "2025-04", "open": 1660, "high": 2040, "low": 1620, "close": 1960, "volume": 15, "event": { "ja": "ipogy.org 公開", "en": "ipogy.org Launch" } },
-      { "date": "2025-06", "open": 1960, "high": 2220, "low": 1910, "close": 2150, "volume": 14, "event": { "ja": "自作NLPツール公開", "en": "JA-ZH NLP OSS" } },
-      { "date": "2025-12", "open": 2150, "high": 2590, "low": 2100, "close": 2490, "volume": 17, "event": { "ja": "TOEIC 745 / FP3級", "en": "TOEIC 745 / FP-3" } },
-      { "date": "2026-04", "open": 2490, "high": 2740, "low": 2430, "close": 2680, "volume": 16, "event": { "ja": "PHP 業務システム", "en": "PHP Clinic Ops" } },
-      { "date": "2026-09", "open": 2680, "high": 3290, "low": 2650, "close": 3210, "volume": 24, "event": { "ja": "HSK6級 / HSKK高級", "en": "HSK 6 / HSKK Adv" } },
-      { "date": "2026-10", "open": 3210, "high": 3560, "low": 3180, "close": 3480, "volume": 25, "event": { "ja": "一種証券外務員", "en": "JSDA Class-1" } },
-      { "date": "2026-11", "open": 3480, "high": 3890, "low": 3440, "close": 3795, "volume": 30, "event": { "ja": "Android 3連続公開", "en": "3 Android Releases" } },
-      { "date": "2026-12", "open": 3795, "high": 4120, "low": 3760, "close": 4040, "volume": 36, "event": { "ja": "TOEIC 780 / 監視室", "en": "TOEIC 780 / Desk" } }
+      {
+        "date": "2022-12",
+        "open": 820,
+        "high": 964,
+        "low": 758,
+        "close": 930,
+        "volume": 29,
+        "event": {
+          "ja": "英検準1級 合格",
+          "en": "EIKEN Pre-1"
+        }
+      },
+      {
+        "date": "2023-01",
+        "open": 946,
+        "high": 972,
+        "low": 865,
+        "close": 891,
+        "volume": 12
+      },
+      {
+        "date": "2023-02",
+        "open": 881,
+        "high": 940,
+        "low": 754,
+        "close": 811,
+        "volume": 14
+      },
+      {
+        "date": "2023-03",
+        "open": 802,
+        "high": 924,
+        "low": 764,
+        "close": 867,
+        "volume": 13
+      },
+      {
+        "date": "2023-04",
+        "open": 883,
+        "high": 906,
+        "low": 794,
+        "close": 843,
+        "volume": 11
+      },
+      {
+        "date": "2023-05",
+        "open": 842,
+        "high": 975,
+        "low": 793,
+        "close": 937,
+        "volume": 16
+      },
+      {
+        "date": "2023-06",
+        "open": 922,
+        "high": 1064,
+        "low": 883,
+        "close": 1002,
+        "volume": 14
+      },
+      {
+        "date": "2023-07",
+        "open": 1013,
+        "high": 1064,
+        "low": 911,
+        "close": 968,
+        "volume": 12
+      },
+      {
+        "date": "2023-08",
+        "open": 976,
+        "high": 1077,
+        "low": 950,
+        "close": 1066,
+        "volume": 15
+      },
+      {
+        "date": "2023-09",
+        "open": 1050,
+        "high": 1097,
+        "low": 893,
+        "close": 955,
+        "volume": 16
+      },
+      {
+        "date": "2023-10",
+        "open": 957,
+        "high": 1090,
+        "low": 945,
+        "close": 1027,
+        "volume": 14
+      },
+      {
+        "date": "2023-11",
+        "open": 1042,
+        "high": 1214,
+        "low": 979,
+        "close": 1172,
+        "volume": 18
+      },
+      {
+        "date": "2023-12",
+        "open": 1160,
+        "high": 1353,
+        "low": 1142,
+        "close": 1335,
+        "volume": 34,
+        "event": {
+          "ja": "HSK 5級 225点",
+          "en": "HSK 5 (225)"
+        }
+      },
+      {
+        "date": "2024-01",
+        "open": 1328,
+        "high": 1383,
+        "low": 1173,
+        "close": 1233,
+        "volume": 16
+      },
+      {
+        "date": "2024-02",
+        "open": 1249,
+        "high": 1310,
+        "low": 1108,
+        "close": 1139,
+        "volume": 17
+      },
+      {
+        "date": "2024-03",
+        "open": 1135,
+        "high": 1247,
+        "low": 1081,
+        "close": 1215,
+        "volume": 14
+      },
+      {
+        "date": "2024-04",
+        "open": 1201,
+        "high": 1335,
+        "low": 1158,
+        "close": 1306,
+        "volume": 16
+      },
+      {
+        "date": "2024-05",
+        "open": 1319,
+        "high": 1464,
+        "low": 1274,
+        "close": 1404,
+        "volume": 15
+      },
+      {
+        "date": "2024-06",
+        "open": 1410,
+        "high": 1466,
+        "low": 1292,
+        "close": 1345,
+        "volume": 13
+      },
+      {
+        "date": "2024-07",
+        "open": 1329,
+        "high": 1449,
+        "low": 1295,
+        "close": 1429,
+        "volume": 16
+      },
+      {
+        "date": "2024-08",
+        "open": 1434,
+        "high": 1474,
+        "low": 1249,
+        "close": 1309,
+        "volume": 18
+      },
+      {
+        "date": "2024-09",
+        "open": 1322,
+        "high": 1385,
+        "low": 1222,
+        "close": 1242,
+        "volume": 14
+      },
+      {
+        "date": "2024-10",
+        "open": 1228,
+        "high": 1412,
+        "low": 1165,
+        "close": 1363,
+        "volume": 19
+      },
+      {
+        "date": "2024-11",
+        "open": 1358,
+        "high": 1516,
+        "low": 1348,
+        "close": 1508,
+        "volume": 20
+      },
+      {
+        "date": "2024-12",
+        "open": 1524,
+        "high": 1783,
+        "low": 1462,
+        "close": 1734,
+        "volume": 37,
+        "event": {
+          "ja": "基本情報技術者 合格",
+          "en": "FE Passed"
+        }
+      },
+      {
+        "date": "2025-01",
+        "open": 1728,
+        "high": 1916,
+        "low": 1704,
+        "close": 1853,
+        "volume": 30,
+        "event": {
+          "ja": "日商簿記 3級",
+          "en": "Boki Grade 3"
+        }
+      },
+      {
+        "date": "2025-02",
+        "open": 1840,
+        "high": 1879,
+        "low": 1682,
+        "close": 1740,
+        "volume": 16
+      },
+      {
+        "date": "2025-03",
+        "open": 1754,
+        "high": 1775,
+        "low": 1632,
+        "close": 1669,
+        "volume": 15
+      },
+      {
+        "date": "2025-04",
+        "open": 1672,
+        "high": 1988,
+        "low": 1621,
+        "close": 1932,
+        "volume": 41,
+        "event": {
+          "ja": "ipogy.org 公開",
+          "en": "ipogy.org Launch"
+        }
+      },
+      {
+        "date": "2025-05",
+        "open": 1916,
+        "high": 1976,
+        "low": 1793,
+        "close": 1841,
+        "volume": 14
+      },
+      {
+        "date": "2025-06",
+        "open": 1848,
+        "high": 2092,
+        "low": 1807,
+        "close": 2063,
+        "volume": 37,
+        "event": {
+          "ja": "自作NLPツール公開",
+          "en": "JA-ZH NLP OSS"
+        }
+      },
+      {
+        "date": "2025-07",
+        "open": 2075,
+        "high": 2107,
+        "low": 1874,
+        "close": 1930,
+        "volume": 20
+      },
+      {
+        "date": "2025-08",
+        "open": 1915,
+        "high": 1976,
+        "low": 1757,
+        "close": 1785,
+        "volume": 18
+      },
+      {
+        "date": "2025-09",
+        "open": 1783,
+        "high": 1837,
+        "low": 1652,
+        "close": 1713,
+        "volume": 14
+      },
+      {
+        "date": "2025-10",
+        "open": 1729,
+        "high": 1911,
+        "low": 1714,
+        "close": 1894,
+        "volume": 21
+      },
+      {
+        "date": "2025-11",
+        "open": 1886,
+        "high": 2124,
+        "low": 1823,
+        "close": 2081,
+        "volume": 24
+      },
+      {
+        "date": "2025-12",
+        "open": 2070,
+        "high": 2363,
+        "low": 2054,
+        "close": 2300,
+        "volume": 38,
+        "event": {
+          "ja": "TOEIC 745 / FP3級",
+          "en": "TOEIC 745 / FP-3"
+        }
+      },
+      {
+        "date": "2026-01",
+        "open": 2315,
+        "high": 2362,
+        "low": 2129,
+        "close": 2190,
+        "volume": 18
+      },
+      {
+        "date": "2026-02",
+        "open": 2191,
+        "high": 2203,
+        "low": 2067,
+        "close": 2096,
+        "volume": 16
+      },
+      {
+        "date": "2026-03",
+        "open": 2080,
+        "high": 2251,
+        "low": 2024,
+        "close": 2200,
+        "volume": 18
+      },
+      {
+        "date": "2026-04",
+        "open": 2209,
+        "high": 2511,
+        "low": 2167,
+        "close": 2449,
+        "volume": 39,
+        "event": {
+          "ja": "PHP 業務実装",
+          "en": "PHP Clinic Ops"
+        }
+      },
+      {
+        "date": "2026-05",
+        "open": 2459,
+        "high": 2641,
+        "low": 2412,
+        "close": 2604,
+        "volume": 20
+      },
+      {
+        "date": "2026-06",
+        "open": 2588,
+        "high": 2612,
+        "low": 2441,
+        "close": 2493,
+        "volume": 16
+      },
+      {
+        "date": "2026-07",
+        "open": 2493,
+        "high": 2551,
+        "low": 2337,
+        "close": 2373,
+        "volume": 18
+      },
+      {
+        "date": "2026-08",
+        "open": 2389,
+        "high": 2448,
+        "low": 2255,
+        "close": 2314,
+        "volume": 14
+      },
+      {
+        "date": "2026-09",
+        "open": 2304,
+        "high": 2770,
+        "low": 2281,
+        "close": 2744,
+        "volume": 55,
+        "event": {
+          "ja": "HSK6級 / HSKK高級",
+          "en": "HSK 6 / HSKK Adv"
+        }
+      },
+      {
+        "date": "2026-10",
+        "open": 2735,
+        "high": 3090,
+        "low": 2673,
+        "close": 3055,
+        "volume": 46,
+        "event": {
+          "ja": "一種証券外務員",
+          "en": "JSDA Class-1"
+        }
+      },
+      {
+        "date": "2026-11",
+        "open": 3071,
+        "high": 3528,
+        "low": 3062,
+        "close": 3466,
+        "volume": 52,
+        "event": {
+          "ja": "Android 3作公開",
+          "en": "3 Android Apps"
+        }
+      },
+      {
+        "date": "2026-12",
+        "open": 3464,
+        "high": 4082,
+        "low": 3401,
+        "close": 4040,
+        "volume": 39,
+        "event": {
+          "ja": "TOEIC 780 / 監視室",
+          "en": "TOEIC 780 / Desk"
+        }
+      }
     ],
     "1W": [
-      { "date": "09/21", "open": 2740, "high": 3080, "low": 2710, "close": 3020, "volume": 18, "event": { "ja": "HSK6級 / AI面接", "en": "HSK 6 / AI SaaS" } },
-      { "date": "09/28", "open": 3020, "high": 3260, "low": 2990, "close": 3210, "volume": 19, "event": { "ja": "TOEIC 755 / BookGen", "en": "TOEIC 755 / BookGen" } },
-      { "date": "10/12", "open": 3210, "high": 3440, "low": 3180, "close": 3390, "volume": 21, "event": { "ja": "一種証券外務員", "en": "JSDA Class-1" } },
-      { "date": "10/26", "open": 3390, "high": 3540, "low": 3340, "close": 3480, "volume": 22, "event": { "ja": "ツクルバコ展開", "en": "Tsukurubako Hub" } },
-      { "date": "11/09", "open": 3480, "high": 3610, "low": 3420, "close": 3550, "volume": 20, "event": { "ja": "簿記図観公開", "en": "Boki Zukan" } },
-      { "date": "11/24", "open": 3550, "high": 3760, "low": 3510, "close": 3700, "volume": 26, "event": { "ja": "KazeMail (Rust)", "en": "KazeMail (Rust)" } },
-      { "date": "11/30", "open": 3700, "high": 3890, "low": 3650, "close": 3810, "volume": 28, "event": { "ja": "Period Trader / CAT", "en": "Period Trader / CAT" } },
-      { "date": "12/07", "open": 3810, "high": 4020, "low": 3780, "close": 3950, "volume": 31, "event": { "ja": "Pain Miner / HanyuMock", "en": "Pain Miner / HSK6 App" } },
-      { "date": "12/10", "open": 3950, "high": 4120, "low": 3920, "close": 4040, "volume": 36, "event": { "ja": "TOEIC 780 / Terminal", "en": "TOEIC 780 / Terminal" } }
+      {
+        "date": "2026-03-09",
+        "open": 2260,
+        "high": 2333,
+        "low": 2211,
+        "close": 2305,
+        "volume": 12
+      },
+      {
+        "date": "2026-03-16",
+        "open": 2317,
+        "high": 2339,
+        "low": 2230,
+        "close": 2252,
+        "volume": 13
+      },
+      {
+        "date": "2026-03-23",
+        "open": 2244,
+        "high": 2361,
+        "low": 2198,
+        "close": 2314,
+        "volume": 14
+      },
+      {
+        "date": "2026-03-30",
+        "open": 2307,
+        "high": 2353,
+        "low": 2236,
+        "close": 2267,
+        "volume": 11
+      },
+      {
+        "date": "2026-04-06",
+        "open": 2279,
+        "high": 2383,
+        "low": 2239,
+        "close": 2364,
+        "volume": 15
+      },
+      {
+        "date": "2026-04-13",
+        "open": 2363,
+        "high": 2489,
+        "low": 2324,
+        "close": 2458,
+        "volume": 28,
+        "event": {
+          "ja": "語学アシスタント試作",
+          "en": "Lang Assistant"
+        }
+      },
+      {
+        "date": "2026-04-20",
+        "open": 2446,
+        "high": 2495,
+        "low": 2354,
+        "close": 2386,
+        "volume": 13
+      },
+      {
+        "date": "2026-04-27",
+        "open": 2394,
+        "high": 2435,
+        "low": 2268,
+        "close": 2314,
+        "volume": 14
+      },
+      {
+        "date": "2026-05-04",
+        "open": 2320,
+        "high": 2395,
+        "low": 2298,
+        "close": 2385,
+        "volume": 13
+      },
+      {
+        "date": "2026-05-11",
+        "open": 2373,
+        "high": 2466,
+        "low": 2324,
+        "close": 2428,
+        "volume": 12
+      },
+      {
+        "date": "2026-05-18",
+        "open": 2430,
+        "high": 2480,
+        "low": 2344,
+        "close": 2355,
+        "volume": 14
+      },
+      {
+        "date": "2026-05-25",
+        "open": 2366,
+        "high": 2480,
+        "low": 2316,
+        "close": 2446,
+        "volume": 14
+      },
+      {
+        "date": "2026-06-01",
+        "open": 2437,
+        "high": 2452,
+        "low": 2376,
+        "close": 2392,
+        "volume": 12
+      },
+      {
+        "date": "2026-06-08",
+        "open": 2387,
+        "high": 2431,
+        "low": 2274,
+        "close": 2322,
+        "volume": 13
+      },
+      {
+        "date": "2026-06-15",
+        "open": 2335,
+        "high": 2383,
+        "low": 2224,
+        "close": 2250,
+        "volume": 15
+      },
+      {
+        "date": "2026-06-22",
+        "open": 2247,
+        "high": 2328,
+        "low": 2204,
+        "close": 2302,
+        "volume": 12
+      },
+      {
+        "date": "2026-06-29",
+        "open": 2291,
+        "high": 2315,
+        "low": 2201,
+        "close": 2236,
+        "volume": 12
+      },
+      {
+        "date": "2026-07-06",
+        "open": 2246,
+        "high": 2369,
+        "low": 2210,
+        "close": 2321,
+        "volume": 14
+      },
+      {
+        "date": "2026-07-13",
+        "open": 2325,
+        "high": 2370,
+        "low": 2218,
+        "close": 2260,
+        "volume": 13
+      },
+      {
+        "date": "2026-07-20",
+        "open": 2247,
+        "high": 2264,
+        "low": 2179,
+        "close": 2207,
+        "volume": 11
+      },
+      {
+        "date": "2026-07-27",
+        "open": 2211,
+        "high": 2329,
+        "low": 2164,
+        "close": 2296,
+        "volume": 15
+      },
+      {
+        "date": "2026-08-03",
+        "open": 2306,
+        "high": 2461,
+        "low": 2288,
+        "close": 2411,
+        "volume": 16
+      },
+      {
+        "date": "2026-08-10",
+        "open": 2401,
+        "high": 2440,
+        "low": 2301,
+        "close": 2351,
+        "volume": 12
+      },
+      {
+        "date": "2026-08-17",
+        "open": 2347,
+        "high": 2470,
+        "low": 2338,
+        "close": 2462,
+        "volume": 17
+      },
+      {
+        "date": "2026-08-24",
+        "open": 2475,
+        "high": 2645,
+        "low": 2426,
+        "close": 2605,
+        "volume": 18
+      },
+      {
+        "date": "2026-08-31",
+        "open": 2600,
+        "high": 2650,
+        "low": 2510,
+        "close": 2530,
+        "volume": 14
+      },
+      {
+        "date": "2026-09-07",
+        "open": 2520,
+        "high": 2702,
+        "low": 2474,
+        "close": 2670,
+        "volume": 20
+      },
+      {
+        "date": "2026-09-14",
+        "open": 2681,
+        "high": 2874,
+        "low": 2651,
+        "close": 2856,
+        "volume": 22
+      },
+      {
+        "date": "2026-09-21",
+        "open": 2859,
+        "high": 3044,
+        "low": 2818,
+        "close": 2999,
+        "volume": 31,
+        "event": {
+          "ja": "HSK6級 / AI面接",
+          "en": "HSK 6 / AI SaaS"
+        }
+      },
+      {
+        "date": "2026-09-28",
+        "open": 2986,
+        "high": 3034,
+        "low": 2868,
+        "close": 2906,
+        "volume": 26,
+        "event": {
+          "ja": "TOEIC 755 / BookGen",
+          "en": "TOEIC 755 / BookGen"
+        }
+      },
+      {
+        "date": "2026-10-05",
+        "open": 2911,
+        "high": 3055,
+        "low": 2878,
+        "close": 3031,
+        "volume": 18
+      },
+      {
+        "date": "2026-10-12",
+        "open": 3040,
+        "high": 3162,
+        "low": 2995,
+        "close": 3135,
+        "volume": 28,
+        "event": {
+          "ja": "一種証券外務員",
+          "en": "JSDA Class-1"
+        }
+      },
+      {
+        "date": "2026-10-19",
+        "open": 3124,
+        "high": 3172,
+        "low": 3036,
+        "close": 3059,
+        "volume": 13
+      },
+      {
+        "date": "2026-10-26",
+        "open": 3057,
+        "high": 3215,
+        "low": 3008,
+        "close": 3172,
+        "volume": 29,
+        "event": {
+          "ja": "ツクルバコ展開",
+          "en": "Tsukurubako"
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "open": 3184,
+        "high": 3199,
+        "low": 3096,
+        "close": 3109,
+        "volume": 14
+      },
+      {
+        "date": "2026-11-09",
+        "open": 3103,
+        "high": 3242,
+        "low": 3053,
+        "close": 3208,
+        "volume": 28,
+        "event": {
+          "ja": "簿記図観公開",
+          "en": "Boki Zukan"
+        }
+      },
+      {
+        "date": "2026-11-16",
+        "open": 3200,
+        "high": 3385,
+        "low": 3186,
+        "close": 3335,
+        "volume": 19
+      },
+      {
+        "date": "2026-11-23",
+        "open": 3347,
+        "high": 3544,
+        "low": 3299,
+        "close": 3507,
+        "volume": 33,
+        "event": {
+          "ja": "KazeMail (Rust)",
+          "en": "KazeMail (Rust)"
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "open": 3508,
+        "high": 3644,
+        "low": 3484,
+        "close": 3633,
+        "volume": 30,
+        "event": {
+          "ja": "Period Trader / CAT",
+          "en": "Period Trader / CAT"
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "open": 3621,
+        "high": 4076,
+        "low": 3577,
+        "close": 4040,
+        "volume": 33,
+        "event": {
+          "ja": "TOEIC 780 / 監視室",
+          "en": "TOEIC 780 / Desk"
+        }
+      }
     ],
     "1D": [
-      { "date": "12/01", "open": 3790, "high": 3850, "low": 3760, "close": 3830, "volume": 12 },
-      { "date": "12/02", "open": 3830, "high": 3890, "low": 3800, "close": 3870, "volume": 15 },
-      { "date": "12/03", "open": 3870, "high": 3910, "low": 3835, "close": 3855, "volume": 11 },
-      { "date": "12/04", "open": 3855, "high": 3930, "low": 3845, "close": 3915, "volume": 18, "event": { "ja": "AutoDiary ML Kit", "en": "AutoDiary ML Kit" } },
-      { "date": "12/05", "open": 3915, "high": 3960, "low": 3890, "close": 3940, "volume": 16, "event": { "ja": "Tsunagu Server", "en": "Tsunagu Server" } },
-      { "date": "12/06", "open": 3940, "high": 3955, "low": 3880, "close": 3905, "volume": 10 },
-      { "date": "12/07", "open": 3905, "high": 3985, "low": 3895, "close": 3970, "volume": 19, "event": { "ja": "HanyuMock 強化", "en": "HanyuMock Update" } },
-      { "date": "12/08", "open": 3970, "high": 4030, "low": 3940, "close": 4010, "volume": 24, "event": { "ja": "市場ペイン調査", "en": "Market Pain Report" } },
-      { "date": "12/09", "open": 4010, "high": 4065, "low": 3980, "close": 4025, "volume": 22, "event": { "ja": "TOEIC 780点", "en": "TOEIC IP 780" } },
-      { "date": "12/10", "open": 4025, "high": 4120, "low": 4005, "close": 4040, "volume": 32, "event": { "ja": "Terminal 公開", "en": "Terminal Live" } }
+      {
+        "date": "2026-11-05",
+        "open": 3320,
+        "high": 3375,
+        "low": 3287,
+        "close": 3355,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-06",
+        "open": 3362,
+        "high": 3379,
+        "low": 3316,
+        "close": 3332,
+        "volume": 10
+      },
+      {
+        "date": "2026-11-07",
+        "open": 3327,
+        "high": 3359,
+        "low": 3251,
+        "close": 3282,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-08",
+        "open": 3278,
+        "high": 3344,
+        "low": 3256,
+        "close": 3313,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-09",
+        "open": 3321,
+        "high": 3401,
+        "low": 3293,
+        "close": 3386,
+        "volume": 25,
+        "event": {
+          "ja": "簿記図観ポータル",
+          "en": "Boki Zukan"
+        }
+      },
+      {
+        "date": "2026-11-10",
+        "open": 3385,
+        "high": 3407,
+        "low": 3318,
+        "close": 3345,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-11",
+        "open": 3338,
+        "high": 3372,
+        "low": 3290,
+        "close": 3313,
+        "volume": 10
+      },
+      {
+        "date": "2026-11-12",
+        "open": 3318,
+        "high": 3391,
+        "low": 3287,
+        "close": 3363,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-13",
+        "open": 3367,
+        "high": 3406,
+        "low": 3350,
+        "close": 3397,
+        "volume": 10
+      },
+      {
+        "date": "2026-11-14",
+        "open": 3389,
+        "high": 3415,
+        "low": 3306,
+        "close": 3339,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-15",
+        "open": 3340,
+        "high": 3374,
+        "low": 3295,
+        "close": 3305,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-16",
+        "open": 3312,
+        "high": 3381,
+        "low": 3278,
+        "close": 3357,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-17",
+        "open": 3351,
+        "high": 3364,
+        "low": 3308,
+        "close": 3321,
+        "volume": 10
+      },
+      {
+        "date": "2026-11-18",
+        "open": 3318,
+        "high": 3403,
+        "low": 3285,
+        "close": 3373,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-19",
+        "open": 3381,
+        "high": 3484,
+        "low": 3362,
+        "close": 3451,
+        "volume": 26,
+        "event": {
+          "ja": "音楽ツール拡張",
+          "en": "BluesLab Update"
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "open": 3449,
+        "high": 3468,
+        "low": 3374,
+        "close": 3404,
+        "volume": 12
+      },
+      {
+        "date": "2026-11-21",
+        "open": 3397,
+        "high": 3415,
+        "low": 3352,
+        "close": 3377,
+        "volume": 10
+      },
+      {
+        "date": "2026-11-22",
+        "open": 3383,
+        "high": 3456,
+        "low": 3357,
+        "close": 3423,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-23",
+        "open": 3426,
+        "high": 3537,
+        "low": 3397,
+        "close": 3506,
+        "volume": 14
+      },
+      {
+        "date": "2026-11-24",
+        "open": 3498,
+        "high": 3607,
+        "low": 3478,
+        "close": 3593,
+        "volume": 28,
+        "event": {
+          "ja": "BookGen Android",
+          "en": "BookGen Android"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "open": 3595,
+        "high": 3618,
+        "low": 3508,
+        "close": 3540,
+        "volume": 24,
+        "event": {
+          "ja": "KazeMail 公開",
+          "en": "KazeMail Launch"
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "open": 3546,
+        "high": 3580,
+        "low": 3497,
+        "close": 3511,
+        "volume": 11
+      },
+      {
+        "date": "2026-11-27",
+        "open": 3505,
+        "high": 3592,
+        "low": 3471,
+        "close": 3565,
+        "volume": 13
+      },
+      {
+        "date": "2026-11-28",
+        "open": 3563,
+        "high": 3651,
+        "low": 3554,
+        "close": 3643,
+        "volume": 14
+      },
+      {
+        "date": "2026-11-29",
+        "open": 3651,
+        "high": 3769,
+        "low": 3617,
+        "close": 3741,
+        "volume": 27,
+        "event": {
+          "ja": "時限トレード公開",
+          "en": "Period Trader"
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "open": 3738,
+        "high": 3772,
+        "low": 3678,
+        "close": 3693,
+        "volume": 24,
+        "event": {
+          "ja": "LinguaMock IP",
+          "en": "LinguaMock IP"
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "open": 3687,
+        "high": 3760,
+        "low": 3655,
+        "close": 3737,
+        "volume": 12
+      },
+      {
+        "date": "2026-12-02",
+        "open": 3744,
+        "high": 3758,
+        "low": 3687,
+        "close": 3709,
+        "volume": 11
+      },
+      {
+        "date": "2026-12-03",
+        "open": 3711,
+        "high": 3812,
+        "low": 3683,
+        "close": 3781,
+        "volume": 14
+      },
+      {
+        "date": "2026-12-04",
+        "open": 3773,
+        "high": 3870,
+        "low": 3746,
+        "close": 3838,
+        "volume": 25,
+        "event": {
+          "ja": "AutoDiary ML Kit",
+          "en": "AutoDiary ML Kit"
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "open": 3841,
+        "high": 3859,
+        "low": 3778,
+        "close": 3801,
+        "volume": 11
+      },
+      {
+        "date": "2026-12-06",
+        "open": 3807,
+        "high": 3826,
+        "low": 3751,
+        "close": 3782,
+        "volume": 10
+      },
+      {
+        "date": "2026-12-07",
+        "open": 3775,
+        "high": 3883,
+        "low": 3757,
+        "close": 3850,
+        "volume": 14
+      },
+      {
+        "date": "2026-12-08",
+        "open": 3849,
+        "high": 3959,
+        "low": 3816,
+        "close": 3929,
+        "volume": 26,
+        "event": {
+          "ja": "市場ペイン調査",
+          "en": "Pain Research"
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "open": 3937,
+        "high": 4019,
+        "low": 3926,
+        "close": 4007,
+        "volume": 26,
+        "event": {
+          "ja": "TOEIC IP 780点",
+          "en": "TOEIC IP 780"
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "open": 4003,
+        "high": 4112,
+        "low": 3969,
+        "close": 4040,
+        "volume": 27,
+        "event": {
+          "ja": "監視室 公開",
+          "en": "Terminal Live"
+        }
+      }
     ]
   }
 }

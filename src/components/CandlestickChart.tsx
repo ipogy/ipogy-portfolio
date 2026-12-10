@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTerminal } from '@/context/TerminalContext';
-import { pickText } from '@/i18n/translations';
+import { pickText, UI_TEXT } from '@/i18n/translations';
 import { ohlcByTimeframe } from '@/data/terminalData';
 import type { OhlcCandle, TimeframeKey } from '@/types/portfolio';
 import styles from './CandlestickChart.module.css';
@@ -20,6 +20,15 @@ function calcSma(candles: OhlcCandle[], period: number): Array<number | null> {
   });
 }
 
+function formatAxisDate(raw: string, tf: TimeframeKey): string {
+  if (tf === '1M') {
+    const [y, m] = raw.split('-');
+    return `${y.slice(2)}/${m}`;
+  }
+  const parts = raw.split('-');
+  return `${parts[1]}/${parts[2]}`;
+}
+
 const CHART_W = 720;
 const CHART_H = 240;
 const PAD_LEFT = 12;
@@ -32,6 +41,7 @@ const PAD_BOTTOM = 18;
 
 const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) => {
   const { locale } = useTerminal();
+  const t = UI_TEXT[locale];
   const [timeframe, setTimeframe] = useState<TimeframeKey>('1M');
   const [showSma, setShowSma] = useState(true);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -48,9 +58,9 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
     const yMin = minPrice - padRange;
     const yMax = maxPrice + padRange;
     const maxVol = Math.max(...vols, 1);
-    const sma3 = calcSma(candles, 3);
-    const sma6 = calcSma(candles, 6);
-    return { yMin, yMax, maxVol, sma3, sma6 };
+    const sma5 = calcSma(candles, 5);
+    const sma15 = calcSma(candles, 15);
+    return { yMin, yMax, maxVol, sma5, sma15 };
   }, [candles]);
 
   const activeCandle =
@@ -65,7 +75,8 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
 
   const plotW = CHART_W - PAD_LEFT - PAD_RIGHT;
   const stepX = plotW / Math.max(candles.length, 1);
-  const bodyW = Math.max(8, Math.min(22, stepX * 0.54));
+  const bodyW = Math.max(4, Math.min(14, stepX * 0.62));
+  const labelStride = Math.max(1, Math.ceil(candles.length / 7));
 
   const priceToY = (price: number) => {
     const ratio = (price - metrics.yMin) / (metrics.yMax - metrics.yMin || 1);
@@ -83,8 +94,8 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
     return parts.join(' ');
   };
 
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
-    const val = metrics.yMin + (metrics.yMax - metrics.yMin) * t;
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((tick) => {
+    const val = metrics.yMin + (metrics.yMax - metrics.yMin) * tick;
     return { value: Math.round(val), y: priceToY(val) };
   });
 
@@ -92,6 +103,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
     <div className={styles.wrapper}>
       <div className={styles.toolbar}>
         <div className={styles.ohlcReadout}>
+          <span className={styles.chartLabel}>{t.home.chartTitle}</span>
           <span className={`${styles.readoutDate} mono`}>{activeCandle.date}</span>
           <span className="mono">
             O<strong>{activeCandle.open}</strong>
@@ -143,7 +155,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
           viewBox={`0 0 ${CHART_W} ${CHART_H}`}
           className={styles.svg}
           role="img"
-          aria-label="IPOGY Chart"
+          aria-label="IPOGY Motivation Chart"
           onMouseLeave={() => setActiveIndex(null)}
         >
           {yTicks.map((tick) => (
@@ -179,17 +191,17 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
           {showSma && (
             <>
               <path
-                d={buildSmaPath(metrics.sma3)}
+                d={buildSmaPath(metrics.sma5)}
                 fill="none"
                 stroke="#f59e0b"
-                strokeWidth="1.4"
+                strokeWidth="1.3"
                 strokeOpacity="0.9"
               />
               <path
-                d={buildSmaPath(metrics.sma6)}
+                d={buildSmaPath(metrics.sma15)}
                 fill="none"
                 stroke="#38bdf8"
-                strokeWidth="1.4"
+                strokeWidth="1.3"
                 strokeOpacity="0.85"
               />
             </>
@@ -209,8 +221,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
             const volH = (candle.volume / metrics.maxVol) * VOL_H;
             const volY = VOL_TOP + VOL_H - volH;
             const isHovered = activeIndex === idx;
-            const showDateLabel =
-              candles.length <= 10 || idx % 2 === 0 || idx === candles.length - 1;
+            const showDateLabel = idx % labelStride === 0;
 
             return (
               <g
@@ -241,17 +252,17 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                   </>
                 )}
 
-                <line x1={centerX} y1={highY} x2={centerX} y2={lowY} stroke={color} strokeWidth="1.5" />
+                <line x1={centerX} y1={highY} x2={centerX} y2={lowY} stroke={color} strokeWidth="1.2" />
                 <rect x={centerX - bodyW / 2} y={bodyTop} width={bodyW} height={bodyHeight} fill={color} rx="1" />
 
                 {candle.event && (
                   <circle
                     cx={centerX}
-                    cy={Math.max(PAD_TOP + 4, highY - 7)}
-                    r={isHovered ? 4.2 : 3}
+                    cy={Math.max(PAD_TOP + 4, highY - 6)}
+                    r={isHovered ? 3.8 : 2.6}
                     fill="var(--amber)"
                     stroke="var(--bg)"
-                    strokeWidth="1"
+                    strokeWidth="0.9"
                   />
                 )}
 
@@ -274,7 +285,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
                     fontSize="9.5"
                     fontFamily="var(--font-mono)"
                   >
-                    {candle.date}
+                    {formatAxisDate(candle.date, timeframe)}
                   </text>
                 )}
 

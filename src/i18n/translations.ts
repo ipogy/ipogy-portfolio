@@ -34,7 +34,7 @@ export const UI_TEXT = {
     },
     home: {
       pageTitle: 'IPOGY TERMINAL | ポートフォリオ監視室',
-      mon1: 'チャート & 指標',
+      mon1: 'モチベーション & 指標',
       mon2: 'ヒートマップ',
       mon3: '板情報 & 歩み値',
       mon4: '銘柄詳細 & フィード',
@@ -46,6 +46,7 @@ export const UI_TEXT = {
       blogBtn: 'ブログ',
       contactBtn: '開発相談',
       chartEventsHint: 'イベント',
+      chartTitle: 'モチベーション推移',
     },
     indices: {
       title: '指標パネル',
@@ -160,7 +161,7 @@ export const UI_TEXT = {
     },
     home: {
       pageTitle: 'IPOGY TERMINAL | Portfolio Desk',
-      mon1: 'Chart & Indices',
+      mon1: 'Motivation & Indices',
       mon2: 'Portfolio Heatmap',
       mon3: 'Order Book & Tape',
       mon4: 'Inspector & Feed',
@@ -172,6 +173,7 @@ export const UI_TEXT = {
       blogBtn: 'Blog',
       contactBtn: 'Contact',
       chartEventsHint: 'Milestones',
+      chartTitle: 'Motivation Chart',
     },
     indices: {
       title: 'MARKET INDICES',

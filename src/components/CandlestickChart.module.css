@@ -35,6 +35,12 @@
   font-weight: 700;
 }
 
+.chartLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
 .eventBadge {
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-sm);
