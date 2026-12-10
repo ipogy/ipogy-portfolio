@@ -1,0 +1,52 @@
+{
+  "ticker": "IPOGY",
+  "code": "4040.T",
+  "exchange": "TYO / INDIE-PRIME",
+  "name": "Ipogy",
+  "handle": "shanshan",
+  "tagline": "Go to 'Next' Stage. — CS × Language × Trading Terminal",
+  "subtitle": "個人開発者 / 4枚モニター監視室 & ポートフォリオ・ターミナル",
+  "avatar": "images/00074-422372899.png",
+  "banner": "images/mainvisual-s.png",
+  "quote": {
+    "price": 4040,
+    "change": 245,
+    "changePct": 6.45,
+    "open": 3890,
+    "high": 4120,
+    "low": 3840,
+    "prevClose": 3795,
+    "volume": 18,
+    "marketCapLabel": "18 Apps & Tools",
+    "perLabel": "3 Languages (JA/ZH/EN)",
+    "pbrLabel": "Solo Owner / Full-Stack",
+    "roeLabel": "4-Monitor Live Desk"
+  },
+  "introShort": "個人開発者の Ipogy です。普段使いたいと思ったトレーディング支援ツール、音楽練習アプリ、技術書エディタ、語学学習アプリなどを4枚モニター環境でコツコツ作って公開しています。",
+  "aboutParagraphs": [
+    "未来のビッグプロジェクトを夢見る大学生、\"Ipogy\"と申します！肩書ですか？そうですね…『自宅兼開発室代表』、『深夜のコーディング担当』、そして『たまにいる近所のお兄さん』といったところでしょうか。ええ、実質フルソロオーナー、かつ学業との二刀流です！",
+    "普段は4枚モニターのトレーディング＆開発監視室を拠点に、銘柄ヒートマップやトレードシミュレーター、語学AIアプリ（英語・中国語）、Webツール集「ツクルバコ」などを開発・運用しています。",
+    "チームメンバーは私一人、正真正銘のワンオペですが、その分フットワークの軽さと自分の作りたいものをすぐ形にできるのが強みだと思っています。まだまだ未熟な点も多いですが、どうぞよろしくお願いいたします！"
+  ],
+  "links": {
+    "mainSite": "https://ipogy.org",
+    "tsukurubako": "https://public.ipogy.org",
+    "github": "https://github.com/ipogy",
+    "repo": "https://github.com/ipogy/ipogy-portfolio",
+    "x": "https://x.com/AmudottaN",
+    "instagram": "https://www.instagram.com/s.g.haru/",
+    "qiita": "https://qiita.com/ipogy",
+    "zenn": "https://zenn.dev/shanshan",
+    "cpopBlog": "https://chinaculturesongs.hatenablog.com"
+  },
+  "contacts": {
+    "sessionId": "05de7acf65f6c09f7a22f43cb041cd59c90c7f91d22397fa316d6f5c8eb9041d14",
+    "discordId": "_shanshan_3"
+  },
+  "deskSpecs": [
+    { "label": "MON-01", "role": "チャート・テクニカル / 指標監視", "detail": "ローソク足・SMA・言語/技術指標パネル" },
+    { "label": "MON-02", "role": "ポートフォリオ・ヒートマップ", "detail": "カテゴリ別・騰落率別ツリーマップ" },
+    { "label": "MON-03", "role": "板情報・歩み値ストリーム", "detail": "開発キャパ板 & GitHub・経歴ライブ約定" },
+    { "label": "MON-04", "role": "銘柄詳細・CMS・ツクルバコ", "detail": "詳細分析 / ブログ / 2FA管理 / お問い合わせ" }
+  ]
+}

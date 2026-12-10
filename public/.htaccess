@@ -1,0 +1,12 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /portfolio/
+SetEnvIf Request_URI ".*" Ngx_Cache_NoCacheMode
+
+# Do not rewrite existing static files, directories, or data assets
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# React Router SPA fallback under /portfolio/
+RewriteRule ^ /portfolio/index.html [L]

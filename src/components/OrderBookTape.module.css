@@ -1,0 +1,316 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.subPane {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.38rem 0.55rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.subTitle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.subBadge {
+  font-size: 0.62rem;
+  color: var(--accent);
+}
+
+/* Order book */
+.bookHeadRow {
+  display: grid;
+  grid-template-columns: 46px 1fr 48px 34px;
+  gap: 0.35rem;
+  padding: 0.24rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.bookHeadRow span:last-child {
+  text-align: right;
+}
+
+.bookBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.asksWrap,
+.bidsWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.bookRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 1fr 48px 34px;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.55rem;
+  border: none;
+  border-bottom: 1px solid var(--grid-line);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.72rem;
+  overflow: hidden;
+}
+
+.bookRow:hover {
+  background: var(--surface-hover);
+}
+
+.rowSelected {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.depthBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.askBar {
+  background: var(--up-bg);
+}
+
+.bidBar {
+  background: var(--down-bg);
+}
+
+.bookPrice,
+.bookLabel,
+.bookTicker,
+.bookSize {
+  position: relative;
+  z-index: 1;
+}
+
+.bookPrice {
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.askRow .bookPrice {
+  color: var(--up-color);
+}
+
+.bidRow .bookPrice {
+  color: var(--down-color);
+}
+
+.bookLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.bookTicker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.bookSize {
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.spreadBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.24rem 0.55rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.64rem;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.spreadHint {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Time & Sales */
+.tapeTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.feedStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.feedLive {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.tapeControls {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.miniBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14rem 0.38rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.miniBtn:hover {
+  color: var(--text-primary);
+}
+
+.miniBtnActive {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+.tapeList {
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tapeRow {
+  display: grid;
+  grid-template-columns: 98px 42px 58px 1fr auto auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.55rem;
+  border-bottom: 1px solid var(--grid-line);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tapeRow:hover {
+  background: var(--surface-hover);
+}
+
+.tapePulsed {
+  background: var(--accent-soft);
+}
+
+.tapeSelected {
+  border-left: 2px solid var(--accent);
+  background: var(--surface-2);
+}
+
+.tapeTime {
+  font-size: 0.63rem;
+  color: var(--text-muted);
+}
+
+.tapeTicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.tapeSide {
+  font-size: 0.59rem;
+  font-weight: 700;
+  padding: 0.08rem 0.28rem;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.sideUp {
+  background: var(--up-bg);
+  color: var(--up-color);
+}
+
+.sideNeutral {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tapeTitle {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tapeSize {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.tapeExtLink {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.tapeExtLink:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .tapeRow {
+    grid-template-columns: 76px 38px 52px 1fr auto;
+  }
+  .tapeSize {
+    display: none;
+  }
+}

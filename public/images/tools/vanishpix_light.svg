@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <!-- Full-bleed Circular Shutter Rim (Diameter 220) -->
+  <circle cx="120" cy="120" r="110" fill="none" stroke="#6366f1" stroke-width="4.5" opacity="0.4" />
+  <circle cx="120" cy="120" r="95"  fill="#ffffff" stroke="#e11d48" stroke-width="4.5" />
+  <!-- Dial Ticks -->
+  <line x1="120" y1="12"  x2="120" y2="28"  stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+  <line x1="120" y1="212" x2="120" y2="228" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+  <line x1="12"  y1="120" x2="28"  y2="120" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+  <line x1="212" y1="120" x2="228" y2="120" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+  <!-- Shutter Blades (Swirling Iris) -->
+  <path d="M 120,32  L 162,76"  stroke="#6366f1" stroke-width="4" stroke-linecap="round" />
+  <path d="M 208,120 L 164,162" stroke="#6366f1" stroke-width="4" stroke-linecap="round" />
+  <path d="M 120,208 L 76,164"  stroke="#6366f1" stroke-width="4" stroke-linecap="round" />
+  <path d="M 32,120  L 76,76"   stroke="#6366f1" stroke-width="4" stroke-linecap="round" />
+  <!-- Flame Rising from Aperture Core -->
+  <path d="M 120,24 Q 158,72 144,128 Q 136,164 120,164 Q 104,164 96,128 Q 82,72 120,24 Z" fill="#e11d48" />
+  <path d="M 120,58 Q 142,90 134,124 Q 130,146 120,146 Q 110,146 106,124 Q 98,90 120,58 Z" fill="#fef08a" opacity="0.95" />
+</svg>

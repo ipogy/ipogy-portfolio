@@ -1,0 +1,171 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070b12;
+  --bg-elevated: #0b111c;
+  --surface: #0f1726;
+  --surface-2: #152035;
+  --surface-hover: #1a2740;
+  --surface-muted: #1e293b;
+  --header-bg: rgba(7, 11, 18, 0.92);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7e8fa6;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.32);
+
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --btn-primary: #0f766e;
+  --btn-primary-hover: #0d9488;
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+
+  --grid-line: rgba(148, 163, 184, 0.08);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef2f6;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --surface-muted: #e2e8f0;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #d8e0ea;
+  --border-strong: #b6c3d4;
+
+  --accent: #0f766e;
+  --accent-strong: #0d5c56;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --btn-primary: #0f766e;
+  --btn-primary-hover: #0d5c56;
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+
+  --grid-line: rgba(15, 23, 42, 0.07);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+}
+
+/* JP market style: Red = Up, Green = Down (default in Japan / SBI / Heatmap) */
+:root,
+:root[data-market-colors='jp'] {
+  --up-color: #ef4444;
+  --up-strong: #dc2626;
+  --up-bg: rgba(239, 68, 68, 0.15);
+  --down-color: #10b981;
+  --down-strong: #059669;
+  --down-bg: rgba(16, 185, 129, 0.15);
+}
+
+:root[data-market-colors='global'] {
+  --up-color: #10b981;
+  --up-strong: #059669;
+  --up-bg: rgba(16, 185, 129, 0.15);
+  --down-color: #ef4444;
+  --down-strong: #dc2626;
+  --down-bg: rgba(239, 68, 68, 0.15);
+}
+
+:root {
+  --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --container-max: 1480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.upText {
+  color: var(--up-color);
+}
+
+.downText {
+  color: var(--down-color);
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.25rem;
+}
+
+/* Custom sleek scrollbars for trading panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    padding: 1rem 0.85rem 2.5rem;
+  }
+}

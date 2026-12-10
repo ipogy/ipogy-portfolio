@@ -1,0 +1,459 @@
+[
+  {
+    "ticker": "PTRD",
+    "code": "8301.T",
+    "name": "時限トレード (Period Trader)",
+    "shortName": "Period Trader",
+    "sector": "金融・トレード",
+    "status": "LISTED",
+    "weight": 96,
+    "activity": 95,
+    "changePct": 18.4,
+    "rating": "STRONG BUY",
+    "year": "2026-11",
+    "summary": "売買周期ロック（2週間/1カ月/3カ月）と実在市場データ（2007〜2026）で戦うマルチアセット・鉄人トレードシミュレーター。",
+    "thesis": "株式ETF・既発国債・投資信託・為替FXの4戦場を網羅し、歴史リプレイとリアルタイム実戦、日本式（赤↑/緑↓）と国際式のカラー切替、構成ヒートマップ、PDFレポートまで備えたAndroidフラグシップアプリ。",
+    "stack": ["Kotlin", "Jetpack Compose M3", "Navigation 3", "AGP 9.0", "Python Data Pipeline"],
+    "metrics": [
+      { "label": "対応資産クラス", "value": "4市場 (ETF/国債/投信/FX)" },
+      { "label": "収録データ期間", "value": "2007/01 – 2026/11" },
+      { "label": "アーキテクチャ", "value": "Offline-First / M3" },
+      { "label": "品質ゲート", "value": "ktlint / Detekt / Robolectric" }
+    ],
+    "links": [
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/period-trader", "type": "github" }
+    ],
+    "sparkline": [64, 68, 72, 71, 79, 85, 89, 94, 96, 100]
+  },
+  {
+    "ticker": "KZML",
+    "code": "4701.T",
+    "name": "KazeMail",
+    "shortName": "KazeMail",
+    "sector": "開発・Android",
+    "status": "LISTED",
+    "weight": 92,
+    "activity": 90,
+    "changePct": 14.2,
+    "rating": "BUY",
+    "year": "2026-11",
+    "summary": "Kotlin (Compose M3 / Room3 + SQLCipher) と Rust (UniFFI) で構築した非破壊Androidメールクライアント＋BYOK AI支援。",
+    "thesis": "暗号化ローカルストレージとRust製ネイティブコアをUniFFIで接続し、高速・安全かつAI返信作成支援（BYOK）を備えた次世代メールクライアント。",
+    "stack": ["Kotlin", "Jetpack Compose M3", "Rust", "UniFFI", "Room + SQLCipher"],
+    "metrics": [
+      { "label": "ネイティブコア", "value": "Rust + UniFFI" },
+      { "label": "暗号化DB", "value": "Room 3 + SQLCipher" },
+      { "label": "AI機能", "value": "BYOK Writing Assistant" },
+      { "label": "ライセンス", "value": "Public OSS" }
+    ],
+    "links": [
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/KazeMail", "type": "github" }
+    ],
+    "sparkline": [58, 63, 66, 70, 74, 80, 82, 87, 90, 92]
+  },
+  {
+    "ticker": "HTMP",
+    "code": "8604.T",
+    "name": "Trading Heatmap & Screener",
+    "shortName": "Market Heatmap",
+    "sector": "金融・トレード",
+    "status": "ACTIVE",
+    "weight": 88,
+    "activity": 94,
+    "changePct": 16.8,
+    "rating": "OUTPERFORM",
+    "year": "2026",
+    "summary": "4枚モニター監視室で日常稼働中の株式・コモディティポートフォリオ・ヒートマップ＆TDnet/テクニカル分析環境。",
+    "thesis": "このポートフォリオサイト自体の着想元。評価額・投資額ベースのツリーマップ、日本式/国際式カラー、ローソク足・SMA・RSI・MACD・バックテスト・リアルタイムデモトレードを統合。",
+    "stack": ["Python", "Streamlit", "Plotly Treemap", "Pandas", "yfinance / SQLite"],
+    "metrics": [
+      { "label": "可視化方式", "value": "Squarified Treemap" },
+      { "label": "テクニカル指標", "value": "SMA / BB / RSI / MACD" },
+      { "label": "連携機能", "value": "TDnet / Commodity / Backtest" },
+      { "label": "運用環境", "value": "4-Monitor Trading Desk" }
+    ],
+    "links": [],
+    "sparkline": [50, 56, 61, 69, 73, 78, 84, 86, 91, 95]
+  },
+  {
+    "ticker": "LGMK",
+    "code": "9432.T",
+    "name": "LinguaMock IP (TOEIC L&R)",
+    "shortName": "LinguaMock IP",
+    "sector": "語学・AI学習",
+    "status": "LISTED",
+    "weight": 86,
+    "activity": 91,
+    "changePct": 12.5,
+    "rating": "BUY",
+    "year": "2026-11",
+    "summary": "AIが問題文・解説・リスニング音声をその場で生成する、CAT適応型 TOEIC L&R IP 形式模試Androidアプリ。",
+    "thesis": "Unit 1の正答状況からUnit 2の難易度を動的に決定するCAT進行と、Gemini/OpenRouter BYOK＋Foreground Serviceバックグラウンド生成を実装。",
+    "stack": ["Kotlin", "Jetpack Compose", "Gemini / OpenRouter BYOK", "Android Keystore", "Foreground Service"],
+    "metrics": [
+      { "label": "試験形式", "value": "CAT 4-Unit (90問)" },
+      { "label": "音声再生", "value": "AI TTS / 0.75x–1.5x" },
+      { "label": "セキュリティ", "value": "Keystore暗号化保存" },
+      { "label": "リリース", "value": "GitHub Releases" }
+    ],
+    "links": [
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/linguamock-ip", "type": "github" }
+    ],
+    "sparkline": [45, 52, 60, 67, 74, 79, 83, 86, 89, 92]
+  },
+  {
+    "ticker": "ATDR",
+    "code": "4307.T",
+    "name": "AutoDiary（自動日記）",
+    "shortName": "AutoDiary",
+    "sector": "開発・Android",
+    "status": "ACTIVE",
+    "weight": 85,
+    "activity": 92,
+    "changePct": 13.7,
+    "rating": "BUY",
+    "year": "2026-12",
+    "summary": "「今日は、もう書いてある。」写真・移動ルート・カレンダー・歩数を端末内で集約し、AIが日記を自動生成するアプリ。",
+    "thesis": "写真本体や位置座標を外部に送信せず、端末内ML Kitラベル解析＋OpenStreetMapスプリットタイムライン＋OpenRouter/Gemini Nanoフォールバックを実現。",
+    "stack": ["Kotlin", "Compose M3", "ML Kit", "OpenStreetMap", "Health Connect", "Gemini Nano"],
+    "metrics": [
+      { "label": "プライバシー設計", "value": "Local-First / EXIF非送信" },
+      { "label": "AIフォールバック", "value": "OpenRouter → Gemini Nano" },
+      { "label": "地図連携", "value": "OSM + Google Calendar" },
+      { "label": "バージョン", "value": "v0.10.0 MVP" }
+    ],
+    "links": [],
+    "sparkline": [40, 48, 55, 64, 70, 77, 81, 86, 90, 93]
+  },
+  {
+    "ticker": "IPGY",
+    "code": "4040.T",
+    "name": "Ipogy.org & Terminal CMS",
+    "shortName": "Ipogy.org CMS",
+    "sector": "インフラ・Web",
+    "status": "LISTED",
+    "weight": 84,
+    "activity": 96,
+    "changePct": 11.4,
+    "rating": "CORE",
+    "year": "2025–2026",
+    "summary": "個人開発ポータル・技術ブログ・画像アップローダー・2FA OTP管理画面を備えたReact + PHP 8 + MySQLプラットフォーム。",
+    "thesis": "React SPAフロントエンドとPHP 8 + MariaDB REST API（JWT + ワンタイムパスワード二段階認証 + レート制限）をStar8上に統合運用。",
+    "stack": ["TypeScript", "React 19", "Vite", "PHP 8.0", "MySQL", "JWT + OTP 2FA"],
+    "metrics": [
+      { "label": "認証方式", "value": "JWT + 6桁OTPメール二段階" },
+      { "label": "バックエンド", "value": "PHP 8 + PDO MySQL" },
+      { "label": "公開エンドポイント", "value": "/api (Health / Blog / Contact)" },
+      { "label": "ホスティング", "value": "Star8 (ipogy.org)" }
+    ],
+    "links": [
+      { "label": "ipogy.org", "url": "https://ipogy.org", "type": "live" },
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/Ipogy-homepage", "type": "github" }
+    ],
+    "sparkline": [55, 60, 65, 68, 72, 76, 80, 86, 92, 96]
+  },
+  {
+    "ticker": "HYMK",
+    "code": "9433.T",
+    "name": "HanyuMock HSK (3.0/2.0)",
+    "shortName": "HanyuMock HSK",
+    "sector": "語学・AI学習",
+    "status": "ACTIVE",
+    "weight": 80,
+    "activity": 88,
+    "changePct": 15.1,
+    "rating": "BUY",
+    "year": "2026-12",
+    "summary": "HSK 3.0（82問）および HSK 2.0（101問）六級の听力・阅读・书写をAI問題生成＋AI作文添削で再現する中国語模試アプリ。",
+    "thesis": "HSK5級ホルダー自身の学習知見を注ぎ込み、300点満点スコアリング・語彙/病句ドリル・書写自動添削・共通ライブラリ android-core を統合。",
+    "stack": ["Kotlin", "Jetpack Compose", "shared/android-core", "Gemini / OpenRouter BYOK"],
+    "metrics": [
+      { "label": "対応規格", "value": "HSK 3.0 六級 / 2.0 六級" },
+      { "label": "書写評価", "value": "150/300字・AI自動添削" },
+      { "label": "共通基盤", "value": "dev.sghar.android:*" },
+      { "label": "状態", "value": "Active Development" }
+    ],
+    "links": [],
+    "sparkline": [38, 45, 54, 62, 69, 75, 80, 84, 88, 91]
+  },
+  {
+    "ticker": "BKGN",
+    "code": "3659.T",
+    "name": "本造り工房 (BookGen)",
+    "shortName": "BookGen",
+    "sector": "Webツール・ツクルバコ",
+    "status": "LISTED",
+    "weight": 78,
+    "activity": 80,
+    "changePct": 7.9,
+    "rating": "HOLD",
+    "year": "2026-09",
+    "summary": "AsciiDoc・KaTeX数式リアルタイムプレビュー対応の技術書エディタ。Android版（BookGen Android + Rust UniFFI）も展開。",
+    "thesis": "Webツール集「ツクルバコ」の主力執筆ツールであり、Android M3 Expressive版へのクロス展開も実施。",
+    "stack": ["HTML / JS", "AsciiDoc", "KaTeX", "Kotlin", "Rust UniFFI"],
+    "metrics": [
+      { "label": "記法対応", "value": "AsciiDoc + LaTeX/KaTeX" },
+      { "label": "展開形態", "value": "Web + Android Port" },
+      { "label": "ブランド", "value": "ツクルバコ収録" },
+      { "label": "公開URL", "value": "public.ipogy.org/bookgen" }
+    ],
+    "links": [
+      { "label": "Web版を開く", "url": "https://public.ipogy.org/bookgen/", "type": "live" },
+      { "label": "GitHub (Web)", "url": "https://github.com/ipogy/bookgen", "type": "github" },
+      { "label": "GitHub (Android)", "url": "https://github.com/ipogy/bookgen-android", "type": "github" }
+    ],
+    "sparkline": [50, 58, 63, 70, 75, 76, 79, 80, 81, 83]
+  },
+  {
+    "ticker": "AIMS",
+    "code": "6098.T",
+    "name": "AI面接 (ai-mensetu)",
+    "shortName": "AI面接",
+    "sector": "インフラ・Web",
+    "status": "LISTED",
+    "weight": 75,
+    "activity": 74,
+    "changePct": 6.3,
+    "rating": "HOLD",
+    "year": "2026-09",
+    "summary": "BtoBtoC型のオンラインAI面接プラットフォーム。企業管理画面・候補者エントリー・音声処理を備えたWebサービス。",
+    "thesis": "PHP + Composer + ストレージ管理 + マルチロール管理画面を本番サブドメイン上で構築・運用。",
+    "stack": ["PHP", "Composer", "Audio Processing", "Multi-Tenant Admin", "MySQL"],
+    "metrics": [
+      { "label": "モデル", "value": "BtoBtoC SaaS" },
+      { "label": "ロール構成", "value": "Super-Admin / Admin / User" },
+      { "label": "デプロイ", "value": "ai-mensetu.ipogy.org" },
+      { "label": "リポジトリ", "value": "Public (ipogy/aimensetu)" }
+    ],
+    "links": [
+      { "label": "サービスを開く", "url": "https://ai-mensetu.ipogy.org", "type": "live" },
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/aimensetu", "type": "github" }
+    ],
+    "sparkline": [42, 55, 68, 72, 74, 75, 75, 76, 77, 78]
+  },
+  {
+    "ticker": "TSNG",
+    "code": "4478.T",
+    "name": "Tsunagu（連絡帳統合）",
+    "shortName": "Tsunagu",
+    "sector": "開発・Android",
+    "status": "ACTIVE",
+    "weight": 74,
+    "activity": 84,
+    "changePct": 9.8,
+    "rating": "BUY",
+    "year": "2026-12",
+    "summary": "Instagram公式データとLINEスクショOCRを端末内で名寄せ統合し「1人1枚の人物カード」にする連絡帳アプリ。",
+    "thesis": "Room + ML Kit OCRによるローカル完結解析と、PHP 8.3 + MySQL暗号化バックアップサーバーを組み合わせた設計。",
+    "stack": ["Kotlin", "Jetpack Compose", "Room", "ML Kit OCR", "PHP 8.3 + MySQL"],
+    "metrics": [
+      { "label": "解析方式", "value": "端末内OCR & Zip解析" },
+      { "label": "サーバー", "value": "PHP 8.3 Encrypted Backup" },
+      { "label": "仕様書", "value": "8章設計ドキュメント完備" },
+      { "label": "ステータス", "value": "Active Build" }
+    ],
+    "links": [],
+    "sparkline": [35, 42, 48, 56, 61, 67, 72, 76, 79, 82]
+  },
+  {
+    "ticker": "BLSL",
+    "code": "7951.T",
+    "name": "グルーヴ鍛錬所 (BluesLab)",
+    "shortName": "BluesLab",
+    "sector": "Webツール・ツクルバコ",
+    "status": "LISTED",
+    "weight": 68,
+    "activity": 72,
+    "changePct": 5.4,
+    "rating": "HOLD",
+    "year": "2026-10",
+    "summary": "ブルース・ジャズ即興練習＆バッキング音源自動再生・ギター指板スケール表示ツール。",
+    "thesis": "登録不要でブラウザから即座にセッション練習できるツクルバコの人気音楽ツール。",
+    "stack": ["TypeScript / JS", "Web Audio API", "Interactive Fretboard SVG"],
+    "metrics": [
+      { "label": "ジャンル", "value": "ブルース / ジャズ即興" },
+      { "label": "主な機能", "value": "バッキング再生 & 指板表示" },
+      { "label": "公開URL", "value": "public.ipogy.org/blueslab" },
+      { "label": "利用料金", "value": "無料・登録不要" }
+    ],
+    "links": [
+      { "label": "ツールを開く", "url": "https://public.ipogy.org/blueslab/", "type": "live" }
+    ],
+    "sparkline": [52, 54, 59, 62, 65, 66, 68, 70, 71, 72]
+  },
+  {
+    "ticker": "BOKI",
+    "code": "8725.T",
+    "name": "簿記図観 (Boki Zukan)",
+    "shortName": "簿記図観",
+    "sector": "金融・トレード",
+    "status": "LISTED",
+    "weight": 66,
+    "activity": 75,
+    "changePct": 8.2,
+    "rating": "BUY",
+    "year": "2026-11",
+    "summary": "借方・貸方のバランスや勘定連絡、原価計算を図解とインタラクティブUIで直観的に学べる日商簿記学習ポータル。",
+    "thesis": "金融・会計知識をエンジニアリングの視覚化力で噛み砕いた学習アプリ。",
+    "stack": ["HTML / CSS / JS", "Interactive Diagramming", "Accounting Engine"],
+    "metrics": [
+      { "label": "対象領域", "value": "複式簿記・日商簿記" },
+      { "label": "特徴", "value": "図解・勘定連絡ビジュアル" },
+      { "label": "公開URL", "value": "public.ipogy.org/boki" },
+      { "label": "ブランド", "value": "ツクルバコ収録" }
+    ],
+    "links": [
+      { "label": "ツールを開く", "url": "https://public.ipogy.org/boki/", "type": "live" }
+    ],
+    "sparkline": [45, 49, 53, 57, 60, 62, 65, 67, 69, 71]
+  },
+  {
+    "ticker": "MKRS",
+    "code": "6758.T",
+    "name": "Pain Miner & Market Research",
+    "shortName": "Pain Miner",
+    "sector": "金融・トレード",
+    "status": "ACTIVE",
+    "weight": 64,
+    "activity": 86,
+    "changePct": 10.5,
+    "rating": "OUTPERFORM",
+    "year": "2026-12",
+    "summary": "ストアレビュー・GitHub Issuesから未解決の高WTPペインを抽出し、共起ネットワーク＆ヒートマップ化する市場調査CLI。",
+    "thesis": "『思いつき』ではなく実在する市場データと課金根拠から次の開発銘柄を選定するための定量的スクリーナー。",
+    "stack": ["Python", "NLP Co-occurrence", "Play/AppStore/GitHub Mining", "HTML Dashboard"],
+    "metrics": [
+      { "label": "分析対象", "value": "Play / App Store / GitHub" },
+      { "label": "出力形式", "value": "共起図・バブル・HTML" },
+      { "label": "意思決定", "value": "Go / No-Go 反証ゲート" },
+      { "label": "実績", "value": "2026-12 Android業務調査" }
+    ],
+    "links": [],
+    "sparkline": [30, 38, 44, 52, 58, 63, 68, 74, 79, 84]
+  },
+  {
+    "ticker": "VCBM",
+    "code": "4666.T",
+    "name": "語録デッキ (Vocab Master)",
+    "shortName": "Vocab Master",
+    "sector": "語学・AI学習",
+    "status": "LISTED",
+    "weight": 62,
+    "activity": 70,
+    "changePct": 4.6,
+    "rating": "HOLD",
+    "year": "2026-10",
+    "summary": "Anki形式（.apkg）インポート・TTS音声読み上げ・忘却曲線ベース復習に対応したブラウザ単語学習ツール。",
+    "thesis": "語学学習の反復効率を高めるツクルバコ収録のWebアプリ。",
+    "stack": ["TypeScript / JS", "Web Speech API", "APKG Parser", "IndexedDB"],
+    "metrics": [
+      { "label": "互換形式", "value": "Anki (.apkg)" },
+      { "label": "復習ロジック", "value": "分散学習 / 忘却曲線" },
+      { "label": "公開URL", "value": "public.ipogy.org/vocab_master" },
+      { "label": "料金", "value": "無料・登録不要" }
+    ],
+    "links": [
+      { "label": "ツールを開く", "url": "https://public.ipogy.org/vocab_master/", "type": "live" }
+    ],
+    "sparkline": [48, 50, 52, 55, 57, 59, 60, 61, 62, 63]
+  },
+  {
+    "ticker": "VNSH",
+    "code": "4751.T",
+    "name": "時限暗箱 (VanishPix)",
+    "shortName": "VanishPix",
+    "sector": "Webツール・ツクルバコ",
+    "status": "LISTED",
+    "weight": 58,
+    "activity": 66,
+    "changePct": 4.1,
+    "rating": "HOLD",
+    "year": "2026-10",
+    "summary": "閲覧回数・期限が過ぎると自動消滅するワンタイム写真共有ツール。",
+    "thesis": "プライバシー重視の一時画像共有をシンプルなUIで実現。",
+    "stack": ["Web Frontend", "PHP Backend", "Auto-Expiration Storage"],
+    "metrics": [
+      { "label": "制限方式", "value": "閲覧回数 / 有効期限" },
+      { "label": "公開URL", "value": "public.ipogy.org/vanishpix" },
+      { "label": "ブランド", "value": "ツクルバコ収録" }
+    ],
+    "links": [
+      { "label": "ツールを開く", "url": "https://public.ipogy.org/vanishpix/", "type": "live" }
+    ],
+    "sparkline": [46, 48, 49, 51, 53, 54, 55, 56, 57, 58]
+  },
+  {
+    "ticker": "RSVP",
+    "code": "3902.T",
+    "name": "眼流リーダー (RSVP Reader)",
+    "shortName": "眼流リーダー",
+    "sector": "Webツール・ツクルバコ",
+    "status": "LISTED",
+    "weight": 56,
+    "activity": 64,
+    "changePct": 3.8,
+    "rating": "HOLD",
+    "year": "2026-10",
+    "summary": "画面中央1点に単語を高速逐次表示し、視線移動を抑えて速読できるブラウザリーダー。",
+    "thesis": "長文インプットを高速化する軽量Webツール。",
+    "stack": ["HTML / CSS / JS", "ORP Focus Engine"],
+    "metrics": [
+      { "label": "方式", "value": "RSVP 視線固定表示" },
+      { "label": "公開URL", "value": "public.ipogy.org/rsvp" },
+      { "label": "ブランド", "value": "ツクルバコ収録" }
+    ],
+    "links": [
+      { "label": "ツールを開く", "url": "https://public.ipogy.org/rsvp/", "type": "live" }
+    ],
+    "sparkline": [44, 45, 47, 49, 50, 52, 53, 54, 55, 56]
+  },
+  {
+    "ticker": "TXMN",
+    "code": "3697.T",
+    "name": "JA-ZH Text Mining",
+    "shortName": "JA-ZH NLP",
+    "sector": "語学・AI学習",
+    "status": "LISTED",
+    "weight": 54,
+    "activity": 60,
+    "changePct": 2.9,
+    "rating": "HOLD",
+    "year": "2025-06",
+    "summary": "日本語と中国語のセンチメント分析・ワードクラウド生成に特化したPythonテキストマイニングツール。",
+    "thesis": "Apache 2.0で公開中の日中バイリンガル自然言語処理ツール。",
+    "stack": ["Python", "Sentiment Analysis", "WordCloud", "JA/ZH Tokenization"],
+    "metrics": [
+      { "label": "対応言語", "value": "日本語 / 中国語" },
+      { "label": "ライセンス", "value": "Apache-2.0" },
+      { "label": "スター数", "value": "★1 GitHub" }
+    ],
+    "links": [
+      { "label": "GitHub Repo", "url": "https://github.com/ipogy/python-ja-zh-text-mining", "type": "github" }
+    ],
+    "sparkline": [42, 44, 46, 48, 50, 51, 52, 53, 53, 54]
+  },
+  {
+    "ticker": "CPOP",
+    "code": "9602.T",
+    "name": "CPOP音楽紹介ブログ & 語学",
+    "shortName": "CPOP Blog",
+    "sector": "語学・AI学習",
+    "status": "LISTED",
+    "weight": 50,
+    "activity": 58,
+    "changePct": 3.2,
+    "rating": "HOLD",
+    "year": "2024–2026",
+    "summary": "HSK5級ホルダーの視点で中国・台湾の楽曲やアーティストを発信する音楽×語学メディア。",
+    "thesis": "文化理解と語学学習を結びつけた継続発信プロジェクト（はてなブログ運用＋Web学習サイト企画）。",
+    "stack": ["Content Curation", "Chinese (HSK5)", "Hatena Blog"],
+    "metrics": [
+      { "label": "レベル", "value": "HSK 5級取得" },
+      { "label": "プラットフォーム", "value": "はてなブログ" }
+    ],
+    "links": [
+      { "label": "ブログを開く", "url": "https://chinaculturesongs.hatenablog.com", "type": "live" }
+    ],
+    "sparkline": [40, 41, 43, 44, 46, 47, 48, 49, 49, 50]
+  }
+]
