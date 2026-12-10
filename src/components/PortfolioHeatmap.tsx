@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { holdingsData, SECTOR_CATEGORIES, SECTOR_META } from '@/data/terminalData';
+import { assetUrl, holdingsData, SECTOR_CATEGORIES, SECTOR_META } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
 import { computeSquarifiedTreemap } from '@/utils/treemap';
 import type { HoldingItem, SectorCategory } from '@/types/portfolio';
@@ -38,7 +38,7 @@ function momentumTileStyle(
 
 const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect = false }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ width: 640, height: 340 });
+  const [size, setSize] = useState({ width: 640, height: 370 });
   const [sizeMetric, setSizeMetric] = useState<SizeMetric>('weight');
   const [colorMode, setColorMode] = useState<ColorMode>('sector');
   const [sectorFilter, setSectorFilter] = useState<'ALL' | SectorCategory>('ALL');
@@ -146,7 +146,12 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
       </div>
 
       {/* Treemap Stage */}
-      <div ref={containerRef} className={styles.treemapStage} role="grid" aria-label="ポートフォリオ・ヒートマップ">
+      <div
+        ref={containerRef}
+        className={styles.treemapStage}
+        role="grid"
+        aria-label="ポートフォリオ・ヒートマップ"
+      >
         {rects.map((rect) => {
           const item = rect.data;
           const isSelected =
@@ -167,8 +172,13 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
             ? `${sectorMeta.color}88`
             : momStyle.border;
 
-          const showTitle = rect.width >= 82 && rect.height >= 44;
-          const showMeta = rect.width >= 112 && rect.height >= 68;
+          const showTitle = rect.width >= 82 && rect.height >= 50;
+          const showMeta = rect.width >= 112 && rect.height >= 76;
+          const isLargeTile = rect.width >= 108 && rect.height >= 70;
+          const isTinyTile = rect.width < 68 || rect.height < 46;
+          const imgSrc = assetUrl(
+            theme === 'light' && item.imageLight ? item.imageLight : item.image
+          );
 
           return (
             <button
@@ -188,10 +198,33 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
               className={`${styles.tile} ${isSelected ? styles.tileSelected : ''}`}
               title={`${item.ticker} · ${item.name} (+${item.changePct}%)`}
             >
+              {/* Subtle corner artwork accent on larger tiles */}
+              {isLargeTile && (
+                <img
+                  src={imgSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.tileWatermark}
+                />
+              )}
+
               <div className={styles.tileInner}>
                 <div className={styles.tileTop}>
-                  <span className={`${styles.tileTicker} mono`}>{item.ticker}</span>
-                  {rect.width >= 68 && (
+                  <div className={styles.tileIdentity}>
+                    <img
+                      src={imgSrc}
+                      alt={item.shortName}
+                      className={`${styles.tileThumb} ${
+                        isLargeTile
+                          ? styles.tileThumbLg
+                          : isTinyTile
+                          ? styles.tileThumbXs
+                          : styles.tileThumbSm
+                      }`}
+                    />
+                    <span className={`${styles.tileTicker} mono`}>{item.ticker}</span>
+                  </div>
+                  {rect.width >= 84 && (
                     <span className={`${styles.tilePct} mono`}>
                       +{item.changePct.toFixed(1)}%
                     </span>
@@ -216,6 +249,15 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
       <div className={styles.statusFooter}>
         {hoveredItem ? (
           <div className={styles.hoverReadout}>
+            <img
+              src={assetUrl(
+                theme === 'light' && hoveredItem.imageLight
+                  ? hoveredItem.imageLight
+                  : hoveredItem.image
+              )}
+              alt=""
+              className={styles.hoverThumb}
+            />
             <span className={`${styles.hoverTicker} mono`}>{hoveredItem.ticker}</span>
             <strong>{hoveredItem.name}</strong>
             <span className={styles.hoverSector}>{hoveredItem.sector}</span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Cpu } from 'lucide-react';
+import { Award, Cpu, Globe } from 'lucide-react';
 import { indicesData } from '@/data/terminalData';
 import { useTerminal } from '@/context/TerminalContext';
 import Sparkline from './Sparkline';
@@ -10,7 +10,7 @@ interface IndicesPanelProps {
 }
 
 const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }) => {
-  const [groupFilter, setGroupFilter] = useState<'ALL' | 'LANGUAGE' | 'STACK'>('ALL');
+  const [groupFilter, setGroupFilter] = useState<'ALL' | 'LANGUAGE' | 'CERT' | 'STACK'>('ALL');
   const { selectedSubject, selectIndex } = useTerminal();
 
   const visibleIndices = indicesData.filter((idx) =>
@@ -21,7 +21,7 @@ const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }
     <div className={styles.panel}>
       <div className={styles.headerRow}>
         <div className={styles.titleGroup}>
-          <span className={styles.title}>MARKET INDICES · 語学 &amp; 開発スタック指標</span>
+          <span className={styles.title}>MARKET INDICES · 語学・資格・開発スタック指標</span>
         </div>
 
         <div className={styles.filterTabs} role="tablist" aria-label="指標グループ">
@@ -39,6 +39,14 @@ const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }
           >
             <Globe size={11} />
             <span>語学</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setGroupFilter('CERT')}
+            className={`${styles.filterBtn} ${groupFilter === 'CERT' ? styles.filterActive : ''}`}
+          >
+            <Award size={11} />
+            <span>資格</span>
           </button>
           <button
             type="button"

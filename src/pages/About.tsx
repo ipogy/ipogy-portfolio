@@ -1,5 +1,5 @@
 import React from 'react';
-import { Copy, ExternalLink, Github, Instagram, Monitor } from 'lucide-react';
+import { Award, Copy, ExternalLink, Github, Instagram, Monitor } from 'lucide-react';
 import { SiDiscord, SiQiita, SiSession, SiX, SiZenn } from 'react-icons/si';
 import { toast } from 'react-toastify';
 import PageTitle from '@/components/PageTitle';
@@ -97,6 +97,26 @@ const About: React.FC = () => {
           <div className={styles.prose}>
             {profileData.aboutParagraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        {/* Credentials & Licenses */}
+        <section className={styles.card}>
+          <div className={styles.specHeader}>
+            <Award size={18} className={styles.specIcon} />
+            <h2>Licenses &amp; Verified Scores（保有資格・語学実績）</h2>
+          </div>
+          <div className={styles.credGrid}>
+            {profileData.credentials.map((cred) => (
+              <div key={`${cred.code}-${cred.date}`} className={styles.specItem}>
+                <div className={styles.credTop}>
+                  <span className={`${styles.specLabel} mono`}>{cred.code}</span>
+                  <span className={`${styles.credDate} mono`}>{cred.date}</span>
+                </div>
+                <h3>{cred.name}</h3>
+                <p className={styles.credResult}>{cred.result}</p>
+              </div>
             ))}
           </div>
         </section>

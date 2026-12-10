@@ -1,21 +1,21 @@
 {
   "orderBook": {
     "spreadLabel": "CS × LANGUAGE × FINANCE SPREAD",
-    "bestBid": "Android / React / PHP 8 即戦力開発",
+    "bestBid": "Android / React / PHP業務 / Python NLP",
     "bestAsk": "Rust Native / Quant / Local-First AI",
     "bids": [
-      { "price": "4040", "size": 96, "label": "Kotlin + Jetpack Compose M3", "detail": "Navigation 3 / Room / android-core 共通設計", "ticker": "PTRD" },
-      { "price": "4020", "size": 91, "label": "TypeScript + React 19 + Vite", "detail": "SPA設計・可視化UI・チャート/ヒートマップ", "ticker": "IPGY" },
-      { "price": "4000", "size": 88, "label": "Python 市場分析・NLP・スクレイピング", "detail": "Streamlit / Plotly / Pain Miner / 日中解析", "ticker": "HTMP" },
-      { "price": "3980", "size": 85, "label": "PHP 8 + MySQL REST API & 2FA", "detail": "Star8本番運用 / JWT + OTP / 画像CMS", "ticker": "AIMS" },
-      { "price": "3960", "size": 82, "label": "語学×AI (日・中HSK5・英BYOK設計)", "detail": "CAT模試生成 / TTS / 構造化プロンプト", "ticker": "LGMK" }
+      { "price": "4040", "size": 96, "label": "Kotlin + Jetpack Compose M3", "detail": "Period Trader / KazeMail / AutoDiary / LinguaMock / HanyuMock", "ticker": "PTRD" },
+      { "price": "4020", "size": 92, "label": "Python NLP (共起ネットワーク・感情分析)", "detail": "自作テキストマイニング・Pain Miner・市場ヒートマップ", "ticker": "TXMN" },
+      { "price": "4000", "size": 90, "label": "PHP 8 + MySQL (クリニック業務実装・API)", "detail": "クリニック業務管理ソフト経験 / JWT+OTP / AI面接", "ticker": "CLNC" },
+      { "price": "3980", "size": 88, "label": "C / C++ 競プロ & 基礎工学部アルゴリズム", "detail": "計算量最適化 / データ構造 / CLIシミュレーション", "ticker": "CPPA" },
+      { "price": "3960", "size": 86, "label": "3言語×金融資格 (HSK6・TOEIC780・外務員1種)", "detail": "HSKK高級 / TOEFL ITP 570 / FP3級 / 簿記3級 / FE", "ticker": "LGMK" }
     ],
     "asks": [
       { "price": "4060", "size": 74, "label": "Rust + UniFFI モバイルネイティブコア", "detail": "KazeMail / BookGen Android 暗号・通信高速化", "ticker": "KZML" },
       { "price": "4080", "size": 78, "label": "端末内AI (Gemini Nano / ML Kit)", "detail": "完全ローカル完結のプライバシー重視パイプライン", "ticker": "ATDR" },
       { "price": "4100", "size": 84, "label": "マルチアセット金融シミュレーション", "detail": "イールドカーブ / バックテスト / 税制モデル", "ticker": "PTRD" },
       { "price": "4120", "size": 68, "label": "連絡帳・OCR名寄せ暗号化同期", "detail": "Tsunagu モバイル＋サーバー統合基盤", "ticker": "TSNG" },
-      { "price": "4150", "size": 64, "label": "市場ペイン定量リサーチ (Go/No-Go)", "detail": "Play/GitHubレビュー共起分析からの製品企画", "ticker": "MKRS" }
+      { "price": "4150", "size": 65, "label": "市場ペイン定量リサーチ (Go/No-Go)", "detail": "Play/GitHubレビュー共起分析からの製品企画", "ticker": "MKRS" }
     ]
   },
   "milestones": [
@@ -40,33 +40,23 @@
       "source": "MILESTONE"
     },
     {
+      "id": "ms-2026-12-09-toeic780",
+      "timestamp": "2026-12-09 12:00",
+      "ticker": "LGMK",
+      "side": "CERT",
+      "price": "780",
+      "size": "+25pt",
+      "title": "TOEIC L&R IPテスト 780点取得（745→755→780 連続更新）",
+      "source": "MILESTONE"
+    },
+    {
       "id": "ms-2026-12-08-pain",
       "timestamp": "2026-12-08 18:00",
       "ticker": "MKRS",
       "side": "RESEARCH",
       "price": "4010",
-      "size": "4.55",
-      "title": "Android業務ツール市場調査レポート完了（Pain Miner CLI構築）",
-      "source": "MILESTONE"
-    },
-    {
-      "id": "ms-2026-12-05-autodiary",
-      "timestamp": "2026-12-05 22:10",
-      "ticker": "ATDR",
-      "side": "RELEASE",
-      "price": "3940",
-      "size": "v0.10",
-      "title": "AutoDiary MVP v0.10.0（OSM地図タイムライン / ML Kit / Gemini Nano）",
-      "source": "MILESTONE"
-    },
-    {
-      "id": "ms-2026-11-30-linguamock",
-      "timestamp": "2026-11-30 14:09",
-      "ticker": "LGMK",
-      "side": "RELEASE",
-      "price": "3810",
-      "size": "CAT",
-      "title": "LinguaMock IP（AI生成 TOEIC L&R IP 模試アプリ）GitHub公開＆リリース",
+      "size": "NLP",
+      "title": "Python共起ネットワーク・Pain MinerでAndroid業務ツール市場調査完了",
       "source": "MILESTONE"
     },
     {
@@ -90,33 +80,33 @@
       "source": "MILESTONE"
     },
     {
-      "id": "ms-2026-11-24-bookgen",
-      "timestamp": "2026-11-24 22:57",
-      "ticker": "BKGN",
-      "side": "RELEASE",
-      "price": "3640",
-      "size": "M3",
-      "title": "Co-Author Studio (BookGen) Android版 Kotlin + Rust UniFFI 公開",
+      "id": "ms-2026-10-15-sec1",
+      "timestamp": "2026-10-15 10:00",
+      "ticker": "PTRD",
+      "side": "CERT",
+      "price": "SEC-1",
+      "size": "PASS",
+      "title": "一種証券外務員資格 取得（金融・市場知識をプロダクトへ直結）",
       "source": "MILESTONE"
     },
     {
-      "id": "ms-2026-11-09-tsukurubako",
-      "timestamp": "2026-11-09 14:24",
-      "ticker": "BOKI",
-      "side": "DEPLOY",
-      "price": "3490",
-      "size": "6APP",
-      "title": "ツクルバコ（public.ipogy.org）に簿記図観・グルーヴ鍛錬所など6アプリ集約",
+      "id": "ms-2026-09-20-hsk6",
+      "timestamp": "2026-09-20 15:00",
+      "ticker": "HYMK",
+      "side": "CERT",
+      "price": "207",
+      "size": "HSK6",
+      "title": "HSK 6級 (207/300)・HSKK 高級 合格・TOEIC IP 755点達成",
       "source": "MILESTONE"
     },
     {
-      "id": "ms-2026-09-20-aimensetu",
-      "timestamp": "2026-09-20 15:42",
-      "ticker": "AIMS",
-      "side": "DEPLOY",
-      "price": "3040",
-      "size": "B2B2C",
-      "title": "AI面接サービス (ai-mensetu.ipogy.org) を本番公開",
+      "id": "ms-2025-12-10-fp3",
+      "timestamp": "2025-12-10 12:00",
+      "ticker": "LGMK",
+      "side": "CERT",
+      "price": "745",
+      "size": "FP3",
+      "title": "TOEIC L&R 745点・FP技能士 3級 合格",
       "source": "MILESTONE"
     },
     {
@@ -125,18 +115,28 @@
       "ticker": "TXMN",
       "side": "OSS",
       "price": "2150",
-      "size": "PY",
-      "title": "日中テキストマイニング（感情分析・ワードクラウド）Apache 2.0公開",
+      "size": "NLP",
+      "title": "Python 自作テキストマイニング（感情分析・共起分析）公開",
       "source": "MILESTONE"
     },
     {
-      "id": "ms-2025-04-02-ipogy",
-      "timestamp": "2025-04-02 18:49",
+      "id": "ms-2025-01-20-boki3",
+      "timestamp": "2025-01-20 12:00",
+      "ticker": "BOKI",
+      "side": "CERT",
+      "price": "BOKI3",
+      "size": "PASS",
+      "title": "日商簿記検定 3級 合格（後の「簿記図観」開発へ接続）",
+      "source": "MILESTONE"
+    },
+    {
+      "id": "ms-2024-12-20-fe",
+      "timestamp": "2024-12-20 12:00",
       "ticker": "IPGY",
-      "side": "IPO",
-      "price": "1990",
-      "size": "INIT",
-      "title": "ipogy.org 初代3層アーキテクチャホームページ＆技術ブログ公開",
+      "side": "CERT",
+      "price": "FE",
+      "size": "PASS",
+      "title": "基本情報技術者試験 合格（2023-12 HSK 5級 225/300・2022-12 英検準1級）",
       "source": "MILESTONE"
     }
   ]

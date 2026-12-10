@@ -5,7 +5,7 @@
   "name": "Ipogy",
   "handle": "shanshan",
   "tagline": "Go to 'Next' Stage. — CS × Language × Trading Terminal",
-  "subtitle": "個人開発者 / 4枚モニター監視室 & ポートフォリオ・ターミナル",
+  "subtitle": "個人開発者 / 基礎工学部アルゴリズム・金融資格・3言語対応",
   "avatar": "images/00074-422372899.png",
   "banner": "images/mainvisual-s.png",
   "quote": {
@@ -16,17 +16,29 @@
     "high": 4120,
     "low": 3840,
     "prevClose": 3795,
-    "volume": 18,
-    "marketCapLabel": "18 Apps & Tools",
-    "perLabel": "3 Languages (JA/ZH/EN)",
-    "pbrLabel": "Solo Owner / Full-Stack",
+    "volume": 20,
+    "marketCapLabel": "20 Apps & Stacks",
+    "perLabel": "JA / ZH(HSK6) / EN(780)",
+    "pbrLabel": "一種証券外務員 / FE / 簿記3級",
     "roeLabel": "4-Monitor Live Desk"
   },
-  "introShort": "個人開発者の Ipogy です。普段使いたいと思ったトレーディング支援ツール、音楽練習アプリ、技術書エディタ、語学学習アプリなどを4枚モニター環境でコツコツ作って公開しています。",
+  "introShort": "基礎工学部で C/C++ やアルゴリズムを学びつつ、Python 自然言語処理・PHP 業務システム実装・Kotlin Android アプリ開発、さらに一種証券外務員や HSK 6級・TOEIC 780点などの金融・語学知見を掛け合わせて開発しています。",
   "aboutParagraphs": [
-    "未来のビッグプロジェクトを夢見る大学生、\"Ipogy\"と申します！肩書ですか？そうですね…『自宅兼開発室代表』、『深夜のコーディング担当』、そして『たまにいる近所のお兄さん』といったところでしょうか。ええ、実質フルソロオーナー、かつ学業との二刀流です！",
-    "普段は4枚モニターのトレーディング＆開発監視室を拠点に、銘柄ヒートマップやトレードシミュレーター、語学AIアプリ（英語・中国語）、Webツール集「ツクルバコ」などを開発・運用しています。",
+    "未来のビッグプロジェクトを夢見る大学生、\"Ipogy\"と申します！基礎工学部での C / C++ アルゴリズム課題や競技プログラミングを出発点に、Python による自作テキストマイニング・共起ネットワーク分析・感情分析、PHP を用いたクリニック業務管理ソフトウェアの実装経験を経て、現在は Kotlin / React / Rust を使った個人開発に取り組んでいます。",
+    "4枚モニターのトレーディング＆開発監視室を拠点に、一種証券外務員・FP3級・日商簿記3級の知識と基本情報技術者試験の基礎を活かした金融シミュレーター／ヒートマップや、HSK 6級・HSKK高級・TOEIC 780・TOEFL ITP 570 の実体験に基づく語学 AI 模試アプリ、Webツール集「ツクルバコ」を公開しています。",
     "チームメンバーは私一人、正真正銘のワンオペですが、その分フットワークの軽さと自分の作りたいものをすぐ形にできるのが強みだと思っています。まだまだ未熟な点も多いですが、どうぞよろしくお願いいたします！"
+  ],
+  "credentials": [
+    { "code": "FE", "name": "基本情報技術者試験", "result": "合格", "date": "2024-12", "category": "IT" },
+    { "code": "SEC-1", "name": "一種証券外務員資格", "result": "取得", "date": "2026-10", "category": "FINANCE" },
+    { "code": "FP-3", "name": "FP技能士 3級", "result": "合格", "date": "2025-12", "category": "FINANCE" },
+    { "code": "BOKI-3", "name": "日商簿記検定 3級", "result": "合格", "date": "2025-01", "category": "FINANCE" },
+    { "code": "HSK-6", "name": "HSK 6級", "result": "207 / 300点 (合格基準達成)", "date": "2026-09", "category": "CHINESE" },
+    { "code": "HSKK-HI", "name": "HSKK 高級", "result": "合格", "date": "2026-09", "category": "CHINESE" },
+    { "code": "HSK-5", "name": "HSK 5級", "result": "225 / 300点", "date": "2023-12", "category": "CHINESE" },
+    { "code": "TOEIC", "name": "TOEIC L&R (IPテスト)", "result": "780点 (745→755→780)", "date": "2026-12", "category": "ENGLISH" },
+    { "code": "TOEFL", "name": "TOEFL ITP", "result": "570点", "date": "取得済", "category": "ENGLISH" },
+    { "code": "EIKEN", "name": "実用英語技能検定 準1級", "result": "合格", "date": "2022-12", "category": "ENGLISH" }
   ],
   "links": {
     "mainSite": "https://ipogy.org",
@@ -44,9 +56,9 @@
     "discordId": "_shanshan_3"
   },
   "deskSpecs": [
-    { "label": "MON-01", "role": "チャート・テクニカル / 指標監視", "detail": "ローソク足・SMA・言語/技術指標パネル" },
-    { "label": "MON-02", "role": "ポートフォリオ・ヒートマップ", "detail": "カテゴリ別・騰落率別ツリーマップ" },
-    { "label": "MON-03", "role": "板情報・歩み値ストリーム", "detail": "開発キャパ板 & GitHub・経歴ライブ約定" },
-    { "label": "MON-04", "role": "銘柄詳細・CMS・ツクルバコ", "detail": "詳細分析 / ブログ / 2FA管理 / お問い合わせ" }
+    { "label": "MON-01", "role": "チャート・テクニカル / 指標監視", "detail": "ローソク足・SMA・語学/技術/金融指標パネル" },
+    { "label": "MON-02", "role": "ポートフォリオ・ヒートマップ", "detail": "画像付きカテゴリ別・騰落率別ツリーマップ" },
+    { "label": "MON-03", "role": "板情報・歩み値ストリーム", "detail": "実務/競プロ板 & GitHub・資格/開発約定" },
+    { "label": "MON-04", "role": "銘柄詳細・CMS・ツクルバコ", "detail": "詳細分析 / 保有資格 / ブログ / 2FA管理" }
   ]
 }

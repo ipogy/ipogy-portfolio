@@ -1,30 +1,29 @@
 {
   "timeframes": {
     "1M": [
-      { "date": "2023-01", "open": 1000, "high": 1120, "low": 980, "close": 1090, "volume": 4, "event": "GitHub @ipogy 開設" },
-      { "date": "2023-07", "open": 1090, "high": 1240, "low": 1060, "close": 1210, "volume": 6 },
-      { "date": "2024-01", "open": 1210, "high": 1410, "low": 1180, "close": 1380, "volume": 8 },
-      { "date": "2024-07", "open": 1380, "high": 1590, "low": 1340, "close": 1540, "volume": 9, "event": "CPOP発信 & 語学強化" },
-      { "date": "2025-02", "open": 1540, "high": 1820, "low": 1510, "close": 1760, "volume": 12, "event": "C++ CLI & Web初期構築" },
-      { "date": "2025-04", "open": 1760, "high": 2080, "low": 1720, "close": 1990, "volume": 15, "event": "ipogy.org 公開" },
-      { "date": "2025-06", "open": 1990, "high": 2210, "low": 1930, "close": 2150, "volume": 13, "event": "JA-ZH Text Mining公開" },
-      { "date": "2025-11", "open": 2150, "high": 2390, "low": 2090, "close": 2340, "volume": 14 },
-      { "date": "2026-04", "open": 2340, "high": 2650, "low": 2290, "close": 2580, "volume": 16, "event": "語学AI・Web拡張" },
-      { "date": "2026-09", "open": 2580, "high": 3120, "low": 2540, "close": 3040, "volume": 22, "event": "AI面接 & BookGen公開" },
-      { "date": "2026-10", "open": 3040, "high": 3480, "low": 2990, "close": 3390, "volume": 24, "event": "ツクルバコ 6アプリ稼働" },
-      { "date": "2026-11", "open": 3390, "high": 3890, "low": 3340, "close": 3795, "volume": 29, "event": "KazeMail / PeriodTrader / LinguaMock" },
-      { "date": "2026-12", "open": 3795, "high": 4120, "low": 3760, "close": 4040, "volume": 34, "event": "AutoDiary / Terminal刷新" }
+      { "date": "2022-12", "open": 820, "high": 940, "low": 800, "close": 910, "volume": 4, "event": "英検準1級 合格" },
+      { "date": "2023-12", "open": 910, "high": 1240, "low": 890, "close": 1190, "volume": 7, "event": "HSK 5級 225/300" },
+      { "date": "2024-12", "open": 1190, "high": 1560, "low": 1160, "close": 1490, "volume": 10, "event": "基本情報技術者 合格" },
+      { "date": "2025-01", "open": 1490, "high": 1720, "low": 1450, "close": 1660, "volume": 11, "event": "日商簿記3級 合格" },
+      { "date": "2025-04", "open": 1660, "high": 2040, "low": 1620, "close": 1960, "volume": 15, "event": "ipogy.org 初代公開" },
+      { "date": "2025-06", "open": 1960, "high": 2220, "low": 1910, "close": 2150, "volume": 14, "event": "自作テキストマイニング公開" },
+      { "date": "2025-12", "open": 2150, "high": 2590, "low": 2100, "close": 2490, "volume": 17, "event": "TOEIC 745 & FP3級 合格" },
+      { "date": "2026-04", "open": 2490, "high": 2740, "low": 2430, "close": 2680, "volume": 16, "event": "PHP業務実装・語学AI拡張" },
+      { "date": "2026-09", "open": 2680, "high": 3290, "low": 2650, "close": 3210, "volume": 24, "event": "HSK6級(207)・HSKK高級・TOEIC 755" },
+      { "date": "2026-10", "open": 3210, "high": 3560, "low": 3180, "close": 3480, "volume": 25, "event": "一種証券外務員 & ツクルバコ" },
+      { "date": "2026-11", "open": 3480, "high": 3890, "low": 3440, "close": 3795, "volume": 30, "event": "KazeMail / PeriodTrader / LinguaMock" },
+      { "date": "2026-12", "open": 3795, "high": 4120, "low": 3760, "close": 4040, "volume": 36, "event": "TOEIC 780 / AutoDiary / Terminal刷新" }
     ],
     "1W": [
-      { "date": "09/21", "open": 2740, "high": 2980, "low": 2710, "close": 2930, "volume": 14, "event": "AI面接 BtoBtoC" },
-      { "date": "09/28", "open": 2930, "high": 3120, "low": 2890, "close": 3040, "volume": 17, "event": "BookGen Web公開" },
-      { "date": "10/12", "open": 3040, "high": 3240, "low": 3000, "close": 3190, "volume": 15 },
-      { "date": "10/26", "open": 3190, "high": 3460, "low": 3150, "close": 3380, "volume": 21, "event": "ツクルバコ展開" },
-      { "date": "11/09", "open": 3380, "high": 3560, "low": 3310, "close": 3490, "volume": 19, "event": "簿記図観ポータル" },
-      { "date": "11/24", "open": 3490, "high": 3740, "low": 3470, "close": 3690, "volume": 26, "event": "KazeMail + Rust UniFFI" },
-      { "date": "11/30", "open": 3690, "high": 3890, "low": 3620, "close": 3810, "volume": 28, "event": "Period Trader & LinguaMock" },
+      { "date": "09/21", "open": 2740, "high": 3080, "low": 2710, "close": 3020, "volume": 18, "event": "HSK6級(207) / HSKK高級 / AI面接" },
+      { "date": "09/28", "open": 3020, "high": 3260, "low": 2990, "close": 3210, "volume": 19, "event": "TOEIC IP 755 & BookGen Web" },
+      { "date": "10/12", "open": 3210, "high": 3440, "low": 3180, "close": 3390, "volume": 21, "event": "一種証券外務員資格 取得" },
+      { "date": "10/26", "open": 3390, "high": 3540, "low": 3340, "close": 3480, "volume": 22, "event": "ツクルバコ展開" },
+      { "date": "11/09", "open": 3480, "high": 3610, "low": 3420, "close": 3550, "volume": 20, "event": "簿記図観ポータル" },
+      { "date": "11/24", "open": 3550, "high": 3760, "low": 3510, "close": 3700, "volume": 26, "event": "KazeMail + Rust UniFFI" },
+      { "date": "11/30", "open": 3700, "high": 3890, "low": 3650, "close": 3810, "volume": 28, "event": "Period Trader & LinguaMock" },
       { "date": "12/07", "open": 3810, "high": 4020, "low": 3780, "close": 3950, "volume": 31, "event": "Pain Miner & HanyuMock" },
-      { "date": "12/10", "open": 3950, "high": 4120, "low": 3920, "close": 4040, "volume": 35, "event": "Ipogy PHP移行 & Portfolio開設" }
+      { "date": "12/10", "open": 3950, "high": 4120, "low": 3920, "close": 4040, "volume": 36, "event": "TOEIC IP 780 / Terminal開設" }
     ],
     "1D": [
       { "date": "12/01", "open": 3790, "high": 3850, "low": 3760, "close": 3830, "volume": 12 },
@@ -35,8 +34,8 @@
       { "date": "12/06", "open": 3940, "high": 3955, "low": 3880, "close": 3905, "volume": 10 },
       { "date": "12/07", "open": 3905, "high": 3985, "low": 3895, "close": 3970, "volume": 19, "event": "HanyuMock 3.0 模試強化" },
       { "date": "12/08", "open": 3970, "high": 4030, "low": 3940, "close": 4010, "volume": 24, "event": "Pain Miner 業務ツール調査" },
-      { "date": "12/09", "open": 4010, "high": 4065, "low": 3980, "close": 4025, "volume": 22 },
-      { "date": "12/10", "open": 4025, "high": 4120, "low": 4005, "close": 4040, "volume": 30, "event": "Ipogy.org PHP API & Terminal稼働" }
+      { "date": "12/09", "open": 4010, "high": 4065, "low": 3980, "close": 4025, "volume": 22, "event": "TOEIC IP 780点達成" },
+      { "date": "12/10", "open": 4025, "high": 4120, "low": 4005, "close": 4040, "volume": 32, "event": "Ipogy.org PHP API & Terminal稼働" }
     ]
   }
 }

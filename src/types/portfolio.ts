@@ -28,6 +28,8 @@ export interface HoldingItem {
   changePct: number;
   rating: string;
   year: string;
+  image: string;
+  imageLight?: string;
   summary: string;
   thesis: string;
   stack: string[];
@@ -39,7 +41,7 @@ export interface HoldingItem {
 export interface IndexItem {
   symbol: string;
   name: string;
-  group: 'LANGUAGE' | 'STACK';
+  group: 'LANGUAGE' | 'STACK' | 'CERT';
   badge: string;
   value: string;
   unit: string;
@@ -90,6 +92,14 @@ export interface TapeEvent {
   url?: string;
 }
 
+export interface CredentialItem {
+  code: string;
+  name: string;
+  result: string;
+  date: string;
+  category: 'IT' | 'FINANCE' | 'ENGLISH' | 'CHINESE';
+}
+
 export interface ProfileData {
   ticker: string;
   code: string;
@@ -116,6 +126,7 @@ export interface ProfileData {
   };
   introShort: string;
   aboutParagraphs: string[];
+  credentials: CredentialItem[];
   links: {
     mainSite: string;
     tsukurubako: string;

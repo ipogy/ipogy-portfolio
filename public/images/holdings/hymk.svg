@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#7F1D1D"/>
+  <rect x="6" y="6" width="52" height="52" rx="11" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.65"/>
+  <text x="32" y="38" text-anchor="middle" fill="#FEF3C7" font-family="sans-serif" font-weight="800" font-size="25">六</text>
+  <path d="M16 48H48" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="50" cy="14" r="5" fill="#F59E0B"/>
+</svg>

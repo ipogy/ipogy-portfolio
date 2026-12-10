@@ -85,8 +85,8 @@ const TerminalHome: React.FC = () => {
               <strong className="mono">{q.perLabel}</strong>
             </div>
             <div>
-              <span>DESK SETUP</span>
-              <strong className="mono">{q.roeLabel}</strong>
+              <span>LICENSES</span>
+              <strong className="mono">{q.pbrLabel}</strong>
             </div>
           </div>
         </div>

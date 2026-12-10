@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   Copy,
   ExternalLink,
   Github,
@@ -23,10 +24,10 @@ import ScrollToTopLink from './ScrollToTopLink';
 import Sparkline from './Sparkline';
 import styles from './StockInspector.module.css';
 
-type InspectorTab = 'detail' | 'tsukurubako' | 'blog' | 'ir';
+type InspectorTab = 'detail' | 'credentials' | 'tsukurubako' | 'blog' | 'ir';
 
 export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
-  const { selectedSubject, selectHolding } = useTerminal();
+  const { selectedSubject, selectHolding, theme } = useTerminal();
 
   if (selectedSubject.kind === 'index') {
     const idx = selectedSubject.item;
@@ -37,6 +38,13 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
         idx.tags.some((t) => h.summary.includes(t) || h.stack.join(' ').includes(t))
     );
 
+    const groupLabel =
+      idx.group === 'LANGUAGE'
+        ? '語学指標'
+        : idx.group === 'CERT'
+        ? '保有資格指標'
+        : '開発スタック指標';
+
     return (
       <div className={styles.detailBody}>
         <div className={styles.quoteHead}>
@@ -44,9 +52,7 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
             <div className={styles.tickerLine}>
               <span className={`${styles.heroTicker} mono`}>{idx.symbol}</span>
               <span className={styles.statusChip}>{idx.badge}</span>
-              <span className={styles.sectorChip}>
-                {idx.group === 'LANGUAGE' ? '語学指標' : '開発スタック指標'}
-              </span>
+              <span className={styles.sectorChip}>{groupLabel}</span>
             </div>
             <h3 className={styles.itemTitle}>{idx.name}</h3>
           </div>
@@ -100,33 +106,35 @@ export const SubjectDetailBody: React.FC<{ compact?: boolean }> = ({ compact = f
   const h = selectedSubject.item;
   const sectorMeta = SECTOR_META[h.sector];
   const isPositive = h.changePct >= 0;
+  const imgSrc = assetUrl(theme === 'light' && h.imageLight ? h.imageLight : h.image);
 
   return (
     <div className={styles.detailBody}>
       <div className={styles.quoteHead}>
-        <div>
-          <div className={styles.tickerLine}>
-            <span className={`${styles.heroTicker} mono`}>{h.ticker}</span>
-            <span className={`${styles.codeChip} mono`}>{h.code}</span>
-            <span
-              className={styles.sectorChip}
-              style={{
-                backgroundColor: sectorMeta.softBg,
-                color: sectorMeta.color,
-                borderColor: `${sectorMeta.color}55`,
-              }}
-            >
-              {h.sector}
-            </span>
-            <span className={styles.ratingChip}>{h.rating}</span>
+        <div className={styles.quoteTitleWrap}>
+          <img src={imgSrc} alt={h.name} className={styles.detailThumb} />
+          <div>
+            <div className={styles.tickerLine}>
+              <span className={`${styles.heroTicker} mono`}>{h.ticker}</span>
+              <span className={`${styles.codeChip} mono`}>{h.code}</span>
+              <span
+                className={styles.sectorChip}
+                style={{
+                  backgroundColor: sectorMeta.softBg,
+                  color: sectorMeta.color,
+                  borderColor: `${sectorMeta.color}55`,
+                }}
+              >
+                {h.sector}
+              </span>
+              <span className={styles.ratingChip}>{h.rating}</span>
+            </div>
+            <h3 className={styles.itemTitle}>{h.name}</h3>
           </div>
-          <h3 className={styles.itemTitle}>{h.name}</h3>
         </div>
 
         <div className={styles.quoteRight}>
-          <div className={`${styles.priceBig} mono`}>
-            IDX {h.weight}
-          </div>
+          <div className={`${styles.priceBig} mono`}>IDX {h.weight}</div>
           <div className={`mono ${isPositive ? 'upText' : 'downText'} ${styles.pctSmall}`}>
             +{h.changePct.toFixed(1)}% · {h.year}
           </div>
@@ -230,8 +238,6 @@ const StockInspector: React.FC = () => {
   const [loadingArticles, setLoadingArticles] = useState(true);
   const { theme, openDetailModal, selectedSubject } = useTerminal();
 
-  // Switch automatically to detail when user clicks a different ticker while on another tab?
-  // Keep user tab unless they click detail; instead show selected ticker pill in tab header.
   useEffect(() => {
     let active = true;
     fetch(`${__API_BASE_URL__}/articles?page=1&limit=6`)
@@ -280,6 +286,14 @@ const StockInspector: React.FC = () => {
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab('credentials')}
+            className={`${styles.tabBtn} ${activeTab === 'credentials' ? styles.tabActive : ''}`}
+          >
+            <Award size={12} />
+            <span>保有資格</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab('tsukurubako')}
             className={`${styles.tabBtn} ${activeTab === 'tsukurubako' ? styles.tabActive : ''}`}
           >
@@ -318,6 +332,29 @@ const StockInspector: React.FC = () => {
 
       <div className={styles.panelBody}>
         {activeTab === 'detail' && <SubjectDetailBody />}
+
+        {activeTab === 'credentials' && (
+          <div className={styles.credSection}>
+            <div className={styles.sectionNote}>
+              <span>IT・金融・英語・中国語の取得資格およびスコア一覧</span>
+              <ScrollToTopLink to="/about" className={styles.inlineAction}>
+                プロフィール詳細へ <ArrowRight size={12} />
+              </ScrollToTopLink>
+            </div>
+            <div className={styles.credGrid}>
+              {profileData.credentials.map((cred) => (
+                <div key={`${cred.code}-${cred.date}`} className={styles.credCard}>
+                  <div className={styles.credTop}>
+                    <span className={`${styles.credCode} mono`}>{cred.code}</span>
+                    <span className={`${styles.credDate} mono`}>{cred.date}</span>
+                  </div>
+                  <strong className={styles.credName}>{cred.name}</strong>
+                  <span className={`${styles.credResult} mono`}>{cred.result}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {activeTab === 'tsukurubako' && (
           <div className={styles.toolsSection}>
@@ -409,7 +446,9 @@ const StockInspector: React.FC = () => {
                 className={styles.irAvatar}
               />
               <div>
-                <h4>{profileData.name} ({profileData.code})</h4>
+                <h4>
+                  {profileData.name} ({profileData.code})
+                </h4>
                 <p>{profileData.introShort}</p>
               </div>
             </div>
