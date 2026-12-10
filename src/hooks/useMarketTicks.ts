@@ -21,21 +21,24 @@ function shuffleIds(list: readonly string[]): string[] {
 
 /**
  * Emulates asynchronous stock-board quote ticks across every ID in `ids`
- * via a shuffled round-robin deck so all tiles/cards participate continuously.
+ * via a shuffled round-robin deck, clearing each flash cleanly after `flashMs`
+ * so CSS keyframe animations reliably replay on every subsequent tick.
  */
 export function useMarketTicks(
   ids: readonly string[],
   {
     paused = false,
-    intervalMs = 150,
-    burstMin = 2,
-    burstMax = 4,
-    flashMs = 260,
+    intervalMs = 140,
+    burstMin = 3,
+    burstMax = 5,
+    flashMs = 240,
   }: UseMarketTicksOptions = {}
 ): Record<string, TickDirection | undefined> {
   const [ticks, setTicks] = useState<Record<string, TickDirection | undefined>>({});
   const timeoutsRef = useRef<number[]>([]);
-  const expiresRef = useRef<Map<string, number>>(new Map());
+  const cooldownUntilRef = useRef<Map<string, number>>(new Map());
+  const activeSeqRef = useRef<Map<string, number>>(new Map());
+  const seqCounterRef = useRef(0);
   const deckRef = useRef<string[]>([]);
 
   const idsKey = useMemo(() => ids.join('|'), [ids]);
@@ -48,7 +51,8 @@ export function useMarketTicks(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     setTicks({});
-    expiresRef.current.clear();
+    cooldownUntilRef.current.clear();
+    activeSeqRef.current.clear();
     deckRef.current = shuffleIds(idList);
 
     if (paused || idList.length === 0 || reducedMotion) {
@@ -63,7 +67,7 @@ export function useMarketTicks(
         const scanLimit = deckRef.current.length;
         for (let i = 0; i < scanLimit; i += 1) {
           const candidate = deckRef.current[i];
-          if ((expiresRef.current.get(candidate) ?? 0) <= now) {
+          if ((cooldownUntilRef.current.get(candidate) ?? 0) <= now) {
             deckRef.current.splice(i, 1);
             return candidate;
           }
@@ -77,14 +81,17 @@ export function useMarketTicks(
       const now = Date.now();
       const span = Math.max(0, burstMax - burstMin);
       const count = burstMin + Math.floor(Math.random() * (span + 1));
-      const chosen: Array<{ id: string; dir: TickDirection }> = [];
+      const chosen: Array<{ id: string; dir: TickDirection; seq: number }> = [];
 
       for (let i = 0; i < count; i += 1) {
         const nextId = pullNextId(now);
         if (!nextId) break;
         const dir: TickDirection = Math.random() < 0.5 ? 'green' : 'red';
-        expiresRef.current.set(nextId, now + flashMs + 30);
-        chosen.push({ id: nextId, dir });
+        seqCounterRef.current += 1;
+        const seq = seqCounterRef.current;
+        activeSeqRef.current.set(nextId, seq);
+        cooldownUntilRef.current.set(nextId, now + flashMs + 50);
+        chosen.push({ id: nextId, dir, seq });
       }
 
       if (chosen.length === 0) return;
@@ -98,15 +105,16 @@ export function useMarketTicks(
       });
 
       const clearId = window.setTimeout(() => {
-        const checkAt = Date.now();
         setTicks((prev) => {
+          let changed = false;
           const next = { ...prev };
           for (const item of chosen) {
-            if ((expiresRef.current.get(item.id) ?? 0) <= checkAt) {
+            if (activeSeqRef.current.get(item.id) === item.seq && item.id in next) {
               delete next[item.id];
+              changed = true;
             }
           }
-          return next;
+          return changed ? next : prev;
         });
       }, flashMs);
       timeoutsRef.current.push(clearId);

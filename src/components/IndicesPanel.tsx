@@ -27,10 +27,10 @@ const IndicesPanel: React.FC<IndicesPanelProps> = ({ openModalOnSelect = false }
   const tickIds = useMemo(() => visibleIndices.map((idx) => idx.symbol), [visibleIndices]);
   const tickFlashes = useMarketTicks(tickIds, {
     paused: isBooting,
-    intervalMs: 160,
+    intervalMs: 150,
     burstMin: 2,
     burstMax: 4,
-    flashMs: 260,
+    flashMs: 240,
   });
 
   return (
