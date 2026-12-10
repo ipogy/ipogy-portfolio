@@ -66,14 +66,11 @@ function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
 
   if (ev.type === 'PushEvent') {
     const commitMsg = ev.payload?.commits?.[0]?.message?.split('\n')[0];
-    const count = ev.payload?.commits?.length || 1;
     return {
       id: `gh-${ev.id}`,
       timestamp: ts,
       ticker,
       side: 'COMMIT',
-      price: 'GH-PUSH',
-      size: `${count}c`,
       title: commitMsg
         ? `${repoShort}: ${commitMsg}`
         : { ja: `${repoShort} へプッシュ`, en: `Pushed to ${repoShort}` },
@@ -89,8 +86,6 @@ function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
       timestamp: ts,
       ticker,
       side: 'RELEASE',
-      price: tag,
-      size: 'REL',
       title: { ja: `${repoShort} ${tag} リリース`, en: `Released ${repoShort} ${tag}` },
       source: 'GITHUB',
       url,
@@ -104,8 +99,6 @@ function mapGitHubEventToTape(ev: GitHubPublicEvent): TapeEvent | null {
       timestamp: ts,
       ticker,
       side: 'CREATE',
-      price: (ev.payload?.ref_type || 'repo').toUpperCase(),
-      size: 'NEW',
       title: { ja: `${repoShort} (${ref}) 作成`, en: `Created ${repoShort} (${ref})` },
       source: 'GITHUB',
       url,

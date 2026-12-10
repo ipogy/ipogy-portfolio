@@ -3,7 +3,7 @@ import { LayoutGrid, Maximize2, Minimize2, Monitor } from 'lucide-react';
 import { useTerminal, type MonitorLayout } from '@/context/TerminalContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { pickText, UI_TEXT } from '@/i18n/translations';
-import { assetUrl, holdingsData, profileData } from '@/data/terminalData';
+import { assetUrl, profileData } from '@/data/terminalData';
 import PageTitle from '@/components/PageTitle';
 import CandlestickChart from '@/components/CandlestickChart';
 import IndicesPanel from '@/components/IndicesPanel';
@@ -38,49 +38,26 @@ const TerminalHome: React.FC = () => {
     <div className={styles.deskWrapper}>
       <PageTitle title={t.home.pageTitle} />
 
-      {/* Top Master Quote Bar */}
+      {/* Streamlined Top Quote Bar */}
       <section className={styles.quoteBanner} aria-label="IPOGY Quote">
         <div className={styles.identityBlock}>
           <img src={assetUrl(profileData.avatar)} alt="Ipogy" className={styles.avatar} />
           <div className={styles.identityText}>
             <div className={styles.tickerTopRow}>
               <span className={`${styles.masterTicker} mono`}>{profileData.ticker}</span>
+              <h1 className={styles.masterTitle}>{profileData.name}</h1>
             </div>
-            <h1 className={styles.masterTitle}>{profileData.name}</h1>
             <p className={styles.masterSub}>{pickText(profileData.tagline, locale)}</p>
           </div>
         </div>
 
-        <div className={styles.quoteMetricsRow}>
-          <div className={styles.priceBox}>
-            <span className={styles.metricLabel}>INDEX</span>
-            <div className={styles.priceValueRow}>
-              <strong className={`${styles.bigPrice} mono`}>{q.price.toLocaleString()}</strong>
-              <span className={`${isUp ? 'upText' : 'downText'} mono ${styles.deltaText}`}>
-                +{q.changePct.toFixed(1)}%
-              </span>
-            </div>
-          </div>
-
-          <div className={styles.statGrid}>
-            <div>
-              <span>{t.home.holdingsLabel}</span>
-              <strong className="mono">{holdingsData.length}</strong>
-            </div>
-            <div>
-              <span>{t.home.langLabel}</span>
-              <strong className="mono">{pickText(q.perLabel, locale)}</strong>
-            </div>
-            <div>
-              <span>{t.home.certLabel}</span>
-              <strong className="mono">{pickText(q.pbrLabel, locale)}</strong>
-            </div>
-            <div>
-              <span>H / L</span>
-              <strong className="mono">
-                {q.high} / {q.low}
-              </strong>
-            </div>
+        <div className={styles.priceBox}>
+          <span className={styles.metricLabel}>{t.home.chartTitle}</span>
+          <div className={styles.priceValueRow}>
+            <strong className={`${styles.bigPrice} mono`}>{q.price.toLocaleString()}</strong>
+            <span className={`${isUp ? 'upText' : 'downText'} mono ${styles.deltaText}`}>
+              +{q.changePct.toFixed(1)}%
+            </span>
           </div>
         </div>
 

@@ -51,7 +51,7 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
 
     return (
       <button
-        key={`${side}-${level.price}-${level.ticker}-${pickText(level.label, 'ja')}`}
+        key={`${side}-${level.ticker}-${pickText(level.label, 'ja')}`}
         type="button"
         onClick={() => selectHolding(level.ticker, openModalOnSelect || isMobile)}
         className={`${styles.bookRow} ${
@@ -63,7 +63,6 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
           className={`${styles.depthBar} ${side === 'ask' ? styles.askBar : styles.bidBar}`}
           style={{ width: `${pct}%` }}
         />
-        <span className={`${styles.bookPrice} mono`}>{level.price}</span>
         <span className={styles.bookLabel}>{pickText(level.label, locale)}</span>
         <span className={`${styles.bookTicker} mono`}>{level.ticker}</span>
         <span className={`${styles.bookSize} mono`}>{level.size}</span>
@@ -107,7 +106,6 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
           </div>
 
           <div className={styles.bookHeadRow}>
-            <span>{t.orderBook.tierCol}</span>
             <span>{t.orderBook.labelCol}</span>
             <span>{t.orderBook.tickerCol}</span>
             <span>{t.orderBook.idxCol}</span>
@@ -198,7 +196,6 @@ const OrderBookTape: React.FC<OrderBookTapeProps> = ({ openModalOnSelect = false
                   <span className={styles.tapeTitle} title={evTitle}>
                     {evTitle}
                   </span>
-                  <span className={`${styles.tapeSize} mono`}>{ev.size}</span>
                   {ev.url && (
                     <a
                       href={ev.url}

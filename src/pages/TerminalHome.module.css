@@ -8,13 +8,13 @@
   overflow-x: clip;
 }
 
-/* Master Ticker Banner */
 .quoteBanner {
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.35fr) minmax(220px, 1fr);
-  gap: 0.65rem 1rem;
+  display: flex;
   align-items: center;
-  padding: 0.75rem 0.9rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  padding: 0.65rem 0.9rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -35,12 +35,11 @@
 
 .identityText {
   min-width: 0;
-  flex: 1;
 }
 
 .avatar {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
@@ -49,36 +48,19 @@
 
 .tickerTopRow {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  align-items: baseline;
+  gap: 0.45rem;
 }
 
 .masterTicker {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--accent);
 }
 
-.masterCode {
-  font-size: 0.66rem;
-  padding: 0.06rem 0.34rem;
-  border-radius: 3px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.marketBadge {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--amber);
-}
-
 .masterTitle {
-  margin: 0.1rem 0 0;
-  font-size: 1.08rem;
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1.15;
@@ -93,27 +75,16 @@
   text-overflow: ellipsis;
 }
 
-/* Center Quote Metrics */
-.quoteMetricsRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  padding: 0 0.55rem;
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  min-width: 0;
-}
-
 .priceBox {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  padding: 0 1rem;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 
 .metricLabel {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -125,7 +96,7 @@
 }
 
 .bigPrice {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-primary);
 }
@@ -135,48 +106,18 @@
   font-weight: 700;
 }
 
-.statGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.28rem 0.65rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.statGrid div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.statGrid span {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  color: var(--text-muted);
-}
-
-.statGrid strong {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Right Controls */
 .bannerRightActions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
+  align-items: center;
   min-width: 0;
+  margin-left: auto;
 }
 
 .monitorSwitcher {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.25rem;
+  gap: 0.28rem;
   max-width: 100%;
 }
 
@@ -184,12 +125,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.24rem;
-  padding: 0.24rem 0.46rem;
+  padding: 0.26rem 0.5rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -205,43 +146,6 @@
   border-color: rgba(45, 212, 191, 0.4);
 }
 
-.quickNavPills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.32rem;
-}
-
-.quickPill,
-.quickPillAccent {
-  padding: 0.24rem 0.58rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.quickPill {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-secondary);
-}
-
-.quickPill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.quickPillAccent {
-  background: var(--btn-primary);
-  color: #ffffff;
-}
-
-.quickPillAccent:hover {
-  background: var(--btn-primary-hover);
-}
-
-/* 4-Monitor Grid */
 .monitorsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -330,29 +234,6 @@
   min-height: 0;
 }
 
-@media (max-width: 1140px) {
-  .quoteBanner {
-    grid-template-columns: 1fr;
-  }
-
-  .quoteMetricsRow {
-    border-left: none;
-    border-right: none;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 0.5rem 0;
-  }
-
-  .bannerRightActions {
-    align-items: flex-start;
-  }
-
-  .monitorSwitcher,
-  .quickNavPills {
-    justify-content: flex-start;
-  }
-}
-
 @media (max-width: 900px) {
   .deskWrapper {
     padding: 0.5rem 0.55rem 1.75rem;
@@ -360,31 +241,23 @@
   }
 
   .quoteBanner {
-    padding: 0.65rem 0.7rem;
+    padding: 0.6rem 0.7rem;
     gap: 0.5rem;
   }
 
-  .quoteMetricsRow {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.45rem;
-  }
-
   .priceBox {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
+    border-left: none;
+    border-right: none;
+    padding: 0;
   }
 
-  .quickNavPills {
-    display: none;
+  .bannerRightActions {
+    margin-left: 0;
+    width: 100%;
   }
 
   .monitorSwitcher {
-    width: 100%;
-    flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 0.3rem;
   }
 
   .monBtn {

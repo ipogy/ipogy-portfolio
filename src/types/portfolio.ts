@@ -64,7 +64,6 @@ export interface OhlcCandle {
 export type TimeframeKey = '1M' | '1W' | '1D';
 
 export interface OrderBookLevel {
-  price: string;
   size: number;
   label: LocalizedText;
   detail: LocalizedText;
@@ -81,8 +80,6 @@ export interface TapeEvent {
   timestamp: string;
   ticker: string;
   side: string;
-  price: string;
-  size: string;
   title: LocalizedText | string;
   source: 'MILESTONE' | 'GITHUB';
   url?: string;

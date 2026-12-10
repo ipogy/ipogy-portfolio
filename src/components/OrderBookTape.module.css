@@ -65,7 +65,7 @@
 /* Order book */
 .bookHeadRow {
   display: grid;
-  grid-template-columns: 46px 1fr 48px 34px;
+  grid-template-columns: 1fr 48px 34px;
   gap: 0.35rem;
   padding: 0.24rem 0.55rem;
   font-family: var(--font-mono);
@@ -92,7 +92,7 @@
 .bookRow {
   position: relative;
   display: grid;
-  grid-template-columns: 46px 1fr 48px 34px;
+  grid-template-columns: 1fr 48px 34px;
   align-items: center;
   gap: 0.35rem;
   padding: 0.26rem 0.55rem;
@@ -255,7 +255,7 @@
 
 .tapeRow {
   display: grid;
-  grid-template-columns: 98px 42px 58px 1fr auto auto;
+  grid-template-columns: 78px 42px 58px 1fr auto;
   align-items: center;
   gap: 0.35rem;
   padding: 0.32rem 0.55rem;

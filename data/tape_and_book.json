@@ -1,18 +1,128 @@
 {
   "orderBook": {
     "bids": [
-      { "price": "4040", "size": 96, "label": { "ja": "Kotlin + Compose M3", "en": "Kotlin + Compose M3" }, "detail": { "ja": "Android アプリ開発", "en": "Android Engineering" }, "ticker": "PTRD" },
-      { "price": "4020", "size": 92, "label": { "ja": "Python NLP・共起/感情分析", "en": "Python NLP & Mining" }, "detail": { "ja": "テキストマイニング・可視化", "en": "NLP & Heatmaps" }, "ticker": "TXMN" },
-      { "price": "4000", "size": 90, "label": { "ja": "PHP 業務ソフト・API構築", "en": "PHP Business Ops & API" }, "detail": { "ja": "クリニック業務管理経験", "en": "Clinic Ops & REST API" }, "ticker": "CLNC" },
-      { "price": "3980", "size": 88, "label": { "ja": "C / C++ 競プロ・アルゴリズム", "en": "C / C++ Algorithms" }, "detail": { "ja": "基礎工学部課題・競プロ", "en": "Competitive Prog & CS" }, "ticker": "CPPA" },
-      { "price": "3960", "size": 86, "label": { "ja": "3言語 × 金融資格群", "en": "3 Languages × Finance" }, "detail": { "ja": "HSK6・TOEIC780・外務員1種", "en": "HSK6 / TOEIC780 / JSDA-1" }, "ticker": "LGMK" }
+      {
+        "size": 96,
+        "label": {
+          "ja": "Kotlin + Compose M3",
+          "en": "Kotlin + Compose M3"
+        },
+        "detail": {
+          "ja": "Android アプリ開発",
+          "en": "Android Engineering"
+        },
+        "ticker": "PTRD"
+      },
+      {
+        "size": 92,
+        "label": {
+          "ja": "Python NLP・共起/感情分析",
+          "en": "Python NLP & Mining"
+        },
+        "detail": {
+          "ja": "テキストマイニング・可視化",
+          "en": "NLP & Heatmaps"
+        },
+        "ticker": "TXMN"
+      },
+      {
+        "size": 90,
+        "label": {
+          "ja": "PHP 業務ソフト・API構築",
+          "en": "PHP Business Ops & API"
+        },
+        "detail": {
+          "ja": "クリニック業務管理経験",
+          "en": "Clinic Ops & REST API"
+        },
+        "ticker": "CLNC"
+      },
+      {
+        "size": 88,
+        "label": {
+          "ja": "C / C++ 競プロ・アルゴリズム",
+          "en": "C / C++ Algorithms"
+        },
+        "detail": {
+          "ja": "基礎工学部課題・競プロ",
+          "en": "Competitive Prog & CS"
+        },
+        "ticker": "CPPA"
+      },
+      {
+        "size": 86,
+        "label": {
+          "ja": "3言語 × 金融資格群",
+          "en": "3 Languages × Finance"
+        },
+        "detail": {
+          "ja": "HSK6・TOEIC780・外務員1種",
+          "en": "HSK6 / TOEIC780 / JSDA-1"
+        },
+        "ticker": "LGMK"
+      }
     ],
     "asks": [
-      { "price": "4060", "size": 74, "label": { "ja": "Rust + UniFFI コア", "en": "Rust + UniFFI Core" }, "detail": { "ja": "KazeMail / BookGen", "en": "Mobile Native Core" }, "ticker": "KZML" },
-      { "price": "4080", "size": 78, "label": { "ja": "端末内AI (Gemini Nano)", "en": "On-Device AI (ML Kit)" }, "detail": { "ja": "AutoDiary ローカルAI", "en": "Local-First Pipeline" }, "ticker": "ATDR" },
-      { "price": "4100", "size": 84, "label": { "ja": "マルチアセット検証", "en": "Multi-Asset Quant" }, "detail": { "ja": "時限トレード拡張", "en": "Yield & FX Models" }, "ticker": "PTRD" },
-      { "price": "4120", "size": 68, "label": { "ja": "連絡帳 OCR 同期", "en": "OCR Contact Sync" }, "detail": { "ja": "Tsunagu 基盤", "en": "Tsunagu Stack" }, "ticker": "TSNG" },
-      { "price": "4150", "size": 65, "label": { "ja": "市場ペイン定量分析", "en": "Market Pain Research" }, "detail": { "ja": "Pain Miner CLI", "en": "Review Co-occurrence" }, "ticker": "MKRS" }
+      {
+        "size": 74,
+        "label": {
+          "ja": "Rust + UniFFI コア",
+          "en": "Rust + UniFFI Core"
+        },
+        "detail": {
+          "ja": "KazeMail / BookGen",
+          "en": "Mobile Native Core"
+        },
+        "ticker": "KZML"
+      },
+      {
+        "size": 78,
+        "label": {
+          "ja": "端末内AI (Gemini Nano)",
+          "en": "On-Device AI (ML Kit)"
+        },
+        "detail": {
+          "ja": "AutoDiary ローカルAI",
+          "en": "Local-First Pipeline"
+        },
+        "ticker": "ATDR"
+      },
+      {
+        "size": 84,
+        "label": {
+          "ja": "マルチアセット検証",
+          "en": "Multi-Asset Quant"
+        },
+        "detail": {
+          "ja": "時限トレード拡張",
+          "en": "Yield & FX Models"
+        },
+        "ticker": "PTRD"
+      },
+      {
+        "size": 68,
+        "label": {
+          "ja": "連絡帳 OCR 同期",
+          "en": "OCR Contact Sync"
+        },
+        "detail": {
+          "ja": "Tsunagu 基盤",
+          "en": "Tsunagu Stack"
+        },
+        "ticker": "TSNG"
+      },
+      {
+        "size": 65,
+        "label": {
+          "ja": "市場ペイン定量分析",
+          "en": "Market Pain Research"
+        },
+        "detail": {
+          "ja": "Pain Miner CLI",
+          "en": "Review Co-occurrence"
+        },
+        "ticker": "MKRS"
+      }
     ]
   },
   "milestones": [
@@ -21,9 +131,10 @@
       "timestamp": "2026-12-10 21:35",
       "ticker": "IPGY",
       "side": "DEPLOY",
-      "price": "4040",
-      "size": "+6.45%",
-      "title": { "ja": "4枚モニター監視室 (/portfolio) 公開", "en": "Launched 4-Monitor Trading Portfolio" },
+      "title": {
+        "ja": "4枚モニター監視室 (/portfolio) 公開",
+        "en": "Launched 4-Monitor Trading Portfolio"
+      },
       "source": "MILESTONE"
     },
     {
@@ -31,9 +142,10 @@
       "timestamp": "2026-12-10 20:23",
       "ticker": "IPGY",
       "side": "RELEASE",
-      "price": "4025",
-      "size": "PHP8",
-      "title": { "ja": "ipogy.org API を PHP 8 + 2FA OTP へ刷新", "en": "Migrated ipogy.org API to PHP 8 + 2FA" },
+      "title": {
+        "ja": "ipogy.org API を PHP 8 + 2FA OTP へ刷新",
+        "en": "Migrated ipogy.org API to PHP 8 + 2FA"
+      },
       "source": "MILESTONE"
     },
     {
@@ -41,9 +153,10 @@
       "timestamp": "2026-12-09 12:00",
       "ticker": "LGMK",
       "side": "CERT",
-      "price": "780",
-      "size": "+25pt",
-      "title": { "ja": "TOEIC IP 780点達成（745→755→780）", "en": "TOEIC L&R IP 780 (745→755→780)" },
+      "title": {
+        "ja": "TOEIC IP 780点達成（745→755→780）",
+        "en": "TOEIC L&R IP 780 (745→755→780)"
+      },
       "source": "MILESTONE"
     },
     {
@@ -51,9 +164,10 @@
       "timestamp": "2026-12-08 18:00",
       "ticker": "MKRS",
       "side": "RESEARCH",
-      "price": "4010",
-      "size": "NLP",
-      "title": { "ja": "共起ネットワーク CLI で市場調査レポート作成", "en": "Published Android market pain NLP report" },
+      "title": {
+        "ja": "共起ネットワーク CLI で市場調査レポート作成",
+        "en": "Published Android market pain NLP report"
+      },
       "source": "MILESTONE"
     },
     {
@@ -61,9 +175,10 @@
       "timestamp": "2026-11-29 12:18",
       "ticker": "PTRD",
       "side": "RELEASE",
-      "price": "3795",
-      "size": "4MKT",
-      "title": { "ja": "時限トレード 2007–2026 実データ版を公開", "en": "Released Period Trader (2007–2026 data)" },
+      "title": {
+        "ja": "時限トレード 2007–2026 実データ版を公開",
+        "en": "Released Period Trader (2007–2026 data)"
+      },
       "source": "MILESTONE"
     },
     {
@@ -71,9 +186,10 @@
       "timestamp": "2026-11-25 23:26",
       "ticker": "KZML",
       "side": "RELEASE",
-      "price": "3690",
-      "size": "RUST",
-      "title": { "ja": "KazeMail (Compose M3 + Rust UniFFI) 公開", "en": "Released KazeMail (Kotlin + Rust UniFFI)" },
+      "title": {
+        "ja": "KazeMail (Compose M3 + Rust UniFFI) 公開",
+        "en": "Released KazeMail (Kotlin + Rust UniFFI)"
+      },
       "source": "MILESTONE"
     },
     {
@@ -81,9 +197,10 @@
       "timestamp": "2026-10-15 10:00",
       "ticker": "PTRD",
       "side": "CERT",
-      "price": "SEC-1",
-      "size": "PASS",
-      "title": { "ja": "一種証券外務員資格 取得", "en": "Obtained JSDA Class-1 Sales Rep License" },
+      "title": {
+        "ja": "一種証券外務員資格 取得",
+        "en": "Obtained JSDA Class-1 Sales Rep License"
+      },
       "source": "MILESTONE"
     },
     {
@@ -91,9 +208,10 @@
       "timestamp": "2026-09-20 15:00",
       "ticker": "HYMK",
       "side": "CERT",
-      "price": "207",
-      "size": "HSK6",
-      "title": { "ja": "HSK 6級 (207/300)・HSKK 高級・TOEIC 755点", "en": "HSK 6 (207/300), HSKK Adv & TOEIC 755" },
+      "title": {
+        "ja": "HSK 6級 (207/300)・HSKK 高級・TOEIC 755点",
+        "en": "HSK 6 (207/300), HSKK Adv & TOEIC 755"
+      },
       "source": "MILESTONE"
     },
     {
@@ -101,9 +219,10 @@
       "timestamp": "2025-12-10 12:00",
       "ticker": "LGMK",
       "side": "CERT",
-      "price": "745",
-      "size": "FP3",
-      "title": { "ja": "TOEIC 745点・FP技能士 3級 合格", "en": "TOEIC 745 & FP Grade 3 Passed" },
+      "title": {
+        "ja": "TOEIC 745点・FP技能士 3級 合格",
+        "en": "TOEIC 745 & FP Grade 3 Passed"
+      },
       "source": "MILESTONE"
     },
     {
@@ -111,9 +230,10 @@
       "timestamp": "2025-06-19 11:15",
       "ticker": "TXMN",
       "side": "OSS",
-      "price": "2150",
-      "size": "NLP",
-      "title": { "ja": "Python 自作テキストマイニングツール公開", "en": "Open-sourced JA-ZH Python Text Mining" },
+      "title": {
+        "ja": "Python 自作テキストマイニングツール公開",
+        "en": "Open-sourced JA-ZH Python Text Mining"
+      },
       "source": "MILESTONE"
     },
     {
@@ -121,9 +241,10 @@
       "timestamp": "2025-01-20 12:00",
       "ticker": "BOKI",
       "side": "CERT",
-      "price": "BOKI3",
-      "size": "PASS",
-      "title": { "ja": "日商簿記検定 3級 合格", "en": "Nissho Bookkeeping Grade 3 Passed" },
+      "title": {
+        "ja": "日商簿記検定 3級 合格",
+        "en": "Nissho Bookkeeping Grade 3 Passed"
+      },
       "source": "MILESTONE"
     },
     {
@@ -131,9 +252,10 @@
       "timestamp": "2024-12-20 12:00",
       "ticker": "IPGY",
       "side": "CERT",
-      "price": "FE",
-      "size": "PASS",
-      "title": { "ja": "基本情報技術者 合格 (2023 HSK5 / 2022 英検準1級)", "en": "FE Passed (2023 HSK5 / 2022 EIKEN Pre-1)" },
+      "title": {
+        "ja": "基本情報技術者 合格 (2023 HSK5 / 2022 英検準1級)",
+        "en": "FE Passed (2023 HSK5 / 2022 EIKEN Pre-1)"
+      },
       "source": "MILESTONE"
     }
   ]
