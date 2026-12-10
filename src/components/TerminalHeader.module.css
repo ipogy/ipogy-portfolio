@@ -29,8 +29,8 @@
 .brandCluster {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  min-width: 0;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .brandLink {
@@ -306,11 +306,14 @@
   color: var(--accent);
 }
 
-@media (max-width: 1120px) {
-  .liveBadge {
+@media (max-width: 1380px) {
+  .navJp {
     display: none;
   }
-  .navJp {
+}
+
+@media (max-width: 1120px) {
+  .liveBadge {
     display: none;
   }
 }
