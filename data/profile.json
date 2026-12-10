@@ -14,17 +14,17 @@
     "changePct": 6.45
   },
   "introShort": {
-    "ja": "4枚モニターのトレーディング環境で、Android・Webアプリ・NLPツールを個人開発しています。",
-    "en": "Indie developer building Android, Web, and NLP tools from a 4-monitor trading desk."
+    "ja": "復旦大学留学の経験を持つ中国語専攻の大学生。NLPを社会学へ応用する研究やAndroidアプリ開発、有価証券の運用にも取り組んでいます。",
+    "en": "Chinese studies undergraduate with study-abroad experience at Fudan University, pursuing applied NLP research in sociology, Android engineering, and securities investment."
   },
   "aboutParagraphs": {
     "ja": [
-      "基礎工学部での C / C++ アルゴリズム学習や競技プログラミング、PHP を用いたクリニック業務管理システム実装、Python による自然言語処理（共起ネットワーク・感情分析）を経て、現在は Kotlin / React / Rust を中心に個人開発を行っています。",
-      "一種証券外務員・基本情報技術者・HSK 6級・TOEIC 780点などの学習知見をそのままプロダクトへ落とし込み、Webツール集「ツクルバコ」やトレード／語学アプリとして公開しています。"
+      "復旦大学留学の経験を持つ中国語専攻の大学生。NLPを社会学へ応用する研究（共起ネットワーク・感情分析）やAndroidアプリ開発、有価証券の運用にも取り組んでいます。",
+      "Kotlin / TypeScript / Python / PHP / Rust / C++ などの開発経験に加え、一種証券外務員・基本情報技術者・HSK 6級・TOEIC 780点等の知見を活かし、Webツール集「ツクルバコ」やトレード／語学アプリを開発・公開しています。"
     ],
     "en": [
-      "Grounded in C/C++ algorithms, competitive programming, PHP clinic operations software, and Python NLP (co-occurrence networks & sentiment analysis), I now build Android, Web, and Rust-powered indie tools.",
-      "Backed by Japan Securities Dealers Class-1, FE certification, HSK 6, and TOEIC 780, I turn real domain workflows into trading simulators, AI language testers, and browser utilities on Tsukurubako."
+      "Chinese studies undergraduate with study-abroad experience at Fudan University. My work spans sociological NLP research (co-occurrence networks & sentiment analysis), Android app development, and securities portfolio management.",
+      "Combining experience across Kotlin, TypeScript, Python, PHP, Rust, and C++ with credentials including JSDA Class-1, FE certification, HSK 6, and TOEIC 780, I build and release trading simulators, language learning apps, and Tsukurubako browser utilities."
     ]
   },
   "credentials": [

@@ -134,6 +134,7 @@ describe('IPOGY Trading Terminal', () => {
       </TerminalProvider>
     );
     expect(screen.getByRole('heading', { name: 'Ipogy について' })).toBeInTheDocument();
+    expect(screen.getByText(/復旦大学留学/)).toBeInTheDocument();
     expect(screen.getByText('一種証券外務員資格')).toBeInTheDocument();
 
     render(
