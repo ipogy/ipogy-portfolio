@@ -24,7 +24,7 @@ const TerminalFooter: React.FC = () => {
             />
             <div>
               <strong>IPOGY TERMINAL</strong>
-              <p>CS &amp; Language · {profileData.code}</p>
+              <p>CS &amp; Language</p>
             </div>
           </div>
 

@@ -118,7 +118,6 @@ export const SubjectDetailBody: React.FC = () => {
           <div>
             <div className={styles.tickerLine}>
               <span className={`${styles.heroTicker} mono`}>{h.ticker}</span>
-              <span className={`${styles.codeChip} mono`}>{h.code}</span>
               <span
                 className={styles.sectorChip}
                 style={{
@@ -460,9 +459,7 @@ const StockInspector: React.FC = () => {
             <div className={styles.irCard}>
               <img src={assetUrl(profileData.avatar)} alt="Ipogy" className={styles.irAvatar} />
               <div>
-                <h4>
-                  {profileData.name} ({profileData.code})
-                </h4>
+                <h4>{profileData.name}</h4>
                 <p>{pickText(profileData.introShort, locale)}</p>
               </div>
             </div>

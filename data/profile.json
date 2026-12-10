@@ -1,7 +1,5 @@
 {
   "ticker": "IPOGY",
-  "code": "4040.T",
-  "exchange": "INDIE-PRIME",
   "name": "Ipogy",
   "handle": "shanshan",
   "tagline": {
@@ -40,16 +38,136 @@
     ]
   },
   "credentials": [
-    { "code": "FE", "name": { "ja": "基本情報技術者試験", "en": "Fundamental IT Engineer (FE)" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2024-12", "category": "IT" },
-    { "code": "SEC-1", "name": { "ja": "一種証券外務員資格", "en": "JSDA Class-1 Sales Rep" }, "result": { "ja": "取得", "en": "Licensed" }, "date": "2026-10", "category": "FINANCE" },
-    { "code": "FP-3", "name": { "ja": "FP技能士 3級", "en": "Financial Planner Grade 3" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2025-12", "category": "FINANCE" },
-    { "code": "BOKI-3", "name": { "ja": "日商簿記検定 3級", "en": "Nissho Bookkeeping Grade 3" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2025-01", "category": "FINANCE" },
-    { "code": "HSK-6", "name": { "ja": "HSK 6級", "en": "HSK Level 6" }, "result": { "ja": "207 / 300点 (合格水準)", "en": "207 / 300 (Passing)" }, "date": "2026-09", "category": "CHINESE" },
-    { "code": "HSKK-HI", "name": { "ja": "HSKK 高級", "en": "HSKK Advanced" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2026-09", "category": "CHINESE" },
-    { "code": "HSK-5", "name": { "ja": "HSK 5級", "en": "HSK Level 5" }, "result": { "ja": "225 / 300点", "en": "225 / 300" }, "date": "2023-12", "category": "CHINESE" },
-    { "code": "TOEIC", "name": { "ja": "TOEIC L&R (IP)", "en": "TOEIC L&R (IP)" }, "result": { "ja": "780点 (745→755→780)", "en": "780 (745→755→780)" }, "date": "2026-12", "category": "ENGLISH" },
-    { "code": "TOEFL", "name": { "ja": "TOEFL ITP", "en": "TOEFL ITP" }, "result": { "ja": "570点", "en": "570 pts" }, "date": "2025", "category": "ENGLISH" },
-    { "code": "EIKEN", "name": { "ja": "英検 準1級", "en": "EIKEN Pre-1" }, "result": { "ja": "合格", "en": "Passed" }, "date": "2022-12", "category": "ENGLISH" }
+    {
+      "code": "FE",
+      "name": {
+        "ja": "基本情報技術者試験",
+        "en": "Fundamental IT Engineer (FE)"
+      },
+      "result": {
+        "ja": "合格",
+        "en": "Passed"
+      },
+      "date": "2024-12",
+      "category": "IT"
+    },
+    {
+      "code": "SEC-1",
+      "name": {
+        "ja": "一種証券外務員資格",
+        "en": "JSDA Class-1 Sales Rep"
+      },
+      "result": {
+        "ja": "取得",
+        "en": "Licensed"
+      },
+      "date": "2026-10",
+      "category": "FINANCE"
+    },
+    {
+      "code": "FP-3",
+      "name": {
+        "ja": "FP技能士 3級",
+        "en": "Financial Planner Grade 3"
+      },
+      "result": {
+        "ja": "合格",
+        "en": "Passed"
+      },
+      "date": "2025-12",
+      "category": "FINANCE"
+    },
+    {
+      "code": "BOKI-3",
+      "name": {
+        "ja": "日商簿記検定 3級",
+        "en": "Nissho Bookkeeping Grade 3"
+      },
+      "result": {
+        "ja": "合格",
+        "en": "Passed"
+      },
+      "date": "2025-01",
+      "category": "FINANCE"
+    },
+    {
+      "code": "HSK-6",
+      "name": {
+        "ja": "HSK 6級",
+        "en": "HSK Level 6"
+      },
+      "result": {
+        "ja": "207 / 300点 (合格水準)",
+        "en": "207 / 300 (Passing)"
+      },
+      "date": "2026-09",
+      "category": "CHINESE"
+    },
+    {
+      "code": "HSKK-HI",
+      "name": {
+        "ja": "HSKK 高級",
+        "en": "HSKK Advanced"
+      },
+      "result": {
+        "ja": "合格",
+        "en": "Passed"
+      },
+      "date": "2026-09",
+      "category": "CHINESE"
+    },
+    {
+      "code": "HSK-5",
+      "name": {
+        "ja": "HSK 5級",
+        "en": "HSK Level 5"
+      },
+      "result": {
+        "ja": "225 / 300点",
+        "en": "225 / 300"
+      },
+      "date": "2023-12",
+      "category": "CHINESE"
+    },
+    {
+      "code": "TOEIC",
+      "name": {
+        "ja": "TOEIC L&R (IP)",
+        "en": "TOEIC L&R (IP)"
+      },
+      "result": {
+        "ja": "780点 (745→755→780)",
+        "en": "780 (745→755→780)"
+      },
+      "date": "2026-12",
+      "category": "ENGLISH"
+    },
+    {
+      "code": "TOEFL",
+      "name": {
+        "ja": "TOEFL ITP",
+        "en": "TOEFL ITP"
+      },
+      "result": {
+        "ja": "570点",
+        "en": "570 pts"
+      },
+      "date": "2025",
+      "category": "ENGLISH"
+    },
+    {
+      "code": "EIKEN",
+      "name": {
+        "ja": "英検 準1級",
+        "en": "EIKEN Pre-1"
+      },
+      "result": {
+        "ja": "合格",
+        "en": "Passed"
+      },
+      "date": "2022-12",
+      "category": "ENGLISH"
+    }
   ],
   "links": {
     "mainSite": "https://ipogy.org",
@@ -67,9 +185,49 @@
     "discordId": "_shanshan_3"
   },
   "deskSpecs": [
-    { "label": "MON-01", "role": { "ja": "チャート・指標", "en": "Chart & Indices" }, "detail": { "ja": "成長ローソク足 / 語学・資格・技術指標", "en": "Growth candles / Language, license & stack indices" } },
-    { "label": "MON-02", "role": { "ja": "ヒートマップ", "en": "Portfolio Heatmap" }, "detail": { "ja": "20作品の面積比ツリーマップ", "en": "Squarified treemap across 20 works & stacks" } },
-    { "label": "MON-03", "role": { "ja": "板情報・歩み値", "en": "Order Book & Tape" }, "detail": { "ja": "実務/競プロ板 & GitHub・資格ログ", "en": "Capability depth & live GitHub/milestone tape" } },
-    { "label": "MON-04", "role": { "ja": "詳細・CMS", "en": "Inspector & CMS" }, "detail": { "ja": "銘柄詳細 / 資格 / ツクルバコ / ブログ", "en": "Quote detail / Certs / Tools / Blog feed" } }
+    {
+      "label": "MON-01",
+      "role": {
+        "ja": "チャート・指標",
+        "en": "Chart & Indices"
+      },
+      "detail": {
+        "ja": "成長ローソク足 / 語学・資格・技術指標",
+        "en": "Growth candles / Language, license & stack indices"
+      }
+    },
+    {
+      "label": "MON-02",
+      "role": {
+        "ja": "ヒートマップ",
+        "en": "Portfolio Heatmap"
+      },
+      "detail": {
+        "ja": "20作品の面積比ツリーマップ",
+        "en": "Squarified treemap across 20 works & stacks"
+      }
+    },
+    {
+      "label": "MON-03",
+      "role": {
+        "ja": "板情報・歩み値",
+        "en": "Order Book & Tape"
+      },
+      "detail": {
+        "ja": "実務/競プロ板 & GitHub・資格ログ",
+        "en": "Capability depth & live GitHub/milestone tape"
+      }
+    },
+    {
+      "label": "MON-04",
+      "role": {
+        "ja": "詳細・CMS",
+        "en": "Inspector & CMS"
+      },
+      "detail": {
+        "ja": "銘柄詳細 / 資格 / ツクルバコ / ブログ",
+        "en": "Quote detail / Certs / Tools / Blog feed"
+      }
+    }
   ]
 }

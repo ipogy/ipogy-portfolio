@@ -10,7 +10,6 @@ import IndicesPanel from '@/components/IndicesPanel';
 import PortfolioHeatmap from '@/components/PortfolioHeatmap';
 import OrderBookTape from '@/components/OrderBookTape';
 import StockInspector from '@/components/StockInspector';
-import ScrollToTopLink from '@/components/ScrollToTopLink';
 import styles from './TerminalHome.module.css';
 
 const TerminalHome: React.FC = () => {
@@ -46,8 +45,6 @@ const TerminalHome: React.FC = () => {
           <div className={styles.identityText}>
             <div className={styles.tickerTopRow}>
               <span className={`${styles.masterTicker} mono`}>{profileData.ticker}</span>
-              <span className={`${styles.masterCode} mono`}>{profileData.code}</span>
-              <span className={styles.marketBadge}>{profileData.exchange}</span>
             </div>
             <h1 className={styles.masterTitle}>{profileData.name}</h1>
             <p className={styles.masterSub}>{pickText(profileData.tagline, locale)}</p>
@@ -103,18 +100,6 @@ const TerminalHome: React.FC = () => {
                 </span>
               </button>
             ))}
-          </div>
-
-          <div className={styles.quickNavPills}>
-            <ScrollToTopLink to="/services" className={styles.quickPill}>
-              {t.home.servicesBtn}
-            </ScrollToTopLink>
-            <ScrollToTopLink to="/blog" className={styles.quickPill}>
-              {t.home.blogBtn}
-            </ScrollToTopLink>
-            <ScrollToTopLink to="/contact" className={styles.quickPillAccent}>
-              {t.home.contactBtn}
-            </ScrollToTopLink>
           </div>
         </div>
       </section>

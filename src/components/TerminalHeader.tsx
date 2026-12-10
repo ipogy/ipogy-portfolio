@@ -90,7 +90,7 @@ const TerminalHeader: React.FC = () => {
       kind: 'holding' as const,
       id: h.ticker,
       symbol: h.ticker,
-      price: h.code.replace('.T', ''),
+      price: h.year,
       pct: h.changePct,
     })),
   ];
@@ -119,7 +119,7 @@ const TerminalHeader: React.FC = () => {
               />
               <div className={styles.brandTextGroup}>
                 <span className={styles.brandTitle}>IPOGY</span>
-                <span className={styles.brandCode}>{profileData.code}</span>
+                <span className={styles.brandCode}>TERMINAL</span>
               </div>
             </Link>
 

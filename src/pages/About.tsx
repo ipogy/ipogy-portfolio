@@ -36,8 +36,7 @@ const About: React.FC = () => {
             <div className={styles.headerMeta}>
               <div className={styles.tickerRow}>
                 <span className={`${styles.ticker} mono`}>{profileData.ticker}</span>
-                <span className={`${styles.code} mono`}>{profileData.code}</span>
-                <span className={styles.badge}>{profileData.exchange}</span>
+                <span className={styles.badge}>CS × Language</span>
               </div>
               <h1>{t.about.title}</h1>
               <p className={styles.lead}>{pickText(profileData.tagline, locale)}</p>

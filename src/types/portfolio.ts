@@ -20,7 +20,6 @@ export interface HoldingMetric {
 
 export interface HoldingItem {
   ticker: string;
-  code: string;
   name: LocalizedText;
   shortName: LocalizedText;
   sector: SectorCategory;
@@ -28,7 +27,6 @@ export interface HoldingItem {
   weight: number;
   activity: number;
   changePct: number;
-  rating: string;
   year: string;
   image: string;
   imageLight?: string;
@@ -100,8 +98,6 @@ export interface CredentialItem {
 
 export interface ProfileData {
   ticker: string;
-  code: string;
-  exchange: string;
   name: string;
   handle: string;
   tagline: LocalizedText;
