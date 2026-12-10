@@ -11,17 +11,7 @@
   "quote": {
     "price": 4040,
     "change": 245,
-    "changePct": 6.45,
-    "high": 4120,
-    "low": 3840,
-    "perLabel": {
-      "ja": "日 / 中(HSK6) / 英(780)",
-      "en": "JA / ZH(HSK6) / EN(780)"
-    },
-    "pbrLabel": {
-      "ja": "外務員1種 / FE / 簿記3級",
-      "en": "JSDA Class-1 / FE / Boki-3"
-    }
+    "changePct": 6.45
   },
   "introShort": {
     "ja": "4枚モニターのトレーディング環境で、Android・Webアプリ・NLPツールを個人開発しています。",
@@ -183,51 +173,5 @@
   "contacts": {
     "sessionId": "05de7acf65f6c09f7a22f43cb041cd59c90c7f91d22397fa316d6f5c8eb9041d14",
     "discordId": "_shanshan_3"
-  },
-  "deskSpecs": [
-    {
-      "label": "MON-01",
-      "role": {
-        "ja": "チャート・指標",
-        "en": "Chart & Indices"
-      },
-      "detail": {
-        "ja": "成長ローソク足 / 語学・資格・技術指標",
-        "en": "Growth candles / Language, license & stack indices"
-      }
-    },
-    {
-      "label": "MON-02",
-      "role": {
-        "ja": "ヒートマップ",
-        "en": "Portfolio Heatmap"
-      },
-      "detail": {
-        "ja": "20作品の面積比ツリーマップ",
-        "en": "Squarified treemap across 20 works & stacks"
-      }
-    },
-    {
-      "label": "MON-03",
-      "role": {
-        "ja": "板情報・歩み値",
-        "en": "Order Book & Tape"
-      },
-      "detail": {
-        "ja": "実務/競プロ板 & GitHub・資格ログ",
-        "en": "Capability depth & live GitHub/milestone tape"
-      }
-    },
-    {
-      "label": "MON-04",
-      "role": {
-        "ja": "詳細・CMS",
-        "en": "Inspector & CMS"
-      },
-      "detail": {
-        "ja": "銘柄詳細 / 資格 / ツクルバコ / ブログ",
-        "en": "Quote detail / Certs / Tools / Blog feed"
-      }
-    }
-  ]
+  }
 }

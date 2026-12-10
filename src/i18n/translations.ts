@@ -22,7 +22,6 @@ export const UI_TEXT = {
       tools: 'ツクルバコ',
     },
     header: {
-      deskOpen: '稼働中',
       jpColors: '赤↑緑↓',
       globalColors: '緑↑赤↓',
       colorTitleJp: '日本式（赤=上昇 / 緑=下落）— 切替',
@@ -92,7 +91,6 @@ export const UI_TEXT = {
       pageTitle: '概要 | IPOGY TERMINAL',
       title: 'Ipogy について',
       credHeading: '保有資格・語学スコア',
-      deskHeading: '4枚モニター構成',
       copySession: 'Session ID コピー',
       copySuccess: 'をコピーしました',
       copyFail: 'コピーに失敗しました',
@@ -138,7 +136,6 @@ export const UI_TEXT = {
       tools: 'TOOLS',
     },
     header: {
-      deskOpen: 'LIVE',
       jpColors: 'JP R↑/G↓',
       globalColors: 'GLB G↑/R↓',
       colorTitleJp: 'JP style (Red=Up / Green=Down) — Toggle',
@@ -208,7 +205,6 @@ export const UI_TEXT = {
       pageTitle: 'About | IPOGY TERMINAL',
       title: 'About Ipogy',
       credHeading: 'Licenses & Scores',
-      deskHeading: '4-Monitor Desk Architecture',
       copySession: 'Copy Session ID',
       copySuccess: 'copied!',
       copyFail: 'Failed to copy',

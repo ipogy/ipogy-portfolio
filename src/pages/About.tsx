@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Copy, ExternalLink, Github, Instagram, Monitor } from 'lucide-react';
+import { Award, Copy, ExternalLink, Github, Instagram } from 'lucide-react';
 import { SiDiscord, SiQiita, SiSession, SiX, SiZenn } from 'react-icons/si';
 import { toast } from 'react-toastify';
 import PageTitle from '@/components/PageTitle';
@@ -118,23 +118,6 @@ const About: React.FC = () => {
                 </div>
                 <h3>{pickText(cred.name, locale)}</h3>
                 <p className={styles.credResult}>{pickText(cred.result, locale)}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 4-Monitor Desk Spec Card */}
-        <section className={styles.card}>
-          <div className={styles.specHeader}>
-            <Monitor size={18} className={styles.specIcon} />
-            <h2>{t.about.deskHeading}</h2>
-          </div>
-          <div className={styles.specGrid}>
-            {profileData.deskSpecs.map((spec) => (
-              <div key={spec.label} className={styles.specItem}>
-                <span className={`${styles.specLabel} mono`}>{spec.label}</span>
-                <h3>{pickText(spec.role, locale)}</h3>
-                <p>{pickText(spec.detail, locale)}</p>
               </div>
             ))}
           </div>

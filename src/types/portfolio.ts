@@ -103,10 +103,6 @@ export interface ProfileData {
     price: number;
     change: number;
     changePct: number;
-    high: number;
-    low: number;
-    perLabel: LocalizedText;
-    pbrLabel: LocalizedText;
   };
   introShort: LocalizedText;
   aboutParagraphs: {
@@ -129,11 +125,6 @@ export interface ProfileData {
     sessionId: string;
     discordId: string;
   };
-  deskSpecs: Array<{
-    label: string;
-    role: LocalizedText;
-    detail: LocalizedText;
-  }>;
 }
 
 export interface TsukurubakoApp {

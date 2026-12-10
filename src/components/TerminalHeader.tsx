@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Activity,
   ExternalLink,
   Languages,
   Menu,
@@ -18,16 +17,6 @@ import { assetUrl, holdingsData, indicesData, profileData } from '@/data/termina
 import ScrollToTopLink from './ScrollToTopLink';
 import styles from './TerminalHeader.module.css';
 
-function getJstClock(): string {
-  return new Intl.DateTimeFormat('ja-JP', {
-    timeZone: 'Asia/Tokyo',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }).format(new Date());
-}
-
 const TerminalHeader: React.FC = () => {
   const {
     locale,
@@ -42,7 +31,6 @@ const TerminalHeader: React.FC = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [tapePaused, setTapePaused] = useState(false);
-  const [jstClock, setJstClock] = useState(getJstClock);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -54,17 +42,11 @@ const TerminalHeader: React.FC = () => {
     { to: '/services', label: t.nav.services },
     { to: '/blog', label: t.nav.blog },
     { to: '/contact', label: t.nav.contact },
-    { to: '/admin', label: t.nav.admin },
   ];
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setJstClock(getJstClock()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
@@ -122,12 +104,6 @@ const TerminalHeader: React.FC = () => {
                 <span className={styles.brandCode}>TERMINAL</span>
               </div>
             </Link>
-
-            <div className={styles.liveBadge}>
-              <span className={styles.liveDot} />
-              <span>{t.header.deskOpen}</span>
-              <span className={`${styles.clockText} mono`}>{jstClock}</span>
-            </div>
           </div>
 
           <nav
@@ -212,11 +188,6 @@ const TerminalHeader: React.FC = () => {
 
       {/* Scrolling Ticker Tape */}
       <div className={styles.tickerBar}>
-        <div className={styles.tickerLabel}>
-          <Activity size={11} />
-          <span>FEED</span>
-        </div>
-
         <div className={styles.tickerViewport}>
           <div className={`${styles.tickerTrack} ${tapePaused ? styles.tapePaused : ''}`}>
             {[...tickerTapeItems, ...tickerTapeItems].map((item, idx) => {
