@@ -123,6 +123,7 @@ describe('IPOGY Trading Terminal', () => {
       </TerminalProvider>
     );
 
+    expect(screen.getByRole('heading', { name: 'IPOGY' })).toBeInTheDocument();
     expect(screen.getByText('CS × 語学')).toBeInTheDocument();
     expect(screen.queryByText(/4枚モニター監視室/)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '時限トレード' })).toBeInTheDocument();

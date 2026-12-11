@@ -66,10 +66,7 @@ const TerminalHome: React.FC = () => {
         <div className={styles.identityBlock}>
           <img src={assetUrl(profileData.avatar)} alt="Ipogy" className={styles.avatar} />
           <div className={styles.identityText}>
-            <div className={styles.tickerTopRow}>
-              <span className={`${styles.masterTicker} mono`}>{profileData.ticker}</span>
-              <h1 className={styles.masterTitle}>{profileData.name}</h1>
-            </div>
+            <h1 className={`${styles.masterTicker} mono`}>{profileData.ticker}</h1>
             <p className={styles.masterSub}>{pickText(profileData.tagline, locale)}</p>
           </div>
         </div>
