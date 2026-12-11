@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { act, render, screen, fireEvent, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { TerminalProvider } from '@/context/TerminalContext';
 import TerminalLayout from '@/layouts/TerminalLayout';
@@ -7,6 +7,11 @@ import TerminalHome from '@/pages/TerminalHome';
 import About from '@/pages/About';
 import Services from '@/pages/Services';
 import Contact from '@/pages/Contact';
+import NotFound from '@/pages/NotFound';
+import RequireAdminAuth from '@/components/RequireAdminAuth';
+import AdminLayout from '@/layouts/AdminLayout';
+import AdminLogin from '@/pages/admin/AdminLogin';
+import AdminDashboard from '@/pages/admin/AdminDashboard';
 import { holdingsData } from '@/data/terminalData';
 
 describe('IPOGY Trading Terminal', () => {
@@ -164,5 +169,61 @@ describe('IPOGY Trading Terminal', () => {
       </TerminalProvider>
     );
     expect(screen.getByRole('button', { name: '送信する' })).toBeInTheDocument();
+  });
+
+  it('renders 404 page and enforces Admin auth guard & login/dashboard routes', async () => {
+    render(
+      <TerminalProvider>
+        <MemoryRouter initialEntries={['/non-existent-route']}>
+          <Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </MemoryRouter>
+      </TerminalProvider>
+    );
+    expect(screen.getByRole('heading', { name: 'TICKER NOT FOUND' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /監視室（ターミナル）へ戻る/ })).toBeInTheDocument();
+
+    // Unauthenticated /admin redirects to /admin/login
+    const unauthRender = render(
+      <TerminalProvider>
+        <MemoryRouter initialEntries={['/admin']}>
+          <Routes>
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/*" element={<RequireAdminAuth />}>
+              <Route element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
+              </Route>
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </TerminalProvider>
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: '管理画面 ログイン' })).toBeInTheDocument();
+    });
+    unauthRender.unmount();
+
+    // Valid token renders AdminDashboard inside AdminLayout
+    localStorage.setItem('adminToken', 'test-jwt-token');
+    render(
+      <TerminalProvider>
+        <MemoryRouter initialEntries={['/admin']}>
+          <Routes>
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/*" element={<RequireAdminAuth />}>
+              <Route element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
+              </Route>
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </TerminalProvider>
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: '管理ダッシュボード' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: '記事一覧へ →' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: '新しく記事を書く →' })).toBeInTheDocument();
+    });
   });
 });
