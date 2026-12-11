@@ -65,16 +65,11 @@
 }
 
 .notFoundCode {
+  margin: 0 0 0.75rem;
   font-family: var(--font-mono);
   font-size: 2.4rem;
   font-weight: 800;
   color: var(--accent);
-}
-
-.notFoundCard h1 {
-  margin: 0.35rem 0 0.5rem;
-  font-size: 1.35rem;
-  color: var(--text-primary);
 }
 
 .notFoundCard p {

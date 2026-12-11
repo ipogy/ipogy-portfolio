@@ -172,17 +172,25 @@ describe('IPOGY Trading Terminal', () => {
   });
 
   it('renders 404 page and enforces Admin auth guard & login/dashboard routes', async () => {
-    render(
+    const notFoundView = render(
       <TerminalProvider>
         <MemoryRouter initialEntries={['/non-existent-route']}>
           <Routes>
-            <Route path="*" element={<NotFound />} />
+            <Route element={<TerminalLayout />}>
+              <Route path="*" element={<NotFound />} />
+            </Route>
           </Routes>
         </MemoryRouter>
       </TerminalProvider>
     );
-    expect(screen.getByRole('heading', { name: 'TICKER NOT FOUND' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /監視室（ターミナル）へ戻る/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
+    expect(screen.getByText('指定されたページは見つかりませんでした。')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '監視室へ戻る' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(screen.getByText('The requested page was not found.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Terminal' })).toBeInTheDocument();
+    notFoundView.unmount();
 
     // Unauthenticated /admin redirects to /admin/login
     const unauthRender = render(

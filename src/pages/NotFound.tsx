@@ -1,18 +1,22 @@
 import React from 'react';
 import PageTitle from '@/components/PageTitle';
 import ScrollToTopLink from '@/components/ScrollToTopLink';
+import { useTerminal } from '@/context/TerminalContext';
+import { UI_TEXT } from '@/i18n/translations';
 import styles from './LegalPage.module.css';
 
 const NotFound: React.FC = () => {
+  const { locale } = useTerminal();
+  const t = UI_TEXT[locale].notFound;
+
   return (
     <div className="page-container">
-      <PageTitle title="404 | IPOGY TERMINAL" />
+      <PageTitle title={t.pageTitle} />
       <div className={styles.notFoundCard}>
-        <div className={styles.notFoundCode}>404</div>
-        <h1>TICKER NOT FOUND</h1>
-        <p>指定された銘柄またはページは見つかりませんでした。</p>
+        <h1 className={styles.notFoundCode}>404</h1>
+        <p>{t.message}</p>
         <ScrollToTopLink to="/" className={styles.backHomeBtn}>
-          監視室（ターミナル）へ戻る
+          {t.back}
         </ScrollToTopLink>
       </div>
     </div>

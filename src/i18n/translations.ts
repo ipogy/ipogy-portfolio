@@ -124,6 +124,11 @@ export const UI_TEXT = {
       readMore: '読む →',
       back: '← 記事一覧へ',
     },
+    notFound: {
+      pageTitle: '404 | IPOGY TERMINAL',
+      message: '指定されたページは見つかりませんでした。',
+      back: '監視室へ戻る',
+    },
   },
   en: {
     nav: {
@@ -237,6 +242,11 @@ export const UI_TEXT = {
       empty: 'No published articles yet.',
       readMore: 'Read →',
       back: '← Back to Blog',
+    },
+    notFound: {
+      pageTitle: '404 | IPOGY TERMINAL',
+      message: 'The requested page was not found.',
+      back: 'Back to Terminal',
     },
   },
 } as const;
