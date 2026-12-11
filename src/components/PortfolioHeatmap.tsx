@@ -45,7 +45,6 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
   const [sizeMetric, setSizeMetric] = useState<SizeMetric>('weight');
   const [colorMode, setColorMode] = useState<ColorMode>('sector');
   const [sectorFilter, setSectorFilter] = useState<'ALL' | SectorCategory>('ALL');
-  const [hoveredItem, setHoveredItem] = useState<HoldingItem | null>(null);
 
   const { selectedSubject, selectHolding, colorConvention, theme, locale, isBooting } = useTerminal();
   const isMobile = useIsMobile(900);
@@ -282,8 +281,6 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
                 key={rect.id}
                 type="button"
                 onClick={() => selectHolding(item.ticker, openModalOnSelect || isMobile)}
-                onMouseEnter={() => setHoveredItem(item)}
-                onMouseLeave={() => setHoveredItem(null)}
                 style={{
                   left: `${rect.x}px`,
                   top: `${rect.y}px`,
@@ -338,27 +335,6 @@ const PortfolioHeatmap: React.FC<PortfolioHeatmapProps> = ({ openModalOnSelect =
               </button>
             );
           })}
-        </div>
-      )}
-
-      {hoveredItem && (
-        <div className={styles.statusFooter}>
-          <div className={styles.hoverReadout}>
-            <img
-              src={assetUrl(
-                theme === 'light' && hoveredItem.imageLight
-                  ? hoveredItem.imageLight
-                  : hoveredItem.image
-              )}
-              alt=""
-              className={styles.hoverThumb}
-            />
-            <span className={`${styles.hoverTicker} mono`}>{hoveredItem.ticker}</span>
-            <strong>{pickText(hoveredItem.name, locale)}</strong>
-            <span className={`${hoveredItem.changePct >= 0 ? 'upText' : 'downText'} mono`}>
-              +{hoveredItem.changePct.toFixed(1)}%
-            </span>
-          </div>
         </div>
       )}
     </div>

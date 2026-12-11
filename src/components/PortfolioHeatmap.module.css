@@ -284,34 +284,3 @@
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
-
-.statusFooter {
-  min-height: 26px;
-  padding: 0.25rem 0.45rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  font-size: 0.72rem;
-}
-
-.hoverReadout {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-  color: var(--text-primary);
-}
-
-.hoverThumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  object-fit: cover;
-}
-
-.hoverTicker {
-  font-weight: 800;
-  color: var(--accent);
-}

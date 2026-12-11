@@ -78,9 +78,8 @@
 .priceBox {
   display: flex;
   flex-direction: column;
-  padding: 0 1rem;
+  padding-left: 1rem;
   border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
 }
 
 .metricLabel {
@@ -104,46 +103,6 @@
 .deltaText {
   font-size: 0.74rem;
   font-weight: 700;
-}
-
-.bannerRightActions {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  margin-left: auto;
-}
-
-.monitorSwitcher {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.28rem;
-  max-width: 100%;
-}
-
-.monBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.24rem;
-  padding: 0.26rem 0.5rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.monBtn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-}
-
-.monBtnActive {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: rgba(45, 212, 191, 0.4);
 }
 
 .monitorsGrid {
@@ -183,17 +142,6 @@
   align-items: center;
   gap: 0.45rem;
   min-width: 0;
-}
-
-.paneId {
-  font-size: 0.64rem;
-  font-weight: 800;
-  padding: 0.1rem 0.35rem;
-  border-radius: 3px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid rgba(45, 212, 191, 0.3);
-  flex-shrink: 0;
 }
 
 .paneTitle {
@@ -247,23 +195,7 @@
 
   .priceBox {
     border-left: none;
-    border-right: none;
     padding: 0;
-  }
-
-  .bannerRightActions {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .monitorSwitcher {
-    justify-content: flex-start;
-  }
-
-  .monBtn {
-    white-space: nowrap;
-    padding: 0.3rem 0.52rem;
-    font-size: 0.7rem;
   }
 
   .monitorsGrid {

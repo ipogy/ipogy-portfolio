@@ -37,7 +37,6 @@ export const UI_TEXT = {
       mon2: 'ヒートマップ',
       mon3: '板情報',
       mon4: '銘柄詳細',
-      quadLabel: '4画面',
       chartTitle: 'モチベーション推移',
     },
     indices: {
@@ -156,7 +155,6 @@ export const UI_TEXT = {
       mon2: 'Portfolio Heatmap',
       mon3: 'Order Book',
       mon4: 'Inspector',
-      quadLabel: 'QUAD',
       chartTitle: 'Motivation Chart',
     },
     indices: {

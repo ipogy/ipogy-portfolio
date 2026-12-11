@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { LayoutGrid, Maximize2, Minimize2, Monitor } from 'lucide-react';
+import { Maximize2, Minimize2 } from 'lucide-react';
 import { useTerminal, type MonitorLayout } from '@/context/TerminalContext';
-import { useIsMobile } from '@/hooks/useIsMobile';
 import { pickText, UI_TEXT } from '@/i18n/translations';
 import { assetUrl, profileData } from '@/data/terminalData';
 import PageTitle from '@/components/PageTitle';
@@ -16,7 +15,6 @@ const TerminalHome: React.FC = () => {
   const { monitorLayout, setMonitorLayout, locale, isBooting } = useTerminal();
   const [showBootOverlay, setShowBootOverlay] = useState(isBooting);
   const [bootFading, setBootFading] = useState(false);
-  const isMobile = useIsMobile(900);
   const t = UI_TEXT[locale];
   const q = profileData.quote;
   const isUp = q.changePct >= 0;
@@ -29,14 +27,6 @@ const TerminalHome: React.FC = () => {
     }
     return undefined;
   }, [isBooting, showBootOverlay]);
-
-  const monitorTabs: Array<{ id: MonitorLayout; code: string; shortName: string }> = [
-    { id: 'quad', code: t.home.quadLabel, shortName: t.home.quadLabel },
-    { id: 'mon1', code: 'MON-01', shortName: t.home.mon1 },
-    { id: 'mon2', code: 'MON-02', shortName: t.home.mon2 },
-    { id: 'mon3', code: 'MON-03', shortName: t.home.mon3 },
-    { id: 'mon4', code: 'MON-04', shortName: t.home.mon4 },
-  ];
 
   const isVisible = (mon: Exclude<MonitorLayout, 'quad'>) =>
     monitorLayout === 'quad' || monitorLayout === mon;
@@ -93,25 +83,6 @@ const TerminalHome: React.FC = () => {
             </span>
           </div>
         </div>
-
-        <div className={styles.bannerRightActions}>
-          <div className={styles.monitorSwitcher} role="group" aria-label="Monitor Layout">
-            {monitorTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setMonitorLayout(tab.id)}
-                className={`${styles.monBtn} ${monitorLayout === tab.id ? styles.monBtnActive : ''}`}
-                aria-label={tab.code}
-              >
-                {tab.id === 'quad' ? <LayoutGrid size={12} /> : <Monitor size={12} />}
-                <span className={isMobile ? '' : 'mono'}>
-                  {isMobile ? tab.shortName : tab.code}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* 4-Monitor Matrix */}
@@ -124,14 +95,13 @@ const TerminalHome: React.FC = () => {
           <section className={styles.monitorPane} aria-label={t.home.mon1}>
             <header className={styles.paneHeader}>
               <div className={styles.paneTitleGroup}>
-                <span className={`${styles.paneId} mono`}>MON-01</span>
                 <h2 className={styles.paneTitle}>{t.home.mon1}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => toggleZoom('mon1')}
                 className={styles.zoomBtn}
-                aria-label="Toggle MON-01"
+                aria-label={`Toggle ${t.home.mon1}`}
               >
                 {monitorLayout === 'mon1' ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
               </button>
@@ -147,14 +117,13 @@ const TerminalHome: React.FC = () => {
           <section className={styles.monitorPane} aria-label={t.home.mon2}>
             <header className={styles.paneHeader}>
               <div className={styles.paneTitleGroup}>
-                <span className={`${styles.paneId} mono`}>MON-02</span>
                 <h2 className={styles.paneTitle}>{t.home.mon2}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => toggleZoom('mon2')}
                 className={styles.zoomBtn}
-                aria-label="Toggle MON-02"
+                aria-label={`Toggle ${t.home.mon2}`}
               >
                 {monitorLayout === 'mon2' ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
               </button>
@@ -169,14 +138,13 @@ const TerminalHome: React.FC = () => {
           <section className={styles.monitorPane} aria-label={t.home.mon3}>
             <header className={styles.paneHeader}>
               <div className={styles.paneTitleGroup}>
-                <span className={`${styles.paneId} mono`}>MON-03</span>
                 <h2 className={styles.paneTitle}>{t.home.mon3}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => toggleZoom('mon3')}
                 className={styles.zoomBtn}
-                aria-label="Toggle MON-03"
+                aria-label={`Toggle ${t.home.mon3}`}
               >
                 {monitorLayout === 'mon3' ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
               </button>
@@ -191,14 +159,13 @@ const TerminalHome: React.FC = () => {
           <section className={styles.monitorPane} aria-label={t.home.mon4}>
             <header className={styles.paneHeader}>
               <div className={styles.paneTitleGroup}>
-                <span className={`${styles.paneId} mono`}>MON-04</span>
                 <h2 className={styles.paneTitle}>{t.home.mon4}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => toggleZoom('mon4')}
                 className={styles.zoomBtn}
-                aria-label="Toggle MON-04"
+                aria-label={`Toggle ${t.home.mon4}`}
               >
                 {monitorLayout === 'mon4' ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
               </button>

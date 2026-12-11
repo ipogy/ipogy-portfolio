@@ -82,7 +82,7 @@ describe('IPOGY Trading Terminal', () => {
     expect(screen.getByText('一種証券外務員資格')).toBeInTheDocument();
 
     // Select Detail tab back (or click tile) and switch language JA -> EN
-    fireEvent.click(within(mon4).getByRole('button', { name: /詳細/ }));
+    fireEvent.click(within(mon4).getByRole('button', { name: /^詳細/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
     expect(document.documentElement.lang).toBe('en');
     expect(screen.getByRole('heading', { name: 'Portfolio Heatmap' })).toBeInTheDocument();
@@ -97,8 +97,13 @@ describe('IPOGY Trading Terminal', () => {
     fireEvent.click(colorToggleBtn);
     expect(document.documentElement.getAttribute('data-market-colors')).toBe('global');
 
-    // Switch monitor layout to MON-02 only
-    fireEvent.click(screen.getByRole('button', { name: 'MON-02' }));
+    // Removed top-bar monitor switcher & MON-01..MON-04 pane prefixes
+    expect(screen.queryByText('4画面')).not.toBeInTheDocument();
+    expect(screen.queryByText('MON-01')).not.toBeInTheDocument();
+    expect(screen.queryByText('MON-02')).not.toBeInTheDocument();
+
+    // Switch monitor layout via pane zoom button to ヒートマップ only
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle ヒートマップ' }));
     expect(screen.getByRole('region', { name: 'ヒートマップ' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'モチベーション' })).not.toBeInTheDocument();
   });
