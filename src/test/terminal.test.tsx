@@ -118,7 +118,7 @@ describe('IPOGY Trading Terminal', () => {
     expect(screen.getByRole('heading', { name: '時限トレード' })).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(800);
+      vi.advanceTimersByTime(1150);
     });
 
     act(() => {

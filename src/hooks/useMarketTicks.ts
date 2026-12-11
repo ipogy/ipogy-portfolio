@@ -45,17 +45,13 @@ export function useMarketTicks(
 
   useEffect(() => {
     const idList = idsKey ? idsKey.split('|') : [];
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     setTicks({});
     cooldownUntilRef.current.clear();
     activeSeqRef.current.clear();
     deckRef.current = shuffleIds(idList);
 
-    if (paused || idList.length === 0 || reducedMotion) {
+    if (paused || idList.length === 0) {
       return;
     }
 

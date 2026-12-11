@@ -50,11 +50,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
   const rawId = useId().replace(/:/g, '');
   const revealClipId = `chart-reveal-${rawId}`;
   const [drawProgress, setDrawProgress] = useState<number>(() => {
-    const reduced =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (hasPlayedInitialChartDraw || reduced || typeof requestAnimationFrame !== 'function') {
+    if (hasPlayedInitialChartDraw || typeof requestAnimationFrame !== 'function') {
       return 1;
     }
     return 0;
@@ -62,12 +58,7 @@ const CandlestickChart: React.FC<CandlestickChartProps> = ({ compact = false }) 
 
   useEffect(() => {
     if (hasPlayedInitialChartDraw || isBooting) return;
-    if (
-      typeof window === 'undefined' ||
-      typeof window.requestAnimationFrame !== 'function' ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
       hasPlayedInitialChartDraw = true;
       setDrawProgress(1);
       return;

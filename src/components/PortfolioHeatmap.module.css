@@ -177,16 +177,6 @@
   background-color: rgba(239, 68, 68, 0.22);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tilePct {
-    transition: none;
-  }
-  .tileTickGreen .tilePct,
-  .tileTickRed .tilePct {
-    background-color: transparent;
-  }
-}
-
 .tileWatermark {
   position: absolute;
   right: -4px;

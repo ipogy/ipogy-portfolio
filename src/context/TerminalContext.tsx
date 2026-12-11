@@ -42,17 +42,9 @@ const THEME_STORAGE_KEY = 'ipogy_portfolio_theme';
 const COLOR_STORAGE_KEY = 'ipogy_portfolio_color_convention';
 const LOCALE_STORAGE_KEY = 'ipogy_portfolio_locale';
 const MANUAL_HOLD_MS = 10000;
-const BOOT_DURATION_MS = 720;
+const BOOT_DURATION_MS = 1050;
 
 let hasCompletedInitialBoot = false;
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
 
 export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocale] = useState<Locale>(() => {
@@ -81,9 +73,7 @@ export const TerminalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [lastSelectionSource, setLastSelectionSource] = useState<'manual' | 'auto'>('manual');
   const [manualHoldUntil, setManualHoldUntil] = useState(0);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [isBooting, setIsBooting] = useState<boolean>(
-    () => !hasCompletedInitialBoot && !prefersReducedMotion()
-  );
+  const [isBooting, setIsBooting] = useState<boolean>(() => !hasCompletedInitialBoot);
 
   useEffect(() => {
     if (!isBooting) {
